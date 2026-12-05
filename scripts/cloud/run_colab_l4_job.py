@@ -67,12 +67,12 @@ def run_cmd(cmd: list[str], check: bool = True, retries: int = 1, retry_sleep: f
     return res
 
 
-def exec_remote_python(colab_base: list[str], session: str, code: str) -> None:
+def exec_remote_python(colab_base: list[str], session: str, code: str, retries: int = 3) -> None:
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as tmp:
         tmp.write(code)
         script_path = Path(tmp.name)
     try:
-        run_cmd([*colab_base, "exec", "-s", session, "--timeout", "0", "-f", str(script_path)], check=True)
+        run_cmd([*colab_base, "exec", "-s", session, "--timeout", "0", "-f", str(script_path)], check=True, retries=retries, retry_sleep=10.0)
     finally:
         script_path.unlink(missing_ok=True)
 
@@ -214,7 +214,7 @@ print(f"[remote] Packed {{tar_size / 1e6:.1f}} MB into {{len(parts)}} parts for 
 
         local_results_root.mkdir(parents=True, exist_ok=True)
         with tarfile.open(local_tar, "r") as tf:
-            tf.extractall(local_results_root)
+            tf.extractall(local_results_root, filter="data")
         print(f"=== [{session}] Verified & extracted {tag} into {local_results_root} ===", flush=True)
 
         # Clean remote parts and checkpoints to keep VM disk lean
