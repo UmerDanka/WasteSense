@@ -6,8 +6,8 @@
     "n_folds": 5,
     "seed": 42,
     "enforce_zero_group_overlap": false,
-    "mean_leaked_test_images": 17.8,
-    "mean_leaked_test_pct": 3.53,
+    "mean_leaked_test_images": 37.2,
+    "mean_leaked_test_pct": 7.37,
     "max_class_test_count_dev": 1,
     "class_test_counts_range": {
       "cardboard": [
@@ -41,149 +41,55 @@
         "n_train": 1514,
         "n_val": 505,
         "n_test": 505,
-        "group_overlap_tr_te": 16,
-        "group_overlap_tr_va": 13,
-        "group_overlap_va_te": 3,
-        "leaked_test_images": 17,
-        "leaked_test_pct": 3.37
-      },
-      {
-        "fold": 1,
-        "n_train": 1514,
-        "n_val": 505,
-        "n_test": 505,
-        "group_overlap_tr_te": 12,
-        "group_overlap_tr_va": 15,
-        "group_overlap_va_te": 5,
-        "leaked_test_images": 12,
-        "leaked_test_pct": 2.38
-      },
-      {
-        "fold": 2,
-        "n_train": 1514,
-        "n_val": 505,
-        "n_test": 505,
-        "group_overlap_tr_te": 17,
-        "group_overlap_tr_va": 21,
-        "group_overlap_va_te": 4,
-        "leaked_test_images": 17,
-        "leaked_test_pct": 3.37
-      },
-      {
-        "fold": 3,
-        "n_train": 1515,
-        "n_val": 504,
-        "n_test": 505,
-        "group_overlap_tr_te": 17,
-        "group_overlap_tr_va": 19,
+        "group_overlap_tr_te": 32,
+        "group_overlap_tr_va": 24,
         "group_overlap_va_te": 10,
-        "leaked_test_images": 18,
-        "leaked_test_pct": 3.56
-      },
-      {
-        "fold": 4,
-        "n_train": 1515,
-        "n_val": 505,
-        "n_test": 504,
-        "group_overlap_tr_te": 23,
-        "group_overlap_tr_va": 17,
-        "group_overlap_va_te": 5,
-        "leaked_test_images": 25,
-        "leaked_test_pct": 4.96
-      }
-    ]
-  },
-  "trashnet_group_sscd070_5fold": {
-    "dataset": "trashnet",
-    "regime": "group_sscd070_5fold",
-    "n_images": 2524,
-    "n_folds": 5,
-    "seed": 42,
-    "enforce_zero_group_overlap": true,
-    "mean_leaked_test_images": 0.0,
-    "mean_leaked_test_pct": 0.0,
-    "max_class_test_count_dev": 1,
-    "class_test_counts_range": {
-      "cardboard": [
-        80,
-        81
-      ],
-      "glass": [
-        100,
-        100
-      ],
-      "metal": [
-        81,
-        82
-      ],
-      "paper": [
-        118,
-        119
-      ],
-      "plastic": [
-        96,
-        97
-      ],
-      "trash": [
-        27,
-        28
-      ]
-    },
-    "folds": [
-      {
-        "fold": 0,
-        "n_train": 1514,
-        "n_val": 505,
-        "n_test": 505,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
+        "leaked_test_images": 35,
+        "leaked_test_pct": 6.93
       },
       {
         "fold": 1,
         "n_train": 1514,
         "n_val": 505,
         "n_test": 505,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
+        "group_overlap_tr_te": 26,
+        "group_overlap_tr_va": 39,
+        "group_overlap_va_te": 10,
+        "leaked_test_images": 28,
+        "leaked_test_pct": 5.54
       },
       {
         "fold": 2,
-        "n_train": 1515,
-        "n_val": 504,
+        "n_train": 1514,
+        "n_val": 505,
         "n_test": 505,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
+        "group_overlap_tr_te": 33,
+        "group_overlap_tr_va": 34,
+        "group_overlap_va_te": 16,
+        "leaked_test_images": 35,
+        "leaked_test_pct": 6.93
       },
       {
         "fold": 3,
         "n_train": 1515,
-        "n_val": 505,
-        "n_test": 504,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
+        "n_val": 504,
+        "n_test": 505,
+        "group_overlap_tr_te": 35,
+        "group_overlap_tr_va": 40,
+        "group_overlap_va_te": 17,
+        "leaked_test_images": 43,
+        "leaked_test_pct": 8.51
       },
       {
         "fold": 4,
-        "n_train": 1514,
+        "n_train": 1515,
         "n_val": 505,
-        "n_test": 505,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
+        "n_test": 504,
+        "group_overlap_tr_te": 41,
+        "group_overlap_tr_va": 30,
+        "group_overlap_va_te": 15,
+        "leaked_test_images": 45,
+        "leaked_test_pct": 8.93
       }
     ]
   },
@@ -281,6 +187,100 @@
       }
     ]
   },
+  "trashnet_group_sscd070_5fold": {
+    "dataset": "trashnet",
+    "regime": "group_sscd070_5fold",
+    "n_images": 2524,
+    "n_folds": 5,
+    "seed": 42,
+    "enforce_zero_group_overlap": true,
+    "mean_leaked_test_images": 0.0,
+    "mean_leaked_test_pct": 0.0,
+    "max_class_test_count_dev": 1,
+    "class_test_counts_range": {
+      "cardboard": [
+        80,
+        81
+      ],
+      "glass": [
+        100,
+        100
+      ],
+      "metal": [
+        81,
+        82
+      ],
+      "paper": [
+        118,
+        119
+      ],
+      "plastic": [
+        96,
+        97
+      ],
+      "trash": [
+        27,
+        28
+      ]
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "n_train": 1514,
+        "n_val": 505,
+        "n_test": 505,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
+      },
+      {
+        "fold": 1,
+        "n_train": 1514,
+        "n_val": 505,
+        "n_test": 505,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
+      },
+      {
+        "fold": 2,
+        "n_train": 1515,
+        "n_val": 504,
+        "n_test": 505,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
+      },
+      {
+        "fold": 3,
+        "n_train": 1515,
+        "n_val": 505,
+        "n_test": 504,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
+      },
+      {
+        "fold": 4,
+        "n_train": 1514,
+        "n_val": 505,
+        "n_test": 505,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
+      }
+    ]
+  },
   "realwaste_random_5fold": {
     "dataset": "realwaste",
     "regime": "random_5fold",
@@ -288,8 +288,8 @@
     "n_folds": 5,
     "seed": 42,
     "enforce_zero_group_overlap": false,
-    "mean_leaked_test_images": 42.8,
-    "mean_leaked_test_pct": 4.5,
+    "mean_leaked_test_images": 108.6,
+    "mean_leaked_test_pct": 11.43,
     "max_class_test_count_dev": 1,
     "class_test_counts_range": {
       "Cardboard": [
@@ -335,55 +335,161 @@
         "n_train": 2850,
         "n_val": 951,
         "n_test": 951,
-        "group_overlap_tr_te": 36,
-        "group_overlap_tr_va": 38,
-        "group_overlap_va_te": 11,
-        "leaked_test_images": 43,
-        "leaked_test_pct": 4.52
+        "group_overlap_tr_te": 91,
+        "group_overlap_tr_va": 83,
+        "group_overlap_va_te": 35,
+        "leaked_test_images": 113,
+        "leaked_test_pct": 11.88
       },
       {
         "fold": 1,
         "n_train": 2851,
         "n_val": 950,
         "n_test": 951,
-        "group_overlap_tr_te": 36,
-        "group_overlap_tr_va": 40,
-        "group_overlap_va_te": 14,
-        "leaked_test_images": 39,
-        "leaked_test_pct": 4.1
+        "group_overlap_tr_te": 87,
+        "group_overlap_tr_va": 84,
+        "group_overlap_va_te": 31,
+        "leaked_test_images": 103,
+        "leaked_test_pct": 10.83
       },
       {
         "fold": 2,
         "n_train": 2852,
         "n_val": 950,
         "n_test": 950,
-        "group_overlap_tr_te": 38,
-        "group_overlap_tr_va": 43,
-        "group_overlap_va_te": 16,
-        "leaked_test_images": 42,
-        "leaked_test_pct": 4.42
+        "group_overlap_tr_te": 90,
+        "group_overlap_tr_va": 92,
+        "group_overlap_va_te": 32,
+        "leaked_test_images": 113,
+        "leaked_test_pct": 11.89
       },
       {
         "fold": 3,
         "n_train": 2852,
         "n_val": 950,
         "n_test": 950,
-        "group_overlap_tr_te": 43,
-        "group_overlap_tr_va": 33,
-        "group_overlap_va_te": 16,
-        "leaked_test_images": 48,
-        "leaked_test_pct": 5.05
+        "group_overlap_tr_te": 81,
+        "group_overlap_tr_va": 94,
+        "group_overlap_va_te": 45,
+        "leaked_test_images": 101,
+        "leaked_test_pct": 10.63
       },
       {
         "fold": 4,
         "n_train": 2851,
         "n_val": 951,
         "n_test": 950,
-        "group_overlap_tr_te": 38,
-        "group_overlap_tr_va": 37,
-        "group_overlap_va_te": 10,
-        "leaked_test_images": 42,
-        "leaked_test_pct": 4.42
+        "group_overlap_tr_te": 97,
+        "group_overlap_tr_va": 93,
+        "group_overlap_va_te": 36,
+        "leaked_test_images": 113,
+        "leaked_test_pct": 11.89
+      }
+    ]
+  },
+  "realwaste_group_sscd060_dino084_5fold": {
+    "dataset": "realwaste",
+    "regime": "group_sscd060_dino084_5fold",
+    "n_images": 4752,
+    "n_folds": 5,
+    "seed": 42,
+    "enforce_zero_group_overlap": true,
+    "mean_leaked_test_images": 0.0,
+    "mean_leaked_test_pct": 0.0,
+    "max_class_test_count_dev": 1,
+    "class_test_counts_range": {
+      "Cardboard": [
+        92,
+        93
+      ],
+      "Food Organics": [
+        82,
+        83
+      ],
+      "Glass": [
+        84,
+        84
+      ],
+      "Metal": [
+        158,
+        158
+      ],
+      "Miscellaneous Trash": [
+        99,
+        99
+      ],
+      "Paper": [
+        100,
+        100
+      ],
+      "Plastic": [
+        184,
+        185
+      ],
+      "Textile Trash": [
+        63,
+        64
+      ],
+      "Vegetation": [
+        87,
+        88
+      ]
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "n_train": 2851,
+        "n_val": 950,
+        "n_test": 951,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
+      },
+      {
+        "fold": 1,
+        "n_train": 2852,
+        "n_val": 950,
+        "n_test": 950,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
+      },
+      {
+        "fold": 2,
+        "n_train": 2851,
+        "n_val": 951,
+        "n_test": 950,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
+      },
+      {
+        "fold": 3,
+        "n_train": 2851,
+        "n_val": 950,
+        "n_test": 951,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
+      },
+      {
+        "fold": 4,
+        "n_train": 2851,
+        "n_val": 951,
+        "n_test": 950,
+        "group_overlap_tr_te": 0,
+        "group_overlap_tr_va": 0,
+        "group_overlap_va_te": 0,
+        "leaked_test_images": 0,
+        "leaked_test_pct": 0.0
       }
     ]
   },
@@ -484,112 +590,6 @@
         "fold": 4,
         "n_train": 2850,
         "n_val": 952,
-        "n_test": 950,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
-      }
-    ]
-  },
-  "realwaste_group_sscd060_dino084_5fold": {
-    "dataset": "realwaste",
-    "regime": "group_sscd060_dino084_5fold",
-    "n_images": 4752,
-    "n_folds": 5,
-    "seed": 42,
-    "enforce_zero_group_overlap": true,
-    "mean_leaked_test_images": 0.0,
-    "mean_leaked_test_pct": 0.0,
-    "max_class_test_count_dev": 1,
-    "class_test_counts_range": {
-      "Cardboard": [
-        92,
-        93
-      ],
-      "Food Organics": [
-        82,
-        83
-      ],
-      "Glass": [
-        84,
-        84
-      ],
-      "Metal": [
-        158,
-        158
-      ],
-      "Miscellaneous Trash": [
-        99,
-        99
-      ],
-      "Paper": [
-        100,
-        100
-      ],
-      "Plastic": [
-        184,
-        185
-      ],
-      "Textile Trash": [
-        63,
-        64
-      ],
-      "Vegetation": [
-        87,
-        88
-      ]
-    },
-    "folds": [
-      {
-        "fold": 0,
-        "n_train": 2851,
-        "n_val": 950,
-        "n_test": 951,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
-      },
-      {
-        "fold": 1,
-        "n_train": 2851,
-        "n_val": 951,
-        "n_test": 950,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
-      },
-      {
-        "fold": 2,
-        "n_train": 2851,
-        "n_val": 950,
-        "n_test": 951,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
-      },
-      {
-        "fold": 3,
-        "n_train": 2852,
-        "n_val": 950,
-        "n_test": 950,
-        "group_overlap_tr_te": 0,
-        "group_overlap_tr_va": 0,
-        "group_overlap_va_te": 0,
-        "leaked_test_images": 0,
-        "leaked_test_pct": 0.0
-      },
-      {
-        "fold": 4,
-        "n_train": 2851,
-        "n_val": 951,
         "n_test": 950,
         "group_overlap_tr_te": 0,
         "group_overlap_tr_va": 0,

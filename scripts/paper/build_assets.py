@@ -65,8 +65,8 @@ def _build_tab_datasets() -> Path | None:
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
     splits = json.loads(splits_path.read_text(encoding="utf-8"))
 
-    tn_sp = splits["trashnet_group_sscd070_5fold"]
-    rw_sp = splits["realwaste_group_sscd070_5fold"]
+    tn_sp = splits["trashnet_group_sscd060_dino084_5fold"]
+    rw_sp = splits["realwaste_group_sscd060_dino084_5fold"]
     mm_sp = splits["mmorwad_group_item_5fold"]
 
     def avg_counts(sp: dict) -> tuple[int, int, int]:
@@ -132,14 +132,14 @@ def _build_tab_audit_grouping() -> Path | None:
         max_sz = int(sizes.max())
         return n_multi, n_groups, imgs_multi, pct_multi, max_sz
 
-    tn_nm, tn_ng, tn_im, tn_pm, tn_mx = fold0_group_stats("trashnet", "group_sscd070_5fold")
-    rw_nm, rw_ng, rw_im, rw_pm, rw_mx = fold0_group_stats("realwaste", "group_sscd070_5fold")
+    tn_nm, tn_ng, tn_im, tn_pm, tn_mx = fold0_group_stats("trashnet", "group_sscd060_dino084_5fold")
+    rw_nm, rw_ng, rw_im, rw_pm, rw_mx = fold0_group_stats("realwaste", "group_sscd060_dino084_5fold")
     mm_nm, mm_ng, mm_im, mm_pm, mm_mx = fold0_group_stats("mmorwad", "group_item_5fold")
 
     tn_rand = splits["trashnet_random_5fold"]
-    tn_grp = splits["trashnet_group_sscd070_5fold"]
+    tn_grp = splits["trashnet_group_sscd060_dino084_5fold"]
     rw_rand = splits["realwaste_random_5fold"]
-    rw_grp = splits["realwaste_group_sscd070_5fold"]
+    rw_grp = splits["realwaste_group_sscd060_dino084_5fold"]
     mm_rand = splits["mmorwad_random_5fold"]
     mm_grp = splits["mmorwad_group_item_5fold"]
 
@@ -157,8 +157,8 @@ def _build_tab_audit_grouping() -> Path | None:
         r"\toprule",
         r"\textbf{Dataset} & \textbf{Exact Copies} & \textbf{pHash Pairs Reviewed} & \textbf{Grouping Basis} & \textbf{Grouped Images} & \textbf{Random-Split Leakage} & \textbf{Group-Split Leakage} \\",
         r"\midrule",
-        f"TrashNet & {audit['trashnet']['exact_pixel_extra_copies']} & {audit['trashnet']['near_candidate_pairs']:,} & SSCD $\\ge 0.70$ + manual & {tn_im} ({tn_pm:.2f}\\%, {tn_nm} groups) & {tn_rand['mean_leaked_test_pct']:.2f}\\% & {tn_grp['mean_leaked_test_pct']:.2f}\\% \\\\",
-        f"RealWaste & {audit['realwaste']['exact_pixel_extra_copies']} & {audit['realwaste']['near_candidate_pairs']:,} & SSCD $\\ge 0.70$ + manual & {rw_im} ({rw_pm:.2f}\\%, {rw_nm} groups) & {rw_rand['mean_leaked_test_pct']:.2f}\\% & {rw_grp['mean_leaked_test_pct']:.2f}\\% \\\\",
+        f"TrashNet & {audit['trashnet']['exact_pixel_extra_copies']} & {audit['trashnet']['near_candidate_pairs']:,} & SSCD $\\ge 0.60$ \\& DINOv2 $\\ge 0.84$ + manual & {tn_im} ({tn_pm:.2f}\\%, {tn_nm} groups) & {tn_rand['mean_leaked_test_pct']:.2f}\\% & {tn_grp['mean_leaked_test_pct']:.2f}\\% \\\\",
+        f"RealWaste & {audit['realwaste']['exact_pixel_extra_copies']} & {audit['realwaste']['near_candidate_pairs']:,} & SSCD $\\ge 0.60$ \\& DINOv2 $\\ge 0.84$ + manual & {rw_im} ({rw_pm:.2f}\\%, {rw_nm} groups) & {rw_rand['mean_leaked_test_pct']:.2f}\\% & {rw_grp['mean_leaked_test_pct']:.2f}\\% \\\\",
         f"MMoRWaD & {audit['mmorwad']['exact_pixel_extra_copies']} & -- & 721 physical item IDs & {mm_im:,} ({mm_pm:.2f}\\%, {mm_nm} items) & {mm_rand['mean_leaked_test_pct']:.2f}\\% & {mm_grp['mean_leaked_test_pct']:.2f}\\% \\\\",
         r"\midrule",
         r"Cross-dataset (all 3) & 0 & 14 (all different) & All 35.9M pairs checked & 0 matches ($\max\text{SSCD}=0.468$) & 0.00\% & 0.00\% \\",
@@ -197,9 +197,9 @@ def _build_tab_grouping_validation() -> Path | None:
     panel_a_rules = [
         ("sscd>=0.60", r"SSCD $\ge 0.60$"),
         ("sscd>=0.65", r"SSCD $\ge 0.65$"),
-        ("sscd>=0.70", r"\textbf{SSCD $\ge 0.70$ (Primary)}"),
+        ("sscd>=0.70", r"SSCD $\ge 0.70$ (High-Prec.)"),
         ("dino>=0.88", r"DINOv2 $\ge 0.88$"),
-        ("sscd>=0.60_AND_dino>=0.84", r"SSCD $\ge 0.60 \land$ DINO $\ge 0.84$ (Sens.)"),
+        ("sscd>=0.60_AND_dino>=0.84", r"\textbf{SSCD $\ge 0.60 \land$ DINOv2 $\ge 0.84$ (Selected)}"),
     ]
     panel_a_rows = []
     for key, label in panel_a_rules:
@@ -210,7 +210,7 @@ def _build_tab_grouping_validation() -> Path | None:
         f1 = 100.0 * float(r["f1"])
         tn_s = ds_grp_str("trashnet", key)
         rw_s = ds_grp_str("realwaste", key)
-        if key == "sscd>=0.70":
+        if key == "sscd>=0.60_AND_dino>=0.84":
             panel_a_rows.append(
                 f"{label} & \\textbf{{{acc:.1f}\\%}} & \\textbf{{{prec:.1f}\\%}} & \\textbf{{{rec:.1f}\\%}} & \\textbf{{{f1:.1f}\\%}} & \\textbf{{{tn_s}}} & \\textbf{{{rw_s}}} \\\\"
             )

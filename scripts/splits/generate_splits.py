@@ -71,14 +71,22 @@ def load_dataset_manifest(dataset: str) -> tuple[pd.DataFrame, np.ndarray, np.nd
     return df, emb_s, emb_d
 
 
-def sscd_dino_groups(emb_s: np.ndarray, emb_d: np.ndarray, t_sscd: float, t_dino: float) -> np.ndarray:
-    """Compute connected-component group IDs from SSCD >= t_sscd AND DINOv2 >= t_dino."""
+def sscd_dino_groups(
+    emb_s: np.ndarray,
+    emb_d: np.ndarray,
+    t_sscd: float,
+    t_dino: float,
+    extra_edges: list[tuple[int, int]] | None = None,
+) -> np.ndarray:
+    """Compute connected-component group IDs from SSCD >= t_sscd AND DINOv2 >= t_dino (+ optional manual edges)."""
     sim_s = emb_s @ emb_s.T
     sim_d = emb_d @ emb_d.T
     ri, ci = np.where(np.triu((sim_s >= t_sscd) & (sim_d >= t_dino), k=1))
     g = nx.Graph()
     g.add_nodes_from(range(len(emb_s)))
     g.add_edges_from(zip(ri.tolist(), ci.tolist()))
+    if extra_edges:
+        g.add_edges_from(extra_edges)
     comp = np.empty(len(emb_s), dtype=np.int32)
     for cid, nodes in enumerate(nx.connected_components(g)):
         for u in nodes:
@@ -270,34 +278,34 @@ def main() -> None:
     SPLITS_DIR.mkdir(parents=True, exist_ok=True)
     all_summaries = {}
 
-    # 1. TrashNet (union SSCD >= 0.70 with all human-reviewed duplicate/uncertain pairs so 0 known pairs can leak)
+    # 1. TrashNet: Primary = SSCD >= 0.60 AND DINOv2 >= 0.84 (+ manual duplicate/uncertain union, 100% recall)
     tn_df, tn_emb, tn_dino = load_dataset_manifest("trashnet")
     tn_manual_edges = load_manual_grouping_edges("trashnet", tn_df)
-    tn_groups = sscd_groups(tn_emb, threshold=0.70, mean_center=False, extra_edges=tn_manual_edges)
-    tn_groups_strict = sscd_dino_groups(tn_emb, tn_dino, t_sscd=0.60, t_dino=0.84)
+    tn_groups_primary = sscd_dino_groups(tn_emb, tn_dino, t_sscd=0.60, t_dino=0.84, extra_edges=tn_manual_edges)
+    tn_groups_s70 = sscd_groups(tn_emb, threshold=0.70, mean_center=False, extra_edges=tn_manual_edges)
     all_summaries["trashnet_random_5fold"] = verify_and_save_regime(
-        "trashnet", "random_5fold", tn_df, make_random_5fold(tn_df), tn_groups, enforce_zero_group_overlap=False
-    )
-    all_summaries["trashnet_group_sscd070_5fold"] = verify_and_save_regime(
-        "trashnet", "group_sscd070_5fold", tn_df, make_group_5fold(tn_df, tn_groups), tn_groups, enforce_zero_group_overlap=True
+        "trashnet", "random_5fold", tn_df, make_random_5fold(tn_df), tn_groups_primary, enforce_zero_group_overlap=False
     )
     all_summaries["trashnet_group_sscd060_dino084_5fold"] = verify_and_save_regime(
-        "trashnet", "group_sscd060_dino084_5fold", tn_df, make_group_5fold(tn_df, tn_groups_strict), tn_groups_strict, enforce_zero_group_overlap=True
+        "trashnet", "group_sscd060_dino084_5fold", tn_df, make_group_5fold(tn_df, tn_groups_primary), tn_groups_primary, enforce_zero_group_overlap=True
+    )
+    all_summaries["trashnet_group_sscd070_5fold"] = verify_and_save_regime(
+        "trashnet", "group_sscd070_5fold", tn_df, make_group_5fold(tn_df, tn_groups_s70), tn_groups_s70, enforce_zero_group_overlap=True
     )
 
-    # 2. RealWaste (union SSCD >= 0.70 with all human-reviewed duplicate/uncertain pairs so 0 known pairs can leak)
+    # 2. RealWaste: Primary = SSCD >= 0.60 AND DINOv2 >= 0.84 (+ manual duplicate/uncertain union, 100% recall)
     rw_df, rw_emb, rw_dino = load_dataset_manifest("realwaste")
     rw_manual_edges = load_manual_grouping_edges("realwaste", rw_df)
-    rw_groups = sscd_groups(rw_emb, threshold=0.70, mean_center=False, extra_edges=rw_manual_edges)
-    rw_groups_strict = sscd_dino_groups(rw_emb, rw_dino, t_sscd=0.60, t_dino=0.84)
+    rw_groups_primary = sscd_dino_groups(rw_emb, rw_dino, t_sscd=0.60, t_dino=0.84, extra_edges=rw_manual_edges)
+    rw_groups_s70 = sscd_groups(rw_emb, threshold=0.70, mean_center=False, extra_edges=rw_manual_edges)
     all_summaries["realwaste_random_5fold"] = verify_and_save_regime(
-        "realwaste", "random_5fold", rw_df, make_random_5fold(rw_df), rw_groups, enforce_zero_group_overlap=False
-    )
-    all_summaries["realwaste_group_sscd070_5fold"] = verify_and_save_regime(
-        "realwaste", "group_sscd070_5fold", rw_df, make_group_5fold(rw_df, rw_groups), rw_groups, enforce_zero_group_overlap=True
+        "realwaste", "random_5fold", rw_df, make_random_5fold(rw_df), rw_groups_primary, enforce_zero_group_overlap=False
     )
     all_summaries["realwaste_group_sscd060_dino084_5fold"] = verify_and_save_regime(
-        "realwaste", "group_sscd060_dino084_5fold", rw_df, make_group_5fold(rw_df, rw_groups_strict), rw_groups_strict, enforce_zero_group_overlap=True
+        "realwaste", "group_sscd060_dino084_5fold", rw_df, make_group_5fold(rw_df, rw_groups_primary), rw_groups_primary, enforce_zero_group_overlap=True
+    )
+    all_summaries["realwaste_group_sscd070_5fold"] = verify_and_save_regime(
+        "realwaste", "group_sscd070_5fold", rw_df, make_group_5fold(rw_df, rw_groups_s70), rw_groups_s70, enforce_zero_group_overlap=True
     )
 
     # 3. MMoRWaD
