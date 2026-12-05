@@ -1,0 +1,7 @@
+dataset,rule_name,group_size,path_a,label_a,path_b,label_b,sscd_sim,dino_sim
+trashnet,sscd>=0.65,2,trashnet/glass/glass344.jpg,glass,trashnet/metal/metal272.jpg,metal,0.6719,0.7305
+realwaste,sscd>=0.70,2,RealWaste/Metal/Metal_249.jpg,Metal,RealWaste/Plastic/Plastic_361.jpg,Plastic,0.8296,0.8829
+realwaste,sscd>=0.65,2,RealWaste/Metal/Metal_249.jpg,Metal,RealWaste/Plastic/Plastic_361.jpg,Plastic,0.8296,0.8829
+realwaste,sscd>=0.65,3,RealWaste/Metal/Metal_395.jpg,Metal,RealWaste/Miscellaneous Trash/Miscellaneous Trash_282.jpg,Miscellaneous Trash,0.6621,0.6774
+realwaste,sscd>=0.65,3,RealWaste/Metal/Metal_397.jpg,Metal,RealWaste/Miscellaneous Trash/Miscellaneous Trash_282.jpg,Miscellaneous Trash,0.5007,0.5397
+realwaste,sscd>=0.60_AND_dino>=0.84,2,RealWaste/Metal/Metal_249.jpg,Metal,RealWaste/Plastic/Plastic_361.jpg,Plastic,0.8296,0.8829

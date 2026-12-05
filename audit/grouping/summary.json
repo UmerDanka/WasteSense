@@ -1,0 +1,52 @@
+{
+  "mmorwad_ground_truth": {
+    "n_images": 3300,
+    "unique_items": 721,
+    "same_item_pairs": 10934,
+    "total_pairs": 5443350
+  },
+  "phash_baseline_mmorwad": {
+    "phash_threshold": 6,
+    "candidate_pairs": 229592,
+    "same_item_pairs": 2104,
+    "precision": 0.009164,
+    "recall": 0.192427,
+    "f1": 0.017495
+  },
+  "best_cc_f1_rule": {
+    "rule_name": "dino>=0.96",
+    "mode": "dino",
+    "t_sscd": NaN,
+    "t_dino": 0.96,
+    "edge_tp": 90,
+    "edge_pred": 699,
+    "edge_precision": 0.12875536480686695,
+    "edge_recall": 0.008231205414304006,
+    "edge_f1": 0.015473222728444942,
+    "cc_tp_pairs": 138,
+    "cc_pred_pairs": 15189,
+    "cc_true_pairs": 10934,
+    "cc_precision": 0.009085522417539009,
+    "cc_recall": 0.012621181635266142,
+    "cc_f1": 0.010565402136048695,
+    "ari": 0.008248798827340687,
+    "v_measure": 0.8539573057784785,
+    "n_images": 3300,
+    "n_groups": 3027,
+    "n_singletons": 2980,
+    "n_multi_groups": 47,
+    "images_in_multi_groups": 320,
+    "pct_images_in_multi_groups": 9.7,
+    "max_group_size": 173,
+    "p95_multi_group_size": 10.4,
+    "cross_label_groups": 8,
+    "cross_label_images": 217
+  },
+  "best_cc_prec90_rule": null,
+  "best_cc_prec95_rule": null,
+  "manual_review_decision_counts": {
+    "different": 74,
+    "duplicate": 27,
+    "uncertain": 9
+  }
+}
