@@ -1,0 +1,2 @@
+dataset,rule_name,path_a,label_a,path_b,label_b,sscd_sim,dino_sim,disposition,label_action,note
+realwaste,sscd>=0.70,RealWaste/Metal/Metal_249.jpg,Metal,RealWaste/Plastic/Plastic_361.jpg,Plastic,0.8296,0.8829,distinct_visually_similar_items,keep_original_labels,Visually inspected: Metal_249 is a white metal aerosol hair mousse can (ELEVATE MOUSSE) and Plastic_361 is a white plastic spray pump bottle (HAIR) photographed at the same angle on the same tabletop. Original labels are accurate; kept in the same similarity group to prevent pose/background leakage.
