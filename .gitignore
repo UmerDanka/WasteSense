@@ -12,8 +12,9 @@ __pycache__/
 /RealWaste/
 /MMoRWaD/
 
-# Large binary embeddings & model checkpoints
+# Large binary embeddings, noisy raw candidate dumps & model checkpoints
 audit/embeddings/*.npz
+audit/mmorwad/near_duplicate_candidates.csv
 *.pt
 *.pth
 *.ckpt

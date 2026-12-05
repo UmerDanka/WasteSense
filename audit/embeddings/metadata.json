@@ -11,8 +11,8 @@
       "interpolation": "bilinear",
       "normalization": "ImageNet mean/std",
       "precision": "float32",
-      "batch_size_final": 16,
-      "source": "https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt"
+      "source": "https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt",
+      "batch_size_final": 32
     },
     "dinov2": {
       "model": "dinov2",
@@ -25,19 +25,22 @@
       "interpolation": "bicubic",
       "normalization": "ImageNet mean/std",
       "precision": "float32",
-      "batch_size_final": 16,
-      "source": "facebookresearch/dinov2:main"
+      "source": "facebookresearch/dinov2:main",
+      "batch_size_final": 32
     }
   },
   "manifests": {
     "trashnet": "3c6fb13dd1223d1f806f25b06f95b9c3c8a88ef812e0ea3b1a2dec229a5d2d7b",
-    "realwaste": "35e0b360b27f44bf104f64f3706c3efb7321c0faf0ddc168dff409d441a174d5"
+    "realwaste": "35e0b360b27f44bf104f64f3706c3efb7321c0faf0ddc168dff409d441a174d5",
+    "mmorwad": "fac5e6674c65c1a366a9d9501f9c9027c616611f441fe57d8f02068eaed07344"
   },
   "counts": {
     "trashnet_sscd": 2524,
     "realwaste_sscd": 4752,
     "trashnet_dinov2": 2524,
-    "realwaste_dinov2": 4752
+    "realwaste_dinov2": 4752,
+    "mmorwad_sscd": 3300,
+    "mmorwad_dinov2": 3300
   },
   "torch": "2.6.0+cu126",
   "torchvision": "0.21.0+cu126"

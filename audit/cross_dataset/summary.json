@@ -2,7 +2,8 @@
   "phash_threshold": 6,
   "datasets": {
     "trashnet": 2527,
-    "realwaste": 4752
+    "realwaste": 4752,
+    "mmorwad": 3300
   },
   "comparisons": {
     "trashnet_vs_realwaste": {
@@ -14,6 +15,26 @@
       "exact_unique_images_b": 0,
       "near_unique_images_a": 8,
       "near_unique_images_b": 14
+    },
+    "trashnet_vs_mmorwad": {
+      "exact_pairs": 0,
+      "exact_file_pairs": 0,
+      "exact_pixel_pairs": 0,
+      "near_candidate_pairs": 0,
+      "exact_unique_images_a": 0,
+      "exact_unique_images_b": 0,
+      "near_unique_images_a": 0,
+      "near_unique_images_b": 0
+    },
+    "realwaste_vs_mmorwad": {
+      "exact_pairs": 0,
+      "exact_file_pairs": 0,
+      "exact_pixel_pairs": 0,
+      "near_candidate_pairs": 0,
+      "exact_unique_images_a": 0,
+      "exact_unique_images_b": 0,
+      "near_unique_images_a": 0,
+      "near_unique_images_b": 0
     }
   },
   "total_exact_pairs": 0,
