@@ -1,0 +1,11 @@
+dataset,regime,run_name,true_label,pred_label,error_count,true_class_support,pct_of_true_class
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,plastic,glass,30,481,6.24
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,glass,metal,29,500,5.8
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,paper,cardboard,28,594,4.71
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,glass,plastic,27,500,5.4
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,metal,glass,23,409,5.62
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,plastic,metal,17,481,3.53
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,plastic,paper,15,481,3.12
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,cardboard,paper,15,403,3.72
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,metal,plastic,13,409,3.18
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_two_stage_r256_s42,trash,cardboard,12,137,8.76
