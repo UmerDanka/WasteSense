@@ -321,12 +321,9 @@ def _build_fig_dataset_rep() -> Path | None:
         y_pos = axes[row_idx, 0].get_position().y1 + 0.042
         fig.text(0.515, y_pos, row_title, ha="center", va="bottom", fontsize=12, fontweight="bold")
 
-    out_path = FIGURE_DIR / "dataset_rep.png"
-    fig.savefig(out_path, dpi=130)
+    out_path = FIGURE_DIR / "dataset_rep.jpg"
+    fig.savefig(out_path, dpi=130, pil_kwargs={"quality": 88, "optimize": True})
     plt.close(fig)
-
-    im = Image.open(out_path)
-    im.save(out_path, format="PNG", optimize=True, compress_level=9)
     return out_path
 
 
