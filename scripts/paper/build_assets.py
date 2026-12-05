@@ -11,7 +11,10 @@ import argparse
 import json
 from pathlib import Path
 
+import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
+from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AUDIT_DIR = REPO_ROOT / "audit"
@@ -178,10 +181,81 @@ def build_tables() -> list[Path]:
     return written
 
 
+def _build_fig_dataset_rep() -> Path | None:
+    """Rebuild Fig. 1 (3 dataset rows: TrashNet, RealWaste, MMoRWaD) with crisp labels & compression."""
+    specs = [
+        (
+            "TrashNet (Studio, 6 classes)",
+            "audit/trashnet/images.csv",
+            ["cardboard", "glass", "metal", "paper", "plastic", "trash"],
+        ),
+        (
+            "RealWaste (Landfill / Real-World, 9 classes)",
+            "audit/realwaste/images.csv",
+            ["Cardboard", "Food Organics", "Glass", "Metal", "Miscellaneous Trash", "Plastic"],
+        ),
+        (
+            "MMoRWaD (Static RVM Chamber, 5 macro-classes)",
+            "audit/mmorwad/images.csv",
+            ["plastic", "paper_cardboard", "metal", "composite", "glass"],
+        ),
+    ]
+    for _, csv_rel, _ in specs:
+        if not (REPO_ROOT / csv_rel).exists():
+            return None
+
+    rng = np.random.default_rng(42)
+    n_cols = 6
+    fig, axes = plt.subplots(3, n_cols, figsize=(13.5, 7.6), dpi=130)
+    plt.subplots_adjust(left=0.04, right=0.99, top=0.93, bottom=0.02, wspace=0.08, hspace=0.34)
+
+    for row_idx, (row_title, csv_rel, classes) in enumerate(specs):
+        df = pd.read_csv(REPO_ROOT / csv_rel)
+        df["path"] = df["path"].astype(str).str.replace("\\", "/", regex=False)
+        for col_idx in range(n_cols):
+            ax = axes[row_idx, col_idx]
+            ax.axis("off")
+            if col_idx >= len(classes):
+                continue
+            cls_name = classes[col_idx]
+            sub = df[df["label"] == cls_name]
+            if sub.empty:
+                continue
+            # Pick a deterministic representative sample near the middle of the class
+            chosen_path = sub.iloc[int(rng.integers(0, len(sub)))]["path"]
+            img = Image.open(REPO_ROOT / chosen_path).convert("RGB")
+            # Center-crop to square thumbnail for clean, uniform grid display
+            w, h = img.size
+            side = min(w, h)
+            left = (w - side) // 2
+            top = (h - side) // 2
+            img = img.crop((left, top, left + side, top + side)).resize((256, 256), Image.Resampling.LANCZOS)
+            ax.imshow(img)
+            pretty_cls = cls_name.replace("_", " / ").title() if cls_name.islower() else cls_name
+            ax.set_title(pretty_cls, fontsize=10.5, fontweight="bold", pad=4)
+
+        # Row header centered above each row
+        y_pos = axes[row_idx, 0].get_position().y1 + 0.042
+        fig.text(0.515, y_pos, row_title, ha="center", va="bottom", fontsize=12, fontweight="bold")
+
+    out_path = FIGURE_DIR / "dataset_rep.png"
+    fig.savefig(out_path, dpi=130)
+    plt.close(fig)
+
+    # Optimize PNG size cleanly (quantize to 256-color adaptive palette or optimize RGB)
+    im = Image.open(out_path)
+    im.save(out_path, format="PNG", optimize=True, compress_level=9)
+    return out_path
+
+
 def build_figures() -> list[Path]:
-    """Generate publication vector figures into ``Paper/Figure/``."""
+    """Generate publication vector/compressed figures into ``Paper/Figure/``."""
     ensure_dirs()
     written: list[Path] = []
+    for builder in (_build_fig_dataset_rep,):
+        path = builder()
+        if path is not None:
+            written.append(path)
     return written
 
 
