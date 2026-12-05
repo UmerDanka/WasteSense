@@ -1,16 +1,25 @@
 """End-to-end Google Colab CLI L4 orchestrator for WasteSense.
 
-Provisions an isolated Colab L4 session (using its own ``--config`` file so
-multiple sessions run safely in parallel), uploads the dataset zip, clones
-``WhoCares258/WasteSense``, runs ``scripts/train/run_suite.py`` with RAM caching,
-archives results + fp16 checkpoints into a single tar.gz, downloads and extracts
-them cleanly into local ``results/``, and ALWAYS stops the Colab VM in a
-``finally`` block so zero idle compute units are wasted.
+Features:
+- Isolated ``--config`` file per session so multiple sessions run safely in parallel.
+- Fast dataset staging on the Colab VM:
+  - ``--dataset-source uci_realwaste``: downloads RealWaste directly from UCI ML Repository (~5s).
+  - ``--dataset-source zenodo_mmorwad``: downloads MMoRWaD directly from Zenodo (~10s).
+  - ``--dataset-zip <path>``: chunked upload (24 MB parts, SHA-256 verified) to stay safely
+    under Jupyter's ``/api/contents/`` per-request payload limit.
+- Verifies 100% of split manifest image paths exist on the VM before training starts.
+- Per-model execution loop with automatic skip of locally completed folds.
+- Per-model incremental chunked download (24 MB parts, 3x retry, SHA-256 verified) of
+  ``metrics.json``, ``test_predictions.csv``, and fp16 ``best_model.pt`` checkpoints directly
+  into local ``results/``, then cleans remote artifacts so disk stays lean.
+- ALWAYS runs ``colab stop`` in a ``finally`` block so zero idle compute units are wasted.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -19,20 +28,232 @@ import tempfile
 import time
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "scripts" / "train"))
+from model_registry import MODEL_REGISTRY, PRIMARY_SPLIT_REGIME  # noqa: E402
+
 COLAB_EXE = REPO_ROOT / ".venv" / "Scripts" / "colab.exe"
 REPO_URL = "https://github.com/WhoCares258/WasteSense.git"
+CHUNK_BYTES = 24 * 1024 * 1024  # 24 MB (~32 MB base64 JSON — safely under Jupyter proxy limit)
 
 
-def run_cmd(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess:
-    print(f"[cmd] {' '.join(cmd)}", flush=True)
-    return subprocess.run(cmd, check=check)
+def run_cmd(cmd: list[str], check: bool = True, retries: int = 1, retry_sleep: float = 5.0) -> subprocess.CompletedProcess:
+    for attempt in range(1, retries + 1):
+        print(f"[cmd] {' '.join(cmd)}", flush=True)
+        res = subprocess.run(cmd, check=False)
+        if res.returncode == 0:
+            return res
+        if attempt < retries:
+            print(f"[warn] Command failed (exit {res.returncode}), retry {attempt}/{retries - 1} in {retry_sleep:.0f}s...", flush=True)
+            time.sleep(retry_sleep)
+        elif check:
+            raise subprocess.CalledProcessError(res.returncode, cmd)
+    return res
+
+
+def exec_remote_python(colab_base: list[str], session: str, code: str) -> None:
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as tmp:
+        tmp.write(code)
+        script_path = Path(tmp.name)
+    try:
+        run_cmd([*colab_base, "exec", "-s", session, "-f", str(script_path)], check=True)
+    finally:
+        script_path.unlink(missing_ok=True)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def chunked_upload(colab_base: list[str], session: str, local_file: Path, remote_dest: str, work_dir: Path) -> None:
+    total_size = local_file.stat().st_size
+    expected_sha = sha256_file(local_file)
+    num_parts = (total_size + CHUNK_BYTES - 1) // CHUNK_BYTES
+    print(f"=== [{session}] Chunked upload: {local_file.name} ({total_size / 1e6:.1f} MB in {num_parts} parts) ===", flush=True)
+
+    part_dir = work_dir / f"{session}_up_parts"
+    part_dir.mkdir(parents=True, exist_ok=True)
+    remote_parts: list[str] = []
+
+    try:
+        with open(local_file, "rb") as src:
+            for idx in range(num_parts):
+                data = src.read(CHUNK_BYTES)
+                part_name = f"{session}_up_{idx:04d}.part"
+                local_part = part_dir / part_name
+                local_part.write_bytes(data)
+                remote_part = f"/content/{part_name}"
+                run_cmd([*colab_base, "upload", "-s", session, str(local_part), remote_part], check=True, retries=3)
+                local_part.unlink(missing_ok=True)
+                remote_parts.append(remote_part)
+                if (idx + 1) % 10 == 0 or (idx + 1) == num_parts:
+                    print(f"  [{session}] uploaded {idx + 1}/{num_parts} parts", flush=True)
+
+        reassemble_code = f"""
+import hashlib
+from pathlib import Path
+
+parts = {remote_parts!r}
+dest = Path({remote_dest!r})
+h = hashlib.sha256()
+with open(dest, "wb") as out:
+    for p in parts:
+        pp = Path(p)
+        data = pp.read_bytes()
+        h.update(data)
+        out.write(data)
+        pp.unlink()
+
+got = h.hexdigest()
+assert got == {expected_sha!r}, f"Upload SHA-256 mismatch: {{got}} != {expected_sha!r}"
+print(f"[remote] Reassembled {{dest}} ({{dest.stat().st_size / 1e6:.1f}} MB), SHA-256 verified.", flush=True)
+"""
+        exec_remote_python(colab_base, session, reassemble_code)
+    finally:
+        for f in part_dir.glob("*"):
+            f.unlink(missing_ok=True)
+        if part_dir.exists():
+            part_dir.rmdir()
+
+
+def chunked_download_and_extract(
+    colab_base: list[str],
+    session: str,
+    remote_rel_dirs: list[str],
+    tag: str,
+    work_dir: Path,
+    local_results_root: Path,
+) -> None:
+    """Tar remote result subdirs, split into 24 MB chunks, download, verify SHA-256, extract."""
+    manifest_remote = f"/content/dl_{tag}_manifest.json"
+    pack_code = f"""
+import hashlib, json, shutil, tarfile
+from pathlib import Path
+
+repo = Path("/content/WasteSense")
+res_root = repo / "results"
+rel_dirs = {remote_rel_dirs!r}
+tar_path = Path(f"/content/dl_{tag}.tar")
+
+with tarfile.open(tar_path, "w") as tf:
+    for rel in rel_dirs:
+        full = res_root / rel
+        if full.exists():
+            tf.add(full, arcname=rel)
+
+h = hashlib.sha256()
+parts = []
+chunk_size = {CHUNK_BYTES}
+with open(tar_path, "rb") as src:
+    idx = 0
+    while True:
+        chunk = src.read(chunk_size)
+        if not chunk:
+            break
+        h.update(chunk)
+        part_path = f"/content/dl_{tag}_{{idx:04d}}.part"
+        Path(part_path).write_bytes(chunk)
+        parts.append(part_path)
+        idx += 1
+
+tar_size = tar_path.stat().st_size
+tar_path.unlink()
+
+manifest = {{"sha256": h.hexdigest(), "size": tar_size, "parts": parts}}
+Path({manifest_remote!r}).write_text(json.dumps(manifest), encoding="utf-8")
+print(f"[remote] Packed {{tar_size / 1e6:.1f}} MB into {{len(parts)}} parts for {tag}.", flush=True)
+"""
+    exec_remote_python(colab_base, session, pack_code)
+
+    dl_dir = work_dir / f"{session}_dl_{tag}"
+    dl_dir.mkdir(parents=True, exist_ok=True)
+    local_manifest = dl_dir / "manifest.json"
+    local_tar = dl_dir / f"dl_{tag}.tar"
+
+    try:
+        run_cmd([*colab_base, "download", "-s", session, manifest_remote, str(local_manifest)], check=True, retries=3)
+        manifest = json.loads(local_manifest.read_text(encoding="utf-8"))
+        parts: list[str] = manifest["parts"]
+        expected_sha: str = manifest["sha256"]
+        total_mb = manifest["size"] / 1e6
+        print(f"=== [{session}] Downloading {tag}: {total_mb:.1f} MB ({len(parts)} parts) ===", flush=True)
+
+        h = hashlib.sha256()
+        with open(local_tar, "wb") as out:
+            for idx, remote_part in enumerate(parts):
+                local_part = dl_dir / f"part_{idx:04d}.bin"
+                run_cmd([*colab_base, "download", "-s", session, remote_part, str(local_part)], check=True, retries=3)
+                data = local_part.read_bytes()
+                h.update(data)
+                out.write(data)
+                local_part.unlink(missing_ok=True)
+
+        got_sha = h.hexdigest()
+        if got_sha != expected_sha:
+            raise RuntimeError(f"Download SHA-256 mismatch for {tag}: {got_sha} != {expected_sha}")
+
+        local_results_root.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(local_tar, "r") as tf:
+            tf.extractall(local_results_root)
+        print(f"=== [{session}] Verified & extracted {tag} into {local_results_root} ===", flush=True)
+
+        # Clean remote parts and checkpoints to keep VM disk lean
+        cleanup_code = f"""
+import shutil
+from pathlib import Path
+
+for p in {parts!r} + [{manifest_remote!r}]:
+    Path(p).unlink(missing_ok=True)
+for rel in {remote_rel_dirs!r}:
+    full = Path("/content/WasteSense/results") / rel
+    if full.exists():
+        shutil.rmtree(full, ignore_errors=True)
+print("[remote] Cleaned downloaded artifacts for {tag}.", flush=True)
+"""
+        exec_remote_python(colab_base, session, cleanup_code)
+    finally:
+        for f in dl_dir.glob("*"):
+            f.unlink(missing_ok=True)
+        if dl_dir.exists():
+            dl_dir.rmdir()
+
+
+def is_fold_done_locally(
+    dataset: str,
+    regime: str,
+    model: str,
+    fold: int,
+    seed: int,
+    ft_mode: str,
+    img_size: int | None,
+    run_tag: str | None,
+    require_ckpt: bool,
+) -> tuple[bool, str]:
+    """Mirror run_experiment.py's exact output folder naming to check if a run is already saved locally."""
+    spec = MODEL_REGISTRY[model]
+    resolved_img = img_size or spec.native_img_size
+    run_name = f"{model}_{ft_mode}_r{resolved_img}_s{seed}"
+    if run_tag:
+        run_name = f"{run_name}_{run_tag}"
+    rel_dir = f"{dataset}/{regime}/{run_name}/fold_{fold}"
+    local_dir = REPO_ROOT / "results" / rel_dir
+    has_metrics = (local_dir / "metrics.json").exists() and (local_dir / "test_predictions.csv").exists()
+    has_ckpt = (not require_ckpt) or (local_dir / "best_model.pt").exists()
+    return (has_metrics and has_ckpt), rel_dir
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run a WasteSense training suite on an ephemeral Colab L4 VM.")
-    parser.add_argument("--session", required=True, help="Unique Colab session name (e.g. ws-trashnet).")
+    parser.add_argument("--session", required=True, help="Unique Colab session name (e.g. ws-realwaste).")
     parser.add_argument("--dataset", required=True, choices=["trashnet", "realwaste", "mmorwad"])
-    parser.add_argument("--dataset-zip", type=Path, required=True, help="Local path to STORED dataset zip.")
+    src_group = parser.add_mutually_exclusive_group(required=True)
+    src_group.add_argument("--dataset-source", choices=["uci_realwaste", "zenodo_mmorwad"],
+                           help="Download official dataset directly on the Colab VM.")
+    src_group.add_argument("--dataset-zip", type=Path,
+                           help="Local dataset zip to chunk-upload to the Colab VM.")
     parser.add_argument("--models", nargs="+", required=True)
     parser.add_argument("--folds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     parser.add_argument("--regime", default=None)
@@ -47,48 +268,98 @@ def main() -> None:
     parser.add_argument("--run-tag", default=None)
     args = parser.parse_args()
 
-    if not args.dataset_zip.exists():
+    regime = args.regime or PRIMARY_SPLIT_REGIME[args.dataset]
+    if args.dataset_zip and not args.dataset_zip.exists():
         raise FileNotFoundError(f"Dataset zip not found: {args.dataset_zip}")
+
+    # Check if everything is already done locally before even provisioning a VM
+    pending_by_model: dict[str, list[tuple[int, int, str]]] = {}
+    for model in args.models:
+        missing = []
+        for fold in args.folds:
+            for seed in args.seeds:
+                done, rel_dir = is_fold_done_locally(
+                    args.dataset, regime, model, fold, seed, args.ft_mode,
+                    args.img_size, args.run_tag, require_ckpt=not args.no_save_checkpoint
+                )
+                if not done:
+                    missing.append((fold, seed, rel_dir))
+        if missing:
+            pending_by_model[model] = missing
+
+    if not pending_by_model:
+        print(f"=== [{args.session}] All requested runs already exist locally. Skipping VM allocation! ===", flush=True)
+        return
 
     args.config_dir.mkdir(parents=True, exist_ok=True)
     cfg_path = args.config_dir / f"{args.session}.json"
     colab_base = [str(COLAB_EXE), "--config", str(cfg_path)]
 
     t0 = time.perf_counter()
-    print(f"=== [{args.session}] Provisioning Colab {args.gpu} VM ===", flush=True)
-    run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu])
+    print(f"=== [{args.session}] Provisioning Colab {args.gpu} VM ({len(pending_by_model)} models pending) ===", flush=True)
+    run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu], check=True)
 
     try:
-        # 1. Upload dataset zip directly to /content/<zip_name>
-        remote_zip = f"/content/{args.dataset_zip.name}"
-        print(f"=== [{args.session}] Uploading {args.dataset_zip.name} ===", flush=True)
-        run_cmd([*colab_base, "upload", "-s", args.session, str(args.dataset_zip), remote_zip])
+        # 1. Setup repo + install deps + stage dataset
+        if args.dataset_zip:
+            remote_zip = f"/content/{args.dataset_zip.name}"
+            chunked_upload(colab_base, args.session, args.dataset_zip, remote_zip, args.config_dir)
+            stage_code = f"""
+import zipfile
+print("[remote] Extracting uploaded dataset zip...", flush=True)
+with zipfile.ZipFile({remote_zip!r}, "r") as zf:
+    zf.extractall(repo)
+Path({remote_zip!r}).unlink(missing_ok=True)
+"""
+        elif args.dataset_source == "uci_realwaste":
+            stage_code = """
+import shutil, zipfile
+uci_zip = Path("/content/realwaste_uci.zip")
+print("[remote] Downloading RealWaste directly from UCI ML Repository...", flush=True)
+subprocess.run(["curl", "-fSL", "https://archive.ics.uci.edu/static/public/908/realwaste.zip", "-o", str(uci_zip)], check=True)
+extract_tmp = Path("/content/rw_extract")
+extract_tmp.mkdir(exist_ok=True)
+with zipfile.ZipFile(uci_zip, "r") as zf:
+    zf.extractall(extract_tmp)
+uci_zip.unlink(missing_ok=True)
+# Locate the RealWaste folder containing Cardboard/, Metal/, etc.
+candidates = [p for p in extract_tmp.rglob("Cardboard") if p.is_dir()]
+assert candidates, "Could not locate RealWaste class directories inside UCI zip"
+rw_src = candidates[0].parent
+rw_dst = repo / "RealWaste"
+if rw_dst.exists():
+    shutil.rmtree(rw_dst)
+shutil.move(str(rw_src), str(rw_dst))
+shutil.rmtree(extract_tmp, ignore_errors=True)
+print(f"[remote] Staged RealWaste at {rw_dst}", flush=True)
+"""
+        elif args.dataset_source == "zenodo_mmorwad":
+            stage_code = """
+import zipfile
+mm_dir = repo / "MMoRWaD"
+mm_dir.mkdir(parents=True, exist_ok=True)
+print("[remote] Downloading MMoRWaD color_img.zip + dataset.csv from Zenodo...", flush=True)
+z_zip = Path("/content/mmorwad_color_img.zip")
+subprocess.run(["curl", "-fSL", "https://zenodo.org/records/18364275/files/color_img.zip?download=1", "-o", str(z_zip)], check=True)
+subprocess.run(["curl", "-fSL", "https://zenodo.org/records/18364275/files/dataset.csv?download=1", "-o", str(mm_dir / "dataset.csv")], check=True)
+color_dir = mm_dir / "color_img"
+color_dir.mkdir(parents=True, exist_ok=True)
+with zipfile.ZipFile(z_zip, "r") as zf:
+    zf.extractall(color_dir)
+z_zip.unlink(missing_ok=True)
+# Ensure MMoRWaD/color_img/color_img/*.png layout matches split manifests
+if not (color_dir / "color_img").exists():
+    inner = color_dir / "color_img"
+    inner.mkdir(exist_ok=True)
+    for png in list(color_dir.glob("*.png")):
+        png.rename(inner / png.name)
+print(f"[remote] Staged MMoRWaD at {mm_dir}", flush=True)
+"""
+        else:
+            raise ValueError("No dataset source provided.")
 
-        # 2. Build remote Python driver script (clones repo, installs deps, unzips, runs run_suite.py, packs tar)
-        suite_args = [
-            "python3", "-u", "scripts/train/run_suite.py",
-            "--dataset", args.dataset,
-            "--models", *args.models,
-            "--folds", *[str(f) for f in args.folds],
-            "--ft-mode", args.ft_mode,
-            "--epochs", str(args.epochs),
-            "--lr-warmup-epochs", str(args.lr_warmup_epochs),
-            "--seeds", *[str(s) for s in args.seeds],
-            "--cache-images-ram",
-            "--output-dir", "/content/WasteSense/results",
-        ]
-        if args.regime:
-            suite_args.extend(["--regime", args.regime])
-        if args.img_size:
-            suite_args.extend(["--img-size", str(args.img_size)])
-        if args.no_save_checkpoint:
-            suite_args.append("--no-save-checkpoint")
-        if args.run_tag:
-            suite_args.extend(["--run-tag", args.run_tag])
-
-        remote_tar = f"/content/{args.session}_results.tar"
-        driver_code = f"""
-import os, subprocess, tarfile, zipfile
+        setup_script = f"""
+import csv, os, subprocess
 from pathlib import Path
 
 os.environ["HF_XET_HIGH_PERFORMANCE"] = "1"
@@ -103,44 +374,68 @@ else:
 print("[remote] Installing requirements...", flush=True)
 subprocess.run(["pip", "install", "-q", "-r", str(repo / "requirements.txt"), "hf_xet"], check=True)
 
-print("[remote] Extracting dataset zip...", flush=True)
-with zipfile.ZipFile({remote_zip!r}, "r") as zf:
-    zf.extractall(repo)
+{stage_code}
 
+# Verify 100% of split manifest image paths exist before training!
+split_csv = repo / "splits" / {args.dataset!r} / {regime!r} / "fold_0.csv"
+with open(split_csv, newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+missing = [r["path"] for r in rows if not (repo / r["path"]).exists()]
+assert not missing, f"Missing {{len(missing)}}/{{len(rows)}} images! First 5: {{missing[:5]}}"
+print(f"[remote] Verified 100% of {{len(rows)}} images in {{split_csv.relative_to(repo)}}!", flush=True)
 subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], check=False)
+"""
+        print(f"=== [{args.session}] Setting up environment & dataset ===", flush=True)
+        exec_remote_python(colab_base, args.session, setup_script)
 
+        # 2. Run one model at a time and incrementally download its results + fp16 checkpoints!
+        for model, pending_runs in pending_by_model.items():
+            folds_needed = sorted({f for f, _, _ in pending_runs})
+            seeds_needed = sorted({s for _, s, _ in pending_runs})
+            rel_dirs = [r for _, _, r in pending_runs]
+
+            suite_args = [
+                "python3", "-u", "scripts/train/run_suite.py",
+                "--dataset", args.dataset,
+                "--regime", regime,
+                "--models", model,
+                "--folds", *[str(f) for f in folds_needed],
+                "--ft-mode", args.ft_mode,
+                "--epochs", str(args.epochs),
+                "--lr-warmup-epochs", str(args.lr_warmup_epochs),
+                "--seeds", *[str(s) for s in seeds_needed],
+                "--cache-images-ram",
+                "--output-dir", "/content/WasteSense/results",
+            ]
+            if args.img_size:
+                suite_args.extend(["--img-size", str(args.img_size)])
+            if args.no_save_checkpoint:
+                suite_args.append("--no-save-checkpoint")
+            if args.run_tag:
+                suite_args.extend(["--run-tag", args.run_tag])
+
+            train_script = f"""
+import os, subprocess
+os.environ["HF_XET_HIGH_PERFORMANCE"] = "1"
+os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 cmd = {suite_args!r}
 print("[remote] Launching:", " ".join(cmd), flush=True)
-subprocess.run(cmd, cwd=str(repo), check=True)
-
-res_root = repo / "results" / {args.dataset!r}
-print("[remote] Archiving results (uncompressed tar for fast transfer)...", flush=True)
-with tarfile.open({remote_tar!r}, "w") as tf:
-    tf.add(res_root, arcname={args.dataset!r})
-size_mb = Path({remote_tar!r}).stat().st_size / (1024 ** 2)
-print(f"[remote] Archive ready: {remote_tar} ({{size_mb:.1f}} MB)", flush=True)
+subprocess.run(cmd, cwd="/content/WasteSense", check=True)
 """
-        with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as tmp:
-            tmp.write(driver_code)
-            driver_path = Path(tmp.name)
+            print(f"=== [{args.session}] Training {model} (folds={folds_needed}, seeds={seeds_needed}) ===", flush=True)
+            exec_remote_python(colab_base, args.session, train_script)
 
-        try:
-            print(f"=== [{args.session}] Executing remote training suite ===", flush=True)
-            run_cmd([*colab_base, "exec", "-s", args.session, "-f", str(driver_path)])
-        finally:
-            driver_path.unlink(missing_ok=True)
+            tag = f"{args.dataset}_{model}"
+            chunked_download_and_extract(
+                colab_base=colab_base,
+                session=args.session,
+                remote_rel_dirs=rel_dirs,
+                tag=tag,
+                work_dir=args.config_dir,
+                local_results_root=REPO_ROOT / "results",
+            )
 
-        # 3. Download results archive and extract cleanly into local results/
-        local_tar = args.config_dir / f"{args.session}_results.tar"
-        print(f"=== [{args.session}] Downloading results + checkpoints locally ===", flush=True)
-        run_cmd([*colab_base, "download", "-s", args.session, remote_tar, str(local_tar)])
-
-        results_dir = REPO_ROOT / "results"
-        results_dir.mkdir(parents=True, exist_ok=True)
-        with tarfile.open(local_tar, "r") as tf:
-            tf.extractall(results_dir)
-        local_tar.unlink(missing_ok=True)
-        print(f"=== [{args.session}] Extracted all results & checkpoints into {results_dir / args.dataset} in {(time.perf_counter() - t0)/60:.1f} min ===", flush=True)
+        print(f"=== [{args.session}] ALL MODELS COMPLETE & SAVED LOCALLY in {(time.perf_counter() - t0)/60:.1f} min ===", flush=True)
 
     finally:
         print(f"=== [{args.session}] Stopping Colab VM (zero idle billing) ===", flush=True)
