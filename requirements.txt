@@ -1,0 +1,19 @@
+# WasteSense non-PyTorch Python dependencies.
+# Install PyTorch 2.6.0+cu126 separately on local Windows/Linux CUDA 12.6 machines:
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu126
+# On Google Colab, keep the preinstalled CUDA PyTorch and install this file:
+#   pip install -r requirements.txt
+
+timm>=1.0.15
+scikit-learn>=1.5.0
+pandas>=2.2.0
+matplotlib>=3.9.0
+seaborn>=0.13.2
+pyyaml>=6.0.2
+ImageHash>=4.3.2
+PyWavelets>=1.8.0
+networkx>=3.4
+tqdm>=4.67.0
+pillow>=11.0.0
+scipy>=1.14.0
+numpy>=2.0.0
