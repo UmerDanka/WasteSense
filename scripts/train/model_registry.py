@@ -3,6 +3,16 @@
 All six pretrained backbones are verified in ``timm==1.0.31`` and span
 compact CNNs, modern ConvNeXt, conventional ViT, self-supervised ViT,
 vision-language ViT, and MIM-pretrained EVA-02.
+
+Pre-fixed architecture-family learning rate rule (locked strictly before
+evaluating any of the 5 folds, per Supervisor Checklist #21):
+- Vision Transformers (ViT-B/16, DINOv3-Base, SigLIP 2-Base, EVA-02 Base):
+    backbone_lr = 3e-5, head_lr = 3e-4 (10x differential head LR)
+- Convolutional Backbones (MobileNetV4-Conv-M, ConvNeXt V2-Base):
+    backbone_lr = 1e-4, head_lr = 1e-3 (10x differential head LR)
+All models use AdamW (weight_decay=0.01, grad_clip=1.0), effective batch size 32,
+20 total epochs, 2-epoch (10%) linear LR warmup + 18-epoch cosine decay to 1e-6,
+and unsmoothed CrossEntropyLoss across train, validation, and test.
 """
 
 from __future__ import annotations
@@ -17,9 +27,10 @@ class ModelSpec:
     timm_id: str
     native_img_size: int
     family: str
-    default_batch_size: int = 32
-    default_ft_lr: float = 2e-5
-    default_head_lr: float = 1e-3
+    default_batch_size: int
+    default_ft_lr: float
+    default_head_lr: float
+    citation_key: str
 
 
 MODEL_REGISTRY: dict[str, ModelSpec] = {
@@ -28,60 +39,66 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
         display_name="MobileNetV4-Conv-M",
         timm_id="mobilenetv4_conv_medium.e500_r256_in1k",
         native_img_size=256,
-        family="Compact CNN",
+        family="CNN",
         default_batch_size=32,
         default_ft_lr=1e-4,
         default_head_lr=1e-3,
+        citation_key="qin2024mobilenetv4",
     ),
     "convnextv2_base": ModelSpec(
         key="convnextv2_base",
         display_name="ConvNeXt V2-Base",
         timm_id="convnextv2_base.fcmae_ft_in22k_in1k_384",
         native_img_size=384,
-        family="Modern CNN",
+        family="CNN",
         default_batch_size=32,
-        default_ft_lr=5e-5,
+        default_ft_lr=1e-4,
         default_head_lr=1e-3,
+        citation_key="woo2023convnextv2",
     ),
     "vit_b16": ModelSpec(
         key="vit_b16",
         display_name="ViT-B/16",
         timm_id="vit_base_patch16_224.augreg2_in21k_ft_in1k",
         native_img_size=224,
-        family="Conventional ViT",
+        family="ViT",
         default_batch_size=32,
         default_ft_lr=3e-5,
-        default_head_lr=1e-3,
+        default_head_lr=3e-4,
+        citation_key="steiner2022augreg",
     ),
     "dinov3_base": ModelSpec(
         key="dinov3_base",
         display_name="DINOv3-Base",
         timm_id="vit_base_patch16_dinov3.lvd1689m",
         native_img_size=224,
-        family="Self-Supervised ViT",
+        family="ViT",
         default_batch_size=32,
-        default_ft_lr=2e-5,
-        default_head_lr=1e-3,
+        default_ft_lr=3e-5,
+        default_head_lr=3e-4,
+        citation_key="simeoni2025dinov3",
     ),
     "siglip2_base": ModelSpec(
         key="siglip2_base",
-        display_name="SigLIP2-Base",
+        display_name="SigLIP 2-Base",
         timm_id="vit_base_patch16_siglip_384.v2_webli",
         native_img_size=384,
-        family="Vision-Language ViT",
+        family="ViT",
         default_batch_size=32,
-        default_ft_lr=2e-5,
-        default_head_lr=1e-3,
+        default_ft_lr=3e-5,
+        default_head_lr=3e-4,
+        citation_key="tschannen2025siglip2",
     ),
     "eva02_base": ModelSpec(
         key="eva02_base",
         display_name="EVA-02 Base (WasteSense)",
         timm_id="eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
         native_img_size=448,
-        family="MIM ViT",
-        default_batch_size=16,
-        default_ft_lr=2e-5,
-        default_head_lr=1e-3,
+        family="ViT",
+        default_batch_size=32,
+        default_ft_lr=3e-5,
+        default_head_lr=3e-4,
+        citation_key="fang2023eva02",
     ),
 }
 

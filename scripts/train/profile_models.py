@@ -75,7 +75,7 @@ def profile_single_model(
     data_cfg = resolve_model_data_config(model)
     mean = tuple(float(v) for v in data_cfg.get("mean", (0.485, 0.456, 0.406)))
     std = tuple(float(v) for v in data_cfg.get("std", (0.229, 0.224, 0.225)))
-    _, eval_tf, _ = build_transforms(img_size, mean, std)
+    _, eval_tf, _, _, _ = build_transforms(img_size, mean, std)
 
     total_params = int(sum(p.numel() for p in model.parameters()))
 
