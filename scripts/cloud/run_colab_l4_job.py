@@ -1,26 +1,30 @@
 """End-to-end Google Colab CLI L4 orchestrator for WasteSense.
 
 Features:
-- Isolated ``--config`` file per session so multiple sessions run safely in parallel.
+- Isolated ``--config`` file per session so sessions never collide.
+- Prevents Windows idle sleep while running (restored automatically in ``finally``).
+- Prints the live Colab browser URL (``colab url``) right after provisioning.
 - Fast dataset staging on the Colab VM:
-  - ``--dataset-source uci_realwaste``: downloads RealWaste directly from UCI ML Repository (~5s).
+  - ``--dataset-source uci_realwaste``: downloads RealWaste directly from UCI (~5s).
   - ``--dataset-source zenodo_mmorwad``: downloads MMoRWaD directly from Zenodo (~10s).
-  - ``--dataset-zip <path>``: chunked upload (24 MB parts, SHA-256 verified) to stay safely
-    under Jupyter's ``/api/contents/`` per-request payload limit.
+  - ``--dataset-zip <path>``: chunked upload (24 MB parts, SHA-256 verified).
 - Verifies 100% of split manifest image paths exist on the VM before training starts.
-- Per-model execution loop with automatic skip of locally completed folds.
-- Per-model incremental chunked download (24 MB parts, 3x retry, SHA-256 verified) of
+- Streams every single epoch of ``run_suite.py`` live over IPython iopub (via Popen).
+- Per-fold incremental chunked download (24 MB parts, 3x retry, SHA-256 verified) of
   ``metrics.json``, ``test_predictions.csv``, and fp16 ``best_model.pt`` checkpoints directly
   into local ``results/``, then cleans remote artifacts so disk stays lean.
+- Automatically skips folds already completed locally (safe to resume at any point).
 - ALWAYS runs ``colab stop`` in a ``finally`` block so zero idle compute units are wasted.
 """
 
 from __future__ import annotations
 
 import argparse
+import ctypes
 import hashlib
 import json
 from pathlib import Path
+import platform
 import subprocess
 import sys
 import tarfile
@@ -34,6 +38,19 @@ from model_registry import MODEL_REGISTRY, PRIMARY_SPLIT_REGIME  # noqa: E402
 COLAB_EXE = REPO_ROOT / ".venv" / "Scripts" / "colab.exe"
 REPO_URL = "https://github.com/WhoCares258/WasteSense.git"
 CHUNK_BYTES = 24 * 1024 * 1024  # 24 MB (~32 MB base64 JSON — safely under Jupyter proxy limit)
+
+ES_CONTINUOUS = 0x80000000
+ES_SYSTEM_REQUIRED = 0x00000001
+
+
+def set_windows_keep_awake(enable: bool) -> None:
+    if platform.system() != "Windows":
+        return
+    try:
+        flags = (ES_CONTINUOUS | ES_SYSTEM_REQUIRED) if enable else ES_CONTINUOUS
+        ctypes.windll.kernel32.SetThreadExecutionState(flags)
+    except Exception:
+        pass
 
 
 def run_cmd(cmd: list[str], check: bool = True, retries: int = 1, retry_sleep: float = 5.0) -> subprocess.CompletedProcess:
@@ -130,7 +147,7 @@ def chunked_download_and_extract(
     """Tar remote result subdirs, split into 24 MB chunks, download, verify SHA-256, extract."""
     manifest_remote = f"/content/dl_{tag}_manifest.json"
     pack_code = f"""
-import hashlib, json, shutil, tarfile
+import hashlib, json, tarfile
 from pathlib import Path
 
 repo = Path("/content/WasteSense")
@@ -272,22 +289,19 @@ def main() -> None:
     if args.dataset_zip and not args.dataset_zip.exists():
         raise FileNotFoundError(f"Dataset zip not found: {args.dataset_zip}")
 
-    # Check if everything is already done locally before even provisioning a VM
-    pending_by_model: dict[str, list[tuple[int, int, str]]] = {}
+    # Collect pending (model, fold, seed, rel_dir) tasks
+    pending_jobs: list[tuple[str, int, int, str]] = []
     for model in args.models:
-        missing = []
-        for fold in args.folds:
-            for seed in args.seeds:
+        for seed in args.seeds:
+            for fold in args.folds:
                 done, rel_dir = is_fold_done_locally(
                     args.dataset, regime, model, fold, seed, args.ft_mode,
                     args.img_size, args.run_tag, require_ckpt=not args.no_save_checkpoint
                 )
                 if not done:
-                    missing.append((fold, seed, rel_dir))
-        if missing:
-            pending_by_model[model] = missing
+                    pending_jobs.append((model, fold, seed, rel_dir))
 
-    if not pending_by_model:
+    if not pending_jobs:
         print(f"=== [{args.session}] All requested runs already exist locally. Skipping VM allocation! ===", flush=True)
         return
 
@@ -296,10 +310,13 @@ def main() -> None:
     colab_base = [str(COLAB_EXE), "--config", str(cfg_path)]
 
     t0 = time.perf_counter()
-    print(f"=== [{args.session}] Provisioning Colab {args.gpu} VM ({len(pending_by_model)} models pending) ===", flush=True)
-    run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu], check=True, retries=30, retry_sleep=60.0)
-
+    set_windows_keep_awake(True)
+    print(f"=== [{args.session}] Provisioning Colab {args.gpu} VM ({len(pending_jobs)} folds pending) ===", flush=True)
     try:
+        run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu], check=True, retries=30, retry_sleep=60.0)
+        # Print browser URL so user can inspect the live VM if desired
+        run_cmd([*colab_base, "url", "-s", args.session], check=False)
+
         # 1. Setup repo + install deps + stage dataset
         if args.dataset_zip:
             remote_zip = f"/content/{args.dataset_zip.name}"
@@ -322,7 +339,6 @@ extract_tmp.mkdir(exist_ok=True)
 with zipfile.ZipFile(uci_zip, "r") as zf:
     zf.extractall(extract_tmp)
 uci_zip.unlink(missing_ok=True)
-# Locate the RealWaste folder containing Cardboard/, Metal/, etc.
 candidates = [p for p in extract_tmp.rglob("Cardboard") if p.is_dir()]
 assert candidates, "Could not locate RealWaste class directories inside UCI zip"
 rw_src = candidates[0].parent
@@ -347,7 +363,6 @@ color_dir.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(z_zip, "r") as zf:
     zf.extractall(color_dir)
 z_zip.unlink(missing_ok=True)
-# Ensure MMoRWaD/color_img/color_img/*.png layout matches split manifests
 if not (color_dir / "color_img").exists():
     inner = color_dir / "color_img"
     inner.mkdir(exist_ok=True)
@@ -376,34 +391,30 @@ subprocess.run(["pip", "install", "-q", "-r", str(repo / "requirements.txt"), "h
 
 {stage_code}
 
-# Verify 100% of split manifest image paths exist before training!
 split_csv = repo / "splits" / {args.dataset!r} / {regime!r} / "fold_0.csv"
 with open(split_csv, newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 missing = [r["path"] for r in rows if not (repo / r["path"]).exists()]
 assert not missing, f"Missing {{len(missing)}}/{{len(rows)}} images! First 5: {{missing[:5]}}"
 print(f"[remote] Verified 100% of {{len(rows)}} images in {{split_csv.relative_to(repo)}}!", flush=True)
-subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], check=False)
+gpu_info = subprocess.check_output(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], text=True).strip()
+print(f"[remote] GPU: {{gpu_info}}", flush=True)
 """
         print(f"=== [{args.session}] Setting up environment & dataset ===", flush=True)
         exec_remote_python(colab_base, args.session, setup_script)
 
-        # 2. Run one model at a time and incrementally download its results + fp16 checkpoints!
-        for model, pending_runs in pending_by_model.items():
-            folds_needed = sorted({f for f, _, _ in pending_runs})
-            seeds_needed = sorted({s for _, s, _ in pending_runs})
-            rel_dirs = [r for _, _, r in pending_runs]
-
+        # 2. Run one fold at a time, streaming EVERY line live, and immediately sync each fold locally!
+        for idx, (model, fold, seed, rel_dir) in enumerate(pending_jobs, start=1):
             suite_args = [
                 "python3", "-u", "scripts/train/run_suite.py",
                 "--dataset", args.dataset,
                 "--regime", regime,
                 "--models", model,
-                "--folds", *[str(f) for f in folds_needed],
+                "--folds", str(fold),
                 "--ft-mode", args.ft_mode,
                 "--epochs", str(args.epochs),
                 "--lr-warmup-epochs", str(args.lr_warmup_epochs),
-                "--seeds", *[str(s) for s in seeds_needed],
+                "--seeds", str(seed),
                 "--cache-images-ram",
                 "--output-dir", "/content/WasteSense/results",
             ]
@@ -415,29 +426,37 @@ subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noh
                 suite_args.extend(["--run-tag", args.run_tag])
 
             train_script = f"""
-import os, subprocess
+import os, subprocess, sys
 os.environ["HF_XET_HIGH_PERFORMANCE"] = "1"
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
+os.environ["PYTHONUNBUFFERED"] = "1"
 cmd = {suite_args!r}
 print("[remote] Launching:", " ".join(cmd), flush=True)
-subprocess.run(cmd, cwd="/content/WasteSense", check=True)
+proc = subprocess.Popen(cmd, cwd="/content/WasteSense", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+assert proc.stdout is not None
+for line in proc.stdout:
+    print(line, end="", flush=True)
+rc = proc.wait()
+if rc != 0:
+    sys.exit(rc)
 """
-            print(f"=== [{args.session}] Training {model} (folds={folds_needed}, seeds={seeds_needed}) ===", flush=True)
+            print(f"=== [{args.session}] ({idx}/{len(pending_jobs)}) Training {model} fold={fold} seed={seed} ===", flush=True)
             exec_remote_python(colab_base, args.session, train_script)
 
-            tag = f"{args.dataset}_{model}"
+            tag = f"{args.dataset}_{model}_f{fold}_s{seed}"
             chunked_download_and_extract(
                 colab_base=colab_base,
                 session=args.session,
-                remote_rel_dirs=rel_dirs,
+                remote_rel_dirs=[rel_dir],
                 tag=tag,
                 work_dir=args.config_dir,
                 local_results_root=REPO_ROOT / "results",
             )
 
-        print(f"=== [{args.session}] ALL MODELS COMPLETE & SAVED LOCALLY in {(time.perf_counter() - t0)/60:.1f} min ===", flush=True)
+        print(f"=== [{args.session}] ALL {len(pending_jobs)} FOLDS COMPLETE & SAVED LOCALLY in {(time.perf_counter() - t0)/60:.1f} min ===", flush=True)
 
     finally:
+        set_windows_keep_awake(False)
         print(f"=== [{args.session}] Stopping Colab VM (zero idle billing) ===", flush=True)
         subprocess.run([*colab_base, "stop", "-s", args.session], check=False)
 
