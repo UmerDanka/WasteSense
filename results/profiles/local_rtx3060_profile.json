@@ -1,0 +1,290 @@
+{
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.6.0+cu126",
+  "timm": "1.0.31",
+  "cuda": "12.6",
+  "profiles": [
+    {
+      "model_key": "mobilenetv4",
+      "display_name": "MobileNetV4-Conv-M",
+      "timm_id": "mobilenetv4_conv_medium.e500_r256_in1k",
+      "family": "Compact CNN",
+      "img_size": 256,
+      "total_params": 8442198,
+      "params_m": 8.44,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 15,
+      "timed_iters": 60,
+      "preprocess": {
+        "mean_ms": 31.155,
+        "median_ms": 30.892,
+        "p95_ms": 32.563,
+        "p99_ms": 37.829
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.282,
+        "median_ms": 0.275,
+        "p95_ms": 0.361,
+        "p99_ms": 0.406
+      },
+      "forward_inference": {
+        "mean_ms": 11.317,
+        "median_ms": 10.297,
+        "p95_ms": 18.54,
+        "p99_ms": 18.897
+      },
+      "prediction_readback": {
+        "mean_ms": 0.263,
+        "median_ms": 0.116,
+        "p95_ms": 0.216,
+        "p99_ms": 3.427
+      },
+      "total_end_to_end": {
+        "mean_ms": 43.017,
+        "median_ms": 41.546,
+        "p95_ms": 50.301,
+        "p99_ms": 57.016
+      },
+      "throughput_b1_img_s": 23.25,
+      "peak_vram_b1_mb": 59.3,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 1619.83,
+      "peak_vram_batch_mb": 230.3
+    },
+    {
+      "model_key": "convnextv2_base",
+      "display_name": "ConvNeXt V2-Base",
+      "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+      "family": "Modern CNN",
+      "img_size": 384,
+      "total_params": 87698950,
+      "params_m": 87.7,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 15,
+      "timed_iters": 60,
+      "preprocess": {
+        "mean_ms": 36.502,
+        "median_ms": 35.633,
+        "p95_ms": 38.616,
+        "p99_ms": 50.826
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.402,
+        "median_ms": 0.389,
+        "p95_ms": 0.489,
+        "p99_ms": 0.711
+      },
+      "forward_inference": {
+        "mean_ms": 22.892,
+        "median_ms": 23.139,
+        "p95_ms": 26.1,
+        "p99_ms": 27.333
+      },
+      "prediction_readback": {
+        "mean_ms": 0.196,
+        "median_ms": 0.162,
+        "p95_ms": 0.328,
+        "p99_ms": 0.38
+      },
+      "total_end_to_end": {
+        "mean_ms": 59.991,
+        "median_ms": 59.651,
+        "p95_ms": 64.799,
+        "p99_ms": 71.584
+      },
+      "throughput_b1_img_s": 16.67,
+      "peak_vram_b1_mb": 531.2,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 80.56,
+      "peak_vram_batch_mb": 2272.9
+    },
+    {
+      "model_key": "vit_b16",
+      "display_name": "ViT-B/16",
+      "timm_id": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+      "family": "Conventional ViT",
+      "img_size": 224,
+      "total_params": 85803270,
+      "params_m": 85.8,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 15,
+      "timed_iters": 60,
+      "preprocess": {
+        "mean_ms": 31.291,
+        "median_ms": 31.179,
+        "p95_ms": 32.801,
+        "p99_ms": 33.652
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.241,
+        "median_ms": 0.229,
+        "p95_ms": 0.316,
+        "p99_ms": 0.398
+      },
+      "forward_inference": {
+        "mean_ms": 8.451,
+        "median_ms": 8.748,
+        "p95_ms": 10.312,
+        "p99_ms": 10.599
+      },
+      "prediction_readback": {
+        "mean_ms": 0.162,
+        "median_ms": 0.152,
+        "p95_ms": 0.22,
+        "p99_ms": 0.308
+      },
+      "total_end_to_end": {
+        "mean_ms": 40.144,
+        "median_ms": 40.296,
+        "p95_ms": 42.381,
+        "p99_ms": 44.341
+      },
+      "throughput_b1_img_s": 24.91,
+      "peak_vram_b1_mb": 520.1,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 514.63,
+      "peak_vram_batch_mb": 669.9
+    },
+    {
+      "model_key": "dinov3_base",
+      "display_name": "DINOv3-Base",
+      "timm_id": "vit_base_patch16_dinov3.lvd1689m",
+      "family": "Self-Supervised ViT",
+      "img_size": 224,
+      "total_params": 85645830,
+      "params_m": 85.65,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 15,
+      "timed_iters": 60,
+      "preprocess": {
+        "mean_ms": 31.61,
+        "median_ms": 31.559,
+        "p95_ms": 32.751,
+        "p99_ms": 34.466
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.252,
+        "median_ms": 0.253,
+        "p95_ms": 0.305,
+        "p99_ms": 0.346
+      },
+      "forward_inference": {
+        "mean_ms": 12.386,
+        "median_ms": 12.553,
+        "p95_ms": 14.453,
+        "p99_ms": 14.623
+      },
+      "prediction_readback": {
+        "mean_ms": 0.195,
+        "median_ms": 0.174,
+        "p95_ms": 0.309,
+        "p99_ms": 0.381
+      },
+      "total_end_to_end": {
+        "mean_ms": 44.443,
+        "median_ms": 44.431,
+        "p95_ms": 47.047,
+        "p99_ms": 48.567
+      },
+      "throughput_b1_img_s": 22.5,
+      "peak_vram_b1_mb": 519.6,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 361.83,
+      "peak_vram_batch_mb": 672.1
+    },
+    {
+      "model_key": "siglip2_base",
+      "display_name": "SigLIP2-Base",
+      "timm_id": "vit_base_patch16_siglip_384.v2_webli",
+      "family": "Vision-Language ViT",
+      "img_size": 384,
+      "total_params": 93180678,
+      "params_m": 93.18,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 15,
+      "timed_iters": 60,
+      "preprocess": {
+        "mean_ms": 39.175,
+        "median_ms": 38.748,
+        "p95_ms": 42.194,
+        "p99_ms": 54.179
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.44,
+        "median_ms": 0.423,
+        "p95_ms": 0.556,
+        "p99_ms": 0.639
+      },
+      "forward_inference": {
+        "mean_ms": 16.064,
+        "median_ms": 16.415,
+        "p95_ms": 18.704,
+        "p99_ms": 18.828
+      },
+      "prediction_readback": {
+        "mean_ms": 0.231,
+        "median_ms": 0.231,
+        "p95_ms": 0.311,
+        "p99_ms": 0.368
+      },
+      "total_end_to_end": {
+        "mean_ms": 55.91,
+        "median_ms": 55.529,
+        "p95_ms": 59.595,
+        "p99_ms": 68.318
+      },
+      "throughput_b1_img_s": 17.89,
+      "peak_vram_b1_mb": 565.2,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 151.67,
+      "peak_vram_batch_mb": 1025.2
+    },
+    {
+      "model_key": "eva02_base",
+      "display_name": "EVA-02 Base (WasteSense)",
+      "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
+      "family": "MIM ViT",
+      "img_size": 448,
+      "total_params": 86353158,
+      "params_m": 86.35,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 15,
+      "timed_iters": 60,
+      "preprocess": {
+        "mean_ms": 44.132,
+        "median_ms": 42.711,
+        "p95_ms": 55.587,
+        "p99_ms": 59.716
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.484,
+        "median_ms": 0.456,
+        "p95_ms": 0.642,
+        "p99_ms": 0.816
+      },
+      "forward_inference": {
+        "mean_ms": 26.422,
+        "median_ms": 27.108,
+        "p95_ms": 29.243,
+        "p99_ms": 29.961
+      },
+      "prediction_readback": {
+        "mean_ms": 0.304,
+        "median_ms": 0.296,
+        "p95_ms": 0.424,
+        "p99_ms": 0.537
+      },
+      "total_end_to_end": {
+        "mean_ms": 71.342,
+        "median_ms": 70.374,
+        "p95_ms": 82.412,
+        "p99_ms": 87.554
+      },
+      "throughput_b1_img_s": 14.02,
+      "peak_vram_b1_mb": 562.2,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 56.56,
+      "peak_vram_batch_mb": 1697.4
+    }
+  ]
+}
