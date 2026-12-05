@@ -98,7 +98,7 @@ def run_single(
     scaler = torch.amp.GradScaler("cuda", enabled=(amp_dtype == torch.float16))
 
     t_start = time.perf_counter()
-    print(f"\n[WasteSense Suite] {spec.display_name} | {dataset}/{regime}/fold_{fold} | {ft_mode} {epochs}ep | {img_size}px")
+    print(f"\n[WasteSense Suite] {spec.display_name} | {dataset}/{regime}/fold_{fold} | {ft_mode} {epochs}ep | {img_size}px", flush=True)
 
     create_kwargs: dict[str, object] = {"pretrained": True, "num_classes": len(classes)}
     try:
@@ -112,7 +112,8 @@ def run_single(
     std = tuple(float(v) for v in data_cfg.get("std", (0.229, 0.224, 0.225)))
     train_tf, eval_tf, tf_meta = build_transforms(img_size, mean, std)
 
-    num_workers = 0 if (platform.system() == "Windows" or ram_cache is not None) else min(4, os.cpu_count() or 2)
+    # On Linux/Colab L4, fork shares ram_cache with zero copy -> 4 workers parallelize CPU transforms!
+    num_workers = 0 if platform.system() == "Windows" else min(4, os.cpu_count() or 2)
     loader_kwargs: dict[str, object] = {
         "batch_size": batch_size,
         "num_workers": num_workers,
@@ -158,7 +159,10 @@ def run_single(
             stage = 2
 
         t_ep = time.perf_counter()
-        tr_loss = train_one_epoch(model, train_loader, criterion, optimizer, scaler, device, amp_dtype, grad_accum)
+        tr_loss = train_one_epoch(
+            model, train_loader, criterion, optimizer, scaler, device, amp_dtype, grad_accum,
+            backbone_frozen=(stage == 1),
+        )
         scheduler.step()
         val_res = evaluate(model, val_loader, criterion, device, amp_dtype)
         ep_sec = time.perf_counter() - t_ep
@@ -182,7 +186,8 @@ def run_single(
         print(
             f"  Ep {epoch:02d}/{epochs:02d} (S{stage}) | tr={tr_loss:.4f} val={val_res['loss']:.4f} "
             f"acc={100*val_res['accuracy']:.2f}% f1={100*val_res['macro_f1']:.2f}% "
-            f"worst={100*val_res['worst_class_recall']:.2f}% ({ep_sec:.1f}s)"
+            f"worst={100*val_res['worst_class_recall']:.2f}% ({ep_sec:.1f}s)",
+            flush=True,
         )
 
     assert best_state is not None
@@ -283,7 +288,8 @@ def run_single(
     print(
         f"[DONE] {model_key} fold_{fold} | Acc={100*test_res['accuracy']:.2f}% "
         f"Macro-F1={100*test_res['macro_f1']:.2f}% Worst={100*test_res['worst_class_recall']:.2f}% "
-        f"| VRAM={peak_vram_mb:.0f}MB | {total_sec:.1f}s"
+        f"| VRAM={peak_vram_mb:.0f}MB | {total_sec:.1f}s",
+        flush=True,
     )
 
     if sync_dir is not None:
@@ -335,7 +341,7 @@ def main() -> None:
         with ThreadPoolExecutor(max_workers=max_io_workers) as pool:
             imgs = list(pool.map(lambda p: load_and_prescale_image(args.data_root / p, cap_side), all_rel))
         ram_cache = dict(zip(all_rel, imgs))
-        print(f"[Suite] Shared RAM cache loaded {len(ram_cache)} images (max_side={cap_side}) in {time.perf_counter() - t0:.2f}s")
+        print(f"[Suite] Shared RAM cache loaded {len(ram_cache)} images (max_side={cap_side}) in {time.perf_counter() - t0:.2f}s", flush=True)
 
     for model_key in args.models:
         for seed in args.seeds:

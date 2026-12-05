@@ -264,8 +264,15 @@ def train_one_epoch(
     amp_dtype: torch.dtype | None,
     grad_accum: int,
     max_grad_norm: float = 1.0,
+    backbone_frozen: bool = False,
 ) -> float:
     model.train()
+    if backbone_frozen:
+        # Keep frozen BatchNorm running statistics intact during Stage-1 / frozen-head training
+        for m in model.modules():
+            if isinstance(m, nn.modules.batchnorm._BatchNorm):
+                if all(not p.requires_grad for p in m.parameters()):
+                    m.eval()
     optimizer.zero_grad(set_to_none=True)
     total_loss = 0.0
     total_n = 0
@@ -445,7 +452,10 @@ def main() -> None:
             stage = 2
 
         t_ep = time.perf_counter()
-        train_loss = train_one_epoch(model, train_loader, criterion, optimizer, scaler, device, amp_dtype, grad_accum)
+        train_loss = train_one_epoch(
+            model, train_loader, criterion, optimizer, scaler, device, amp_dtype, grad_accum,
+            backbone_frozen=(stage == 1),
+        )
         scheduler.step()
         val_res = evaluate(model, val_loader, criterion, device, amp_dtype)
         ep_sec = time.perf_counter() - t_ep
@@ -471,7 +481,8 @@ def main() -> None:
         print(
             f"  Ep {epoch:02d}/{args.epochs:02d} (S{stage}) | tr_loss={train_loss:.4f} "
             f"val_loss={val_res['loss']:.4f} val_acc={100*val_res['accuracy']:.2f}% "
-            f"val_f1={100*val_res['macro_f1']:.2f}% worst_rec={100*val_res['worst_class_recall']:.2f}% ({ep_sec:.1f}s)"
+            f"val_f1={100*val_res['macro_f1']:.2f}% worst_rec={100*val_res['worst_class_recall']:.2f}% ({ep_sec:.1f}s)",
+            flush=True,
         )
 
     assert best_state is not None
