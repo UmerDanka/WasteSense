@@ -1,23 +1,23 @@
-"""Generate verified 5-fold Stratified Random and Group-Aware CV split manifests.
+"""Generate verified cyclic 60/20/20 5-fold Stratified Random and Group-Aware CV split manifests.
 
-Regimes generated under ``splits/`` (all 5-fold CV, 64% train / 16% val / 20% test):
+Cyclic 5-fold CV design (exact 60% train / 20% val / 20% test):
+- Partition the dataset into 5 disjoint stratified (or stratified-group) folds F0..F4.
+- For fold k in 0..4: Test = F_k (20%), Val = F_{(k+1)%5} (20%), Train = remaining 3 folds (60%).
+- Every image appears in test exactly once AND in val exactly once across the 5 folds.
+
+Regimes generated under ``splits/``:
 - ``trashnet`` (2,524 unique images, 3 exact-conflict labels corrected):
-    - ``random_5fold``: StratifiedKFold(5) + inner StratifiedKFold(5) (val=20% of trainval)
+    - ``random_5fold``: StratifiedKFold(5)
     - ``group_sscd070_5fold``: StratifiedGroupKFold(5) using SSCD >= 0.70 connected components
+    - ``group_sscd060_dino084_5fold``: Sensitivity check (SSCD >= 0.60 AND DINOv2 >= 0.84)
 - ``realwaste`` (4,752 images):
     - ``random_5fold``: StratifiedKFold(5)
     - ``group_sscd070_5fold``: StratifiedGroupKFold(5) using SSCD >= 0.70 connected components
+    - ``group_sscd060_dino084_5fold``: Sensitivity check (SSCD >= 0.60 AND DINOv2 >= 0.84)
 - ``mmorwad`` (3,300 images, 721 physical Item IDs):
     - ``random_5fold``: StratifiedKFold(5)
     - ``group_item_5fold``: StratifiedGroupKFold(5) using ground-truth 721 physical Item IDs
     - ``group_centered_sscd065_5fold``: StratifiedGroupKFold(5) using mean-centered SSCD >= 0.65
-
-Every fold is verified for:
-1. Mutual exclusivity of train, val, and test image sets.
-2. Exact 100% out-of-fold test coverage (each image appears in test exactly once).
-3. Zero group/item overlap across train/val/test in every group-aware fold.
-4. Measurement of cross-partition leakage rate in random splits (fraction of test
-   images that share a similarity group or physical item with the training set).
 """
 
 from __future__ import annotations
@@ -39,12 +39,15 @@ SEED = 42
 N_FOLDS = 5
 
 
-def load_dataset_manifest(dataset: str) -> tuple[pd.DataFrame, np.ndarray]:
-    """Load manifest aligned with embedding order and return (df, sscd_embeddings)."""
-    z = np.load(EMB_DIR / f"{dataset}_sscd.npz", allow_pickle=True)
-    paths = [str(p).replace("\\", "/") for p in z["paths"]]
-    emb = z["embeddings"].astype(np.float32)
-    emb = emb / np.clip(np.linalg.norm(emb, axis=1, keepdims=True), 1e-12, None)
+def load_dataset_manifest(dataset: str) -> tuple[pd.DataFrame, np.ndarray, np.ndarray]:
+    """Load manifest aligned with embedding order and return (df, sscd_emb, dino_emb)."""
+    z_s = np.load(EMB_DIR / f"{dataset}_sscd.npz", allow_pickle=True)
+    z_d = np.load(EMB_DIR / f"{dataset}_dinov2.npz", allow_pickle=True)
+    paths = [str(p).replace("\\", "/") for p in z_s["paths"]]
+    emb_s = z_s["embeddings"].astype(np.float32)
+    emb_d = z_d["embeddings"].astype(np.float32)
+    emb_s = emb_s / np.clip(np.linalg.norm(emb_s, axis=1, keepdims=True), 1e-12, None)
+    emb_d = emb_d / np.clip(np.linalg.norm(emb_d, axis=1, keepdims=True), 1e-12, None)
 
     df = pd.read_csv(AUDIT_DIR / dataset / "images.csv")
     df["path"] = df["path"].astype(str).str.replace("\\", "/", regex=False)
@@ -65,7 +68,22 @@ def load_dataset_manifest(dataset: str) -> tuple[pd.DataFrame, np.ndarray]:
 
     df = df.set_index("path").loc[paths].reset_index()
     df["sample_idx"] = np.arange(len(df), dtype=np.int32)
-    return df, emb
+    return df, emb_s, emb_d
+
+
+def sscd_dino_groups(emb_s: np.ndarray, emb_d: np.ndarray, t_sscd: float, t_dino: float) -> np.ndarray:
+    """Compute connected-component group IDs from SSCD >= t_sscd AND DINOv2 >= t_dino."""
+    sim_s = emb_s @ emb_s.T
+    sim_d = emb_d @ emb_d.T
+    ri, ci = np.where(np.triu((sim_s >= t_sscd) & (sim_d >= t_dino), k=1))
+    g = nx.Graph()
+    g.add_nodes_from(range(len(emb_s)))
+    g.add_edges_from(zip(ri.tolist(), ci.tolist()))
+    comp = np.empty(len(emb_s), dtype=np.int32)
+    for cid, nodes in enumerate(nx.connected_components(g)):
+        for u in nodes:
+            comp[u] = cid
+    return comp
 
 
 def sscd_groups(emb: np.ndarray, threshold: float, mean_center: bool = False) -> np.ndarray:
@@ -86,36 +104,33 @@ def sscd_groups(emb: np.ndarray, threshold: float, mean_center: bool = False) ->
     return comp
 
 
+def _cyclic_folds_from_partitions(partitions: list[np.ndarray]) -> list[dict[str, np.ndarray]]:
+    """Build cyclic 60/20/20 splits: test=F_k, val=F_{(k+1)%5}, train=other 3 folds."""
+    folds = []
+    for k in range(N_FOLDS):
+        test_idx = np.sort(partitions[k])
+        val_idx = np.sort(partitions[(k + 1) % N_FOLDS])
+        train_idx = np.sort(np.concatenate([partitions[j] for j in range(N_FOLDS) if j not in (k, (k + 1) % N_FOLDS)]))
+        folds.append({"fold": k, "train": train_idx, "val": val_idx, "test": test_idx})
+    return folds
+
+
 def make_random_5fold(df: pd.DataFrame) -> list[dict[str, np.ndarray]]:
-    """5-fold StratifiedKFold (20% test), with 20% of trainval as val (64/16/20)."""
+    """Cyclic 5-fold StratifiedKFold (60% train / 20% val / 20% test)."""
     y = df["effective_label"].to_numpy()
     idx_all = np.arange(len(df))
     skf = StratifiedKFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
-    folds = []
-    for fold_id, (trainval_idx, test_idx) in enumerate(skf.split(idx_all, y)):
-        inner_skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED + 100 + fold_id)
-        tr_rel, va_rel = next(inner_skf.split(trainval_idx, y[trainval_idx]))
-        train_idx = np.sort(trainval_idx[tr_rel])
-        val_idx = np.sort(trainval_idx[va_rel])
-        test_idx = np.sort(test_idx)
-        folds.append({"fold": fold_id, "train": train_idx, "val": val_idx, "test": test_idx})
-    return folds
+    partitions = [test_idx for _, test_idx in skf.split(idx_all, y)]
+    return _cyclic_folds_from_partitions(partitions)
 
 
 def make_group_5fold(df: pd.DataFrame, groups: np.ndarray) -> list[dict[str, np.ndarray]]:
-    """5-fold StratifiedGroupKFold (20% test), with 20% of trainval as val (64/16/20)."""
+    """Cyclic 5-fold StratifiedGroupKFold (60% train / 20% val / 20% test)."""
     y = df["effective_label"].to_numpy()
     idx_all = np.arange(len(df))
     sgkf = StratifiedGroupKFold(n_splits=N_FOLDS, shuffle=True, random_state=SEED)
-    folds = []
-    for fold_id, (trainval_idx, test_idx) in enumerate(sgkf.split(idx_all, y, groups)):
-        inner_sgkf = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=SEED + 100 + fold_id)
-        tr_rel, va_rel = next(inner_sgkf.split(trainval_idx, y[trainval_idx], groups[trainval_idx]))
-        train_idx = np.sort(trainval_idx[tr_rel])
-        val_idx = np.sort(trainval_idx[va_rel])
-        test_idx = np.sort(test_idx)
-        folds.append({"fold": fold_id, "train": train_idx, "val": val_idx, "test": test_idx})
-    return folds
+    partitions = [test_idx for _, test_idx in sgkf.split(idx_all, y, groups)]
+    return _cyclic_folds_from_partitions(partitions)
 
 
 def verify_and_save_regime(
@@ -230,27 +245,35 @@ def main() -> None:
     all_summaries = {}
 
     # 1. TrashNet
-    tn_df, tn_emb = load_dataset_manifest("trashnet")
+    tn_df, tn_emb, tn_dino = load_dataset_manifest("trashnet")
     tn_groups = sscd_groups(tn_emb, threshold=0.70, mean_center=False)
+    tn_groups_strict = sscd_dino_groups(tn_emb, tn_dino, t_sscd=0.60, t_dino=0.84)
     all_summaries["trashnet_random_5fold"] = verify_and_save_regime(
         "trashnet", "random_5fold", tn_df, make_random_5fold(tn_df), tn_groups, enforce_zero_group_overlap=False
     )
     all_summaries["trashnet_group_sscd070_5fold"] = verify_and_save_regime(
         "trashnet", "group_sscd070_5fold", tn_df, make_group_5fold(tn_df, tn_groups), tn_groups, enforce_zero_group_overlap=True
     )
+    all_summaries["trashnet_group_sscd060_dino084_5fold"] = verify_and_save_regime(
+        "trashnet", "group_sscd060_dino084_5fold", tn_df, make_group_5fold(tn_df, tn_groups_strict), tn_groups_strict, enforce_zero_group_overlap=True
+    )
 
     # 2. RealWaste
-    rw_df, rw_emb = load_dataset_manifest("realwaste")
+    rw_df, rw_emb, rw_dino = load_dataset_manifest("realwaste")
     rw_groups = sscd_groups(rw_emb, threshold=0.70, mean_center=False)
+    rw_groups_strict = sscd_dino_groups(rw_emb, rw_dino, t_sscd=0.60, t_dino=0.84)
     all_summaries["realwaste_random_5fold"] = verify_and_save_regime(
         "realwaste", "random_5fold", rw_df, make_random_5fold(rw_df), rw_groups, enforce_zero_group_overlap=False
     )
     all_summaries["realwaste_group_sscd070_5fold"] = verify_and_save_regime(
         "realwaste", "group_sscd070_5fold", rw_df, make_group_5fold(rw_df, rw_groups), rw_groups, enforce_zero_group_overlap=True
     )
+    all_summaries["realwaste_group_sscd060_dino084_5fold"] = verify_and_save_regime(
+        "realwaste", "group_sscd060_dino084_5fold", rw_df, make_group_5fold(rw_df, rw_groups_strict), rw_groups_strict, enforce_zero_group_overlap=True
+    )
 
     # 3. MMoRWaD
-    mm_df, mm_emb = load_dataset_manifest("mmorwad")
+    mm_df, mm_emb, _ = load_dataset_manifest("mmorwad")
     mm_item_groups = pd.factorize(mm_df["item_name"])[0].astype(np.int32)
     mm_centered_groups = sscd_groups(mm_emb, threshold=0.65, mean_center=True)
 
