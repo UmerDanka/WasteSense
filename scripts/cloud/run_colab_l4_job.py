@@ -55,7 +55,7 @@ def exec_remote_python(colab_base: list[str], session: str, code: str) -> None:
         tmp.write(code)
         script_path = Path(tmp.name)
     try:
-        run_cmd([*colab_base, "exec", "-s", session, "-f", str(script_path)], check=True)
+        run_cmd([*colab_base, "exec", "-s", session, "--timeout", "0", "-f", str(script_path)], check=True)
     finally:
         script_path.unlink(missing_ok=True)
 
@@ -297,7 +297,7 @@ def main() -> None:
 
     t0 = time.perf_counter()
     print(f"=== [{args.session}] Provisioning Colab {args.gpu} VM ({len(pending_by_model)} models pending) ===", flush=True)
-    run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu], check=True)
+    run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu], check=True, retries=5, retry_sleep=30.0)
 
     try:
         # 1. Setup repo + install deps + stage dataset
