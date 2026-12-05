@@ -22,7 +22,7 @@ All six pretrained backbones (`timm==1.0.31`) are trained under a unified, pre-f
 | `mobilenetv4` | MobileNetV4-Conv-M | `mobilenetv4_conv_medium.e500_r256_in1k` | 256 | CNN | `1e-4` / `1e-3` |
 | `convnextv2_base` | ConvNeXt V2-Base | `convnextv2_base.fcmae_ft_in22k_in1k_384` | 384 | CNN | `1e-4` / `1e-3` |
 | `vit_b16` | ViT-B/16 | `vit_base_patch16_224.augreg2_in21k_ft_in1k` | 224 | ViT | `3e-5` / `3e-4` |
-| `dinov3_base` | DINOv3-Base | `vit_base_patch16_dinov3.lvd1689m` | 224 | ViT | `3e-5` / `3e-4` |
+| `dinov3_base` | DINOv3-Base | `vit_base_patch16_dinov3.lvd1689m` | 256 | ViT | `3e-5` / `3e-4` |
 | `siglip2_base` | SigLIP 2-Base | `vit_base_patch16_siglip_384.v2_webli` | 384 | ViT | `3e-5` / `3e-4` |
 | `eva02_base` | EVA-02 Base | `eva02_base_patch14_448.mim_in22k_ft_in22k_in1k` | 448 | ViT | `3e-5` / `3e-4` |
 

@@ -1,18 +1,11 @@
-"""Two-annotator error review tool and inter-annotator agreement calculator (#78).
+"""Two-annotator error review tool and inter-annotator agreement calculator (#57, #78, #80).
 
-Usage:
-1. Build a self-contained HTML review form for a target run's highest-confidence errors:
-   .venv\\Scripts\\python.exe scripts/eval/error_review_app.py build \\
-       --candidates results/summary/error_review_candidates.csv \\
-       --out results/summary/error_review_form.html --limit 60
-
-2. Both Annotator 1 and Annotator 2 open the HTML form locally in a browser, tag each
-   error into Prof. Jhanjhi's four categories (visual_ambiguity, mixed_materials,
-   possible_label_issue, clear_prediction_error), and export their CSVs.
-
-3. Compute Cohen's kappa and category breakdown:
-   .venv\\Scripts\\python.exe scripts/eval/error_review_app.py score \\
-       --annotator-a annotator1.csv --annotator-b annotator2.csv
+Fixes Audit B10:
+- Supports explicit ``--dataset``, ``--regime``, and ``--run-name`` filtering
+- Deduplicates by ``(dataset, regime, run_name, fold, sample_idx, path)``
+- Preserves full traceability fields (``regime``, ``run_name``, ``fold``, ``sample_idx``)
+  with proper RFC-4180 CSV quoting in exported annotations
+- Safely merges Annotator A and Annotator B on unique sample keys without Cartesian products.
 """
 
 from __future__ import annotations
@@ -42,11 +35,24 @@ def img_to_data_uri(img_path: Path) -> str:
     return f"data:image/{mime};base64,{base64.b64encode(data).decode('ascii')}"
 
 
-def cmd_build(candidates_csv: Path, out_html: Path, limit: int, dataset_filter: str | None) -> None:
+def cmd_build(
+    candidates_csv: Path,
+    out_html: Path,
+    limit: int,
+    dataset_filter: str | None,
+    regime_filter: str | None,
+    run_name_filter: str | None,
+) -> None:
     df = pd.read_csv(candidates_csv)
     if dataset_filter:
         df = df[df["dataset"] == dataset_filter]
-    df = df.sort_values("confidence", ascending=False).head(limit).reset_index(drop=True)
+    if regime_filter:
+        df = df[df["regime"] == regime_filter]
+    if run_name_filter:
+        df = df[df["run_name"] == run_name_filter]
+    df = df.sort_values("confidence", ascending=False)
+    df = df.drop_duplicates(subset=["dataset", "regime", "run_name", "fold", "sample_idx", "path"])
+    df = df.head(limit).reset_index(drop=True)
 
     cards = []
     for idx, r in df.iterrows():
@@ -58,9 +64,12 @@ def cmd_build(candidates_csv: Path, out_html: Path, limit: int, dataset_filter: 
         )
         cards.append(f"""
         <div class="card" data-idx="{idx}" data-dataset="{html.escape(str(r['dataset']))}"
+             data-regime="{html.escape(str(r['regime']))}" data-run="{html.escape(str(r['run_name']))}"
+             data-fold="{int(r['fold'])}" data-sidx="{int(r['sample_idx'])}"
              data-path="{html.escape(str(r['path']))}" data-true="{html.escape(str(r['true_label']))}"
              data-pred="{html.escape(str(r['pred_label']))}" data-conf="{float(r['confidence']):.4f}">
-          <div class="meta"><b>#{idx+1}</b> | {html.escape(str(r['dataset']))} | True: <span class="t">{html.escape(str(r['true_label']))}</span>
+          <div class="meta"><b>#{idx+1}</b> | {html.escape(str(r['dataset']))} (fold {int(r['fold'])}, id {int(r['sample_idx'])})<br>
+            True: <span class="t">{html.escape(str(r['true_label']))}</span>
             &rarr; Pred: <span class="p">{html.escape(str(r['pred_label']))}</span> ({100*float(r['confidence']):.1f}%)</div>
           <img src="{uri}" alt="{html.escape(str(r['path']))}">
           <div class="opts">{opts}</div>
@@ -94,15 +103,22 @@ document.addEventListener('change', () => {{
   const done = document.querySelectorAll('.card input[type=radio]:checked').length;
   document.getElementById('status').textContent = done + ' / ' + total + ' labeled';
 }});
+function csvCell(v) {{
+  return '"' + String(v ?? '').replace(/"/g, '""') + '"';
+}}
 function exportCSV() {{
   const ann = document.getElementById('annotator').value.trim() || 'annotator';
-  const rows = [['annotator','dataset','path','true_label','pred_label','confidence','category','note']];
+  const header = ['annotator','dataset','regime','run_name','fold','sample_idx','path','true_label','pred_label','confidence','category','note'];
+  const rows = [header.map(csvCell).join(',')];
   document.querySelectorAll('.card').forEach(c => {{
     const checked = c.querySelector('input[type=radio]:checked');
-    const note = c.querySelector('.note').value.replace(/"/g, '""');
-    rows.push([ann, c.dataset.dataset, c.dataset.path, c.dataset.true, c.dataset.pred, c.dataset.conf, checked ? checked.value : '', '"' + note + '"']);
+    const note = c.querySelector('.note').value;
+    rows.push([
+      ann, c.dataset.dataset, c.dataset.regime, c.dataset.run, c.dataset.fold, c.dataset.sidx,
+      c.dataset.path, c.dataset.true, c.dataset.pred, c.dataset.conf, checked ? checked.value : '', note
+    ].map(csvCell).join(','));
   }});
-  const blob = new Blob([rows.map(r => r.join(',')).join('\\n')], {{type: 'text/csv'}});
+  const blob = new Blob([rows.join('\\n')], {{type: 'text/csv'}});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'error_review_' + ann + '.csv'; a.click();
 }}
 </script></body></html>"""
@@ -112,9 +128,10 @@ function exportCSV() {{
 
 
 def cmd_score(path_a: Path, path_b: Path, out_json: Path | None) -> None:
-    a = pd.read_csv(path_a)
-    b = pd.read_csv(path_b)
-    merged = a.merge(b, on=["dataset", "path", "true_label", "pred_label"], suffixes=("_a", "_b"))
+    keys = ["dataset", "regime", "run_name", "fold", "sample_idx", "path", "true_label", "pred_label"]
+    a = pd.read_csv(path_a).drop_duplicates(subset=keys)
+    b = pd.read_csv(path_b).drop_duplicates(subset=keys)
+    merged = a.merge(b, on=keys, suffixes=("_a", "_b"), validate="one_to_one")
     merged = merged.dropna(subset=["category_a", "category_b"])
     kappa = float(cohen_kappa_score(merged["category_a"], merged["category_b"]))
     agree = float((merged["category_a"] == merged["category_b"]).mean())
@@ -139,6 +156,8 @@ def main() -> None:
     p_b.add_argument("--out", type=Path, required=True)
     p_b.add_argument("--limit", type=int, default=60)
     p_b.add_argument("--dataset", default=None)
+    p_b.add_argument("--regime", default=None)
+    p_b.add_argument("--run-name", default=None)
 
     p_s = sub.add_parser("score")
     p_s.add_argument("--annotator-a", type=Path, required=True)
@@ -147,7 +166,7 @@ def main() -> None:
 
     args = parser.parse_args()
     if args.cmd == "build":
-        cmd_build(args.candidates, args.out, args.limit, args.dataset)
+        cmd_build(args.candidates, args.out, args.limit, args.dataset, args.regime, args.run_name)
     else:
         cmd_score(args.annotator_a, args.annotator_b, args.out)
 

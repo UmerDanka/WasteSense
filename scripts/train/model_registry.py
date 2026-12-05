@@ -10,8 +10,9 @@ evaluating any of the 5 folds, per Supervisor Checklist #21):
     backbone_lr = 3e-5, head_lr = 3e-4 (10x differential head LR)
 - Convolutional Backbones (MobileNetV4-Conv-M, ConvNeXt V2-Base):
     backbone_lr = 1e-4, head_lr = 1e-3 (10x differential head LR)
-All models use AdamW (weight_decay=0.01, grad_clip=1.0), effective batch size 32,
-20 total epochs, 2-epoch (10%) linear LR warmup + 18-epoch cosine decay to 1e-6,
+All models use AdamW (weight_decay=0.01 on >=2D non-bias weights only,
+grad_clip=1.0), effective batch size 32, 20 total epochs, 2-epoch (10%)
+step-level linear LR warmup + 18-epoch cosine decay to 1% of peak LR,
 and unsmoothed CrossEntropyLoss across train, validation, and test.
 """
 
@@ -71,7 +72,7 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
         key="dinov3_base",
         display_name="DINOv3-Base",
         timm_id="vit_base_patch16_dinov3.lvd1689m",
-        native_img_size=224,
+        native_img_size=256,
         family="ViT",
         default_batch_size=32,
         default_ft_lr=3e-5,
