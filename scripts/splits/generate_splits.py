@@ -86,8 +86,13 @@ def sscd_dino_groups(emb_s: np.ndarray, emb_d: np.ndarray, t_sscd: float, t_dino
     return comp
 
 
-def sscd_groups(emb: np.ndarray, threshold: float, mean_center: bool = False) -> np.ndarray:
-    """Compute connected-component group IDs from SSCD cosine similarity."""
+def sscd_groups(
+    emb: np.ndarray,
+    threshold: float,
+    mean_center: bool = False,
+    extra_edges: list[tuple[int, int]] | None = None,
+) -> np.ndarray:
+    """Compute connected-component group IDs from SSCD cosine similarity (+ optional manual edges)."""
     e = emb.copy()
     if mean_center:
         e = e - e.mean(axis=0, keepdims=True)
@@ -97,11 +102,32 @@ def sscd_groups(emb: np.ndarray, threshold: float, mean_center: bool = False) ->
     g = nx.Graph()
     g.add_nodes_from(range(len(e)))
     g.add_edges_from(zip(ri.tolist(), ci.tolist()))
+    if extra_edges:
+        g.add_edges_from(extra_edges)
     comp = np.empty(len(e), dtype=np.int32)
     for cid, nodes in enumerate(nx.connected_components(g)):
         for u in nodes:
             comp[u] = cid
     return comp
+
+
+def load_manual_grouping_edges(dataset: str, df: pd.DataFrame) -> list[tuple[int, int]]:
+    """Return index pairs for all human-reviewed duplicate or uncertain pairs in manual_review.csv."""
+    mr_path = AUDIT_DIR / "manual_review.csv"
+    if not mr_path.exists():
+        return []
+    mr = pd.read_csv(mr_path)
+    mr = mr[mr["dataset"].astype(str).str.lower() == dataset]
+    p2i = {p: i for i, p in enumerate(df["path"].tolist())}
+    edges: list[tuple[int, int]] = []
+    for _, r in mr.iterrows():
+        dec = str(r["decision"]).strip().lower()
+        if dec in {"duplicate", "uncertain"}:
+            pa = str(r["path_a"]).replace("\\", "/")
+            pb = str(r["path_b"]).replace("\\", "/")
+            if pa in p2i and pb in p2i:
+                edges.append((p2i[pa], p2i[pb]))
+    return edges
 
 
 def _cyclic_folds_from_partitions(partitions: list[np.ndarray]) -> list[dict[str, np.ndarray]]:
@@ -244,9 +270,10 @@ def main() -> None:
     SPLITS_DIR.mkdir(parents=True, exist_ok=True)
     all_summaries = {}
 
-    # 1. TrashNet
+    # 1. TrashNet (union SSCD >= 0.70 with all human-reviewed duplicate/uncertain pairs so 0 known pairs can leak)
     tn_df, tn_emb, tn_dino = load_dataset_manifest("trashnet")
-    tn_groups = sscd_groups(tn_emb, threshold=0.70, mean_center=False)
+    tn_manual_edges = load_manual_grouping_edges("trashnet", tn_df)
+    tn_groups = sscd_groups(tn_emb, threshold=0.70, mean_center=False, extra_edges=tn_manual_edges)
     tn_groups_strict = sscd_dino_groups(tn_emb, tn_dino, t_sscd=0.60, t_dino=0.84)
     all_summaries["trashnet_random_5fold"] = verify_and_save_regime(
         "trashnet", "random_5fold", tn_df, make_random_5fold(tn_df), tn_groups, enforce_zero_group_overlap=False
@@ -258,9 +285,10 @@ def main() -> None:
         "trashnet", "group_sscd060_dino084_5fold", tn_df, make_group_5fold(tn_df, tn_groups_strict), tn_groups_strict, enforce_zero_group_overlap=True
     )
 
-    # 2. RealWaste
+    # 2. RealWaste (union SSCD >= 0.70 with all human-reviewed duplicate/uncertain pairs so 0 known pairs can leak)
     rw_df, rw_emb, rw_dino = load_dataset_manifest("realwaste")
-    rw_groups = sscd_groups(rw_emb, threshold=0.70, mean_center=False)
+    rw_manual_edges = load_manual_grouping_edges("realwaste", rw_df)
+    rw_groups = sscd_groups(rw_emb, threshold=0.70, mean_center=False, extra_edges=rw_manual_edges)
     rw_groups_strict = sscd_dino_groups(rw_emb, rw_dino, t_sscd=0.60, t_dino=0.84)
     all_summaries["realwaste_random_5fold"] = verify_and_save_regime(
         "realwaste", "random_5fold", rw_df, make_random_5fold(rw_df), rw_groups, enforce_zero_group_overlap=False
