@@ -151,10 +151,12 @@ def collect_checkpoint_and_env_metadata(
 ) -> dict[str, object]:
     pretrained_cfg = getattr(model, "pretrained_cfg", None) or {}
     hf_hub_id = pretrained_cfg.get("hf_hub_id")
+    gp = getattr(model, "global_pool", None)
+    gp_str = gp.pool_type if hasattr(gp, "pool_type") else (str(gp) if gp is not None else None)
     return {
         "hf_hub_id": hf_hub_id,
         "hf_commit_sha": resolve_hf_revision(hf_hub_id),
-        "timm_global_pool": getattr(model, "global_pool", None),
+        "timm_global_pool": gp_str,
         "git_commit": get_git_commit(),
         "python": platform.python_version(),
         "platform": platform.platform(),
