@@ -83,9 +83,11 @@ def profile_single_model(
         if device.type == "cuda":
             torch.cuda.synchronize(device)
 
+    from torchvision.transforms import v2
+
     # Warm-up (batch=1)
     for _ in range(warmup):
-        x = eval_tf(sample_img).unsqueeze(0).to(device, non_blocking=True)
+        x = eval_tf(v2.functional.pil_to_tensor(sample_img)).unsqueeze(0).to(device, non_blocking=True)
         with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=(amp_dtype is not None)):
             logits = model(x)
         _ = logits.argmax(dim=1).item()
@@ -97,7 +99,7 @@ def profile_single_model(
     prep_ms, h2d_ms, fwd_ms, read_ms, tot_ms = [], [], [], [], []
     for _ in range(iters):
         t0 = time.perf_counter()
-        x_cpu = eval_tf(sample_img).unsqueeze(0)
+        x_cpu = eval_tf(v2.functional.pil_to_tensor(sample_img)).unsqueeze(0)
         t1 = time.perf_counter()
 
         sync()
