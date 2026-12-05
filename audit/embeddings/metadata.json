@@ -1,0 +1,44 @@
+{
+  "models": {
+    "sscd": {
+      "model": "sscd",
+      "weight_sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56",
+      "weight_hash_type": "checkpoint_file",
+      "resize": [
+        320,
+        320
+      ],
+      "interpolation": "bilinear",
+      "normalization": "ImageNet mean/std",
+      "precision": "float32",
+      "batch_size_final": 16,
+      "source": "https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt"
+    },
+    "dinov2": {
+      "model": "dinov2",
+      "weight_sha256": "5ba70ff8cbcc944b73eb1d49f71e1ea54b009ad866b34d0cb8b84ed143aa56eb",
+      "weight_hash_type": "state_dict",
+      "resize": [
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "normalization": "ImageNet mean/std",
+      "precision": "float32",
+      "batch_size_final": 16,
+      "source": "facebookresearch/dinov2:main"
+    }
+  },
+  "manifests": {
+    "trashnet": "3c6fb13dd1223d1f806f25b06f95b9c3c8a88ef812e0ea3b1a2dec229a5d2d7b",
+    "realwaste": "35e0b360b27f44bf104f64f3706c3efb7321c0faf0ddc168dff409d441a174d5"
+  },
+  "counts": {
+    "trashnet_sscd": 2524,
+    "realwaste_sscd": 4752,
+    "trashnet_dinov2": 2524,
+    "realwaste_dinov2": 4752
+  },
+  "torch": "2.6.0+cu126",
+  "torchvision": "0.21.0+cu126"
+}

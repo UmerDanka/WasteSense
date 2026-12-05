@@ -1,0 +1,42 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Raw datasets (root folders only, downloaded locally, not tracked in Git)
+/trashnet/
+/RealWaste/
+/MMoRWaD/
+
+# Large binary embeddings & model checkpoints
+audit/embeddings/*.npz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Unpublished manuscript & supervisor review (kept local while repo is public)
+/Paper/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp

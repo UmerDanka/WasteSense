@@ -1,0 +1,28 @@
+{
+  "final_review_counts": {
+    "trashnet": {
+      "different": 8,
+      "duplicate": 25,
+      "uncertain": 3
+    },
+    "realwaste": {
+      "different": 66,
+      "duplicate": 2,
+      "uncertain": 6
+    },
+    "total": {
+      "different": 74,
+      "duplicate": 27,
+      "uncertain": 9
+    }
+  },
+  "exact_conflict_groups": 3,
+  "resolved_groups": 3,
+  "pending_groups": 0,
+  "group_actions": {
+    "relabel": 3
+  },
+  "excluded_images": 0,
+  "changed_labels": 3,
+  "scope": "TrashNet and RealWaste only (110 within-dataset decisions preserved); HGI-30 archived; MMoRWaD audit pending"
+}

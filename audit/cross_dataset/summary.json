@@ -1,0 +1,21 @@
+{
+  "phash_threshold": 6,
+  "datasets": {
+    "trashnet": 2527,
+    "realwaste": 4752
+  },
+  "comparisons": {
+    "trashnet_vs_realwaste": {
+      "exact_pairs": 0,
+      "exact_file_pairs": 0,
+      "exact_pixel_pairs": 0,
+      "near_candidate_pairs": 14,
+      "exact_unique_images_a": 0,
+      "exact_unique_images_b": 0,
+      "near_unique_images_a": 8,
+      "near_unique_images_b": 14
+    }
+  },
+  "total_exact_pairs": 0,
+  "total_near_candidate_pairs": 14
+}
