@@ -297,7 +297,7 @@ def main() -> None:
 
     t0 = time.perf_counter()
     print(f"=== [{args.session}] Provisioning Colab {args.gpu} VM ({len(pending_by_model)} models pending) ===", flush=True)
-    run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu], check=True, retries=5, retry_sleep=30.0)
+    run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu], check=True, retries=30, retry_sleep=60.0)
 
     try:
         # 1. Setup repo + install deps + stage dataset

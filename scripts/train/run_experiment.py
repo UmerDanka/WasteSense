@@ -64,6 +64,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, Dataset
 import torchvision
+import torchvision.io as tvio
 from torchvision.transforms import InterpolationMode, v2
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -185,12 +186,62 @@ def preload_raw_bytes(rel_paths: list[str], data_root: Path) -> dict[str, bytes]
 
 
 def decode_rgb_tensor(rel_path: str, data_root: Path, raw_cache: dict[str, bytes] | None) -> torch.Tensor:
-    """Decode full-resolution RGB uint8 CHW tensor from raw RAM bytes or disk."""
-    if raw_cache is not None and rel_path in raw_cache:
-        with Image.open(io.BytesIO(raw_cache[rel_path])) as im:
+    """Decode full-resolution RGB uint8 CHW tensor via C++ libjpeg/libpng (PIL fallback)."""
+    raw = raw_cache.get(rel_path) if raw_cache is not None else None
+    if raw is None:
+        raw = (data_root / rel_path).read_bytes()
+    try:
+        buf = torch.frombuffer(bytearray(raw), dtype=torch.uint8)
+        return tvio.decode_image(buf, mode=tvio.ImageReadMode.RGB)
+    except Exception:
+        with Image.open(io.BytesIO(raw)) as im:
             return v2.functional.pil_to_tensor(im.convert("RGB"))
-    with Image.open(data_root / rel_path) as im:
-        return v2.functional.pil_to_tensor(im.convert("RGB"))
+
+
+class ThreadedTrainLoader:
+    """Zero-pickle multithreaded batch loader for in-process RAM cache (releases GIL in C++ decode/v2)."""
+
+    def __init__(
+        self,
+        dataset: Dataset,
+        batch_size: int,
+        drop_last: bool,
+        generator: torch.Generator,
+        pin_memory: bool = False,
+        num_threads: int | None = None,
+    ) -> None:
+        self.dataset = dataset
+        self.batch_size = batch_size
+        self.drop_last = drop_last
+        self.generator = generator
+        self.pin_memory = pin_memory
+        self.num_threads = num_threads or min(8, os.cpu_count() or 4)
+        self._pool = ThreadPoolExecutor(max_workers=self.num_threads)
+
+    def __len__(self) -> int:
+        n = len(self.dataset)
+        return (n // self.batch_size) if self.drop_last else math.ceil(n / self.batch_size)
+
+    def _build_batch(self, indices: list[int]) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        items = list(self._pool.map(self.dataset.__getitem__, indices))
+        xs = torch.stack([it[0] for it in items], dim=0)
+        ys = torch.tensor([it[1] for it in items], dtype=torch.long)
+        sids = torch.tensor([it[2] for it in items], dtype=torch.long)
+        if self.pin_memory:
+            xs = xs.pin_memory()
+            ys = ys.pin_memory()
+        return xs, ys, sids
+
+    def __iter__(self):
+        n = len(self.dataset)
+        perm = torch.randperm(n, generator=self.generator).tolist()
+        limit = (n // self.batch_size) * self.batch_size if self.drop_last else n
+        batches = [perm[i : i + self.batch_size] for i in range(0, limit, self.batch_size)]
+        for batch_indices in batches:
+            yield self._build_batch(batch_indices)
+
+    def close(self) -> None:
+        self._pool.shutdown(wait=False)
 
 
 class WasteDataset(Dataset):
@@ -624,18 +675,27 @@ def run_fold(
 
     g_train = torch.Generator().manual_seed(seed)
     drop_last = len(train_df) >= batch_size
-    train_loader_kw: dict[str, object] = {
-        "batch_size": batch_size,
-        "num_workers": num_workers,
-        "pin_memory": (device.type == "cuda"),
-        "drop_last": drop_last,
-        "generator": g_train,
-    }
-    if num_workers > 0:
-        train_loader_kw["persistent_workers"] = True
-        train_loader_kw["worker_init_fn"] = seed_worker
-
-    train_loader = DataLoader(WasteDataset(train_df, label_to_idx, train_tf, data_root, raw_cache), shuffle=True, **train_loader_kw)
+    train_ds = WasteDataset(train_df, label_to_idx, train_tf, data_root, raw_cache)
+    if num_workers == 0 and raw_cache is not None:
+        train_loader = ThreadedTrainLoader(
+            train_ds,
+            batch_size=batch_size,
+            drop_last=drop_last,
+            generator=g_train,
+            pin_memory=(device.type == "cuda"),
+        )
+    else:
+        train_loader_kw: dict[str, object] = {
+            "batch_size": batch_size,
+            "num_workers": num_workers,
+            "pin_memory": (device.type == "cuda"),
+            "drop_last": drop_last,
+            "generator": g_train,
+        }
+        if num_workers > 0:
+            train_loader_kw["persistent_workers"] = True
+            train_loader_kw["worker_init_fn"] = seed_worker
+        train_loader = DataLoader(train_ds, shuffle=True, **train_loader_kw)
     # Deterministic precomputed datasets for comparable train_eval_loss (#62), val_loss, and test
     train_eval_ds = PrecomputedEvalDataset(train_df, label_to_idx, eval_spatial_tf, eval_norm_tf, data_root, raw_cache)
     val_ds = PrecomputedEvalDataset(val_df, label_to_idx, eval_spatial_tf, eval_norm_tf, data_root, raw_cache)
