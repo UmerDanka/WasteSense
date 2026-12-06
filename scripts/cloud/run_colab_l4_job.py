@@ -286,7 +286,7 @@ def main() -> None:
     parser.add_argument("--session", required=True, help="Unique Colab session name (e.g. ws-realwaste).")
     parser.add_argument("--dataset", required=True, choices=["trashnet", "realwaste", "mmorwad"])
     src_group = parser.add_mutually_exclusive_group(required=True)
-    src_group.add_argument("--dataset-source", choices=["uci_realwaste", "zenodo_mmorwad"],
+    src_group.add_argument("--dataset-source", choices=["uci_realwaste", "zenodo_mmorwad", "hf_trashnet"],
                            help="Download official dataset directly on the Colab VM.")
     src_group.add_argument("--dataset-zip", type=Path,
                            help="Local dataset zip to chunk-upload to the Colab VM.")
@@ -388,6 +388,27 @@ if not (color_dir / "color_img").exists():
     for png in list(color_dir.glob("*.png")):
         png.rename(inner / png.name)
 print(f"[remote] Staged MMoRWaD at {mm_dir}", flush=True)
+"""
+        elif args.dataset_source == "hf_trashnet":
+            stage_code = """
+import shutil, zipfile
+tn_zip = Path("/content/trashnet_original.zip")
+print("[remote] Downloading TrashNet dataset-original.zip directly from Hugging Face...", flush=True)
+subprocess.run(["curl", "-fSL", "--retry", "5", "--retry-delay", "5", "--retry-all-errors", "https://huggingface.co/datasets/garythung/trashnet/resolve/main/dataset-original.zip", "-o", str(tn_zip)], check=True)
+extract_tmp = Path("/content/tn_extract")
+extract_tmp.mkdir(exist_ok=True)
+with zipfile.ZipFile(tn_zip, "r") as zf:
+    zf.extractall(extract_tmp)
+tn_zip.unlink(missing_ok=True)
+candidates = [p for p in extract_tmp.rglob("cardboard") if p.is_dir() and "__MACOSX" not in str(p)]
+assert candidates, "Could not locate TrashNet class directories inside dataset-original.zip"
+tn_src = candidates[0].parent
+tn_dst = repo / "trashnet"
+if tn_dst.exists():
+    shutil.rmtree(tn_dst)
+shutil.move(str(tn_src), str(tn_dst))
+shutil.rmtree(extract_tmp, ignore_errors=True)
+print(f"[remote] Staged TrashNet at {tn_dst}", flush=True)
 """
         else:
             raise ValueError("No dataset source provided.")
