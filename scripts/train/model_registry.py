@@ -49,8 +49,8 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
     "convnextv2_base": ModelSpec(
         key="convnextv2_base",
         display_name="ConvNeXt V2-Base",
-        timm_id="convnextv2_base.fcmae_ft_in22k_in1k_384",
-        native_img_size=384,
+        timm_id="convnextv2_base.fcmae_ft_in22k_in1k",
+        native_img_size=224,
         family="CNN",
         default_batch_size=32,
         default_ft_lr=1e-4,
@@ -82,8 +82,8 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
     "siglip2_base": ModelSpec(
         key="siglip2_base",
         display_name="SigLIP 2-Base",
-        timm_id="vit_base_patch16_siglip_384.v2_webli",
-        native_img_size=384,
+        timm_id="vit_base_patch16_siglip_256.v2_webli",
+        native_img_size=256,
         family="ViT",
         default_batch_size=32,
         default_ft_lr=3e-5,
@@ -92,9 +92,9 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
     ),
     "eva02_base": ModelSpec(
         key="eva02_base",
-        display_name="EVA-02 Base (WasteSense)",
+        display_name="EVA-02 Base",
         timm_id="eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
-        native_img_size=448,
+        native_img_size=224,
         family="ViT",
         default_batch_size=32,
         default_ft_lr=3e-5,
