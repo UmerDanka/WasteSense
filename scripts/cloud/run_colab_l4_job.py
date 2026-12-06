@@ -53,18 +53,37 @@ def set_windows_keep_awake(enable: bool) -> None:
         pass
 
 
-def run_cmd(cmd: list[str], check: bool = True, retries: int = 1, retry_sleep: float = 5.0) -> subprocess.CompletedProcess:
+def run_cmd(cmd: list[str], check: bool = True, retries: int = 1, retry_sleep: float = 5.0) -> int:
     for attempt in range(1, retries + 1):
         print(f"[cmd] {' '.join(cmd)}", flush=True)
-        res = subprocess.run(cmd, check=False)
-        if res.returncode == 0:
-            return res
+        proc = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+        )
+        assert proc.stdout is not None
+        conn_lost = False
+        for line in proc.stdout:
+            print(line, end="", flush=True)
+            if "RuntimeError: Connection was lost." in line:
+                conn_lost = True
+                # google-colab-cli leaves a non-daemon websocket thread hanging after this error;
+                # terminate immediately so retry logic runs instead of hanging indefinitely.
+                proc.kill()
+                break
+        rc = proc.wait()
+        if rc == 0 and not conn_lost:
+            return 0
         if attempt < retries:
-            print(f"[warn] Command failed (exit {res.returncode}), retry {attempt}/{retries - 1} in {retry_sleep:.0f}s...", flush=True)
+            print(f"[warn] Command failed (exit {rc}, conn_lost={conn_lost}), retry {attempt}/{retries - 1} in {retry_sleep:.0f}s...", flush=True)
             time.sleep(retry_sleep)
         elif check:
-            raise subprocess.CalledProcessError(res.returncode, cmd)
-    return res
+            raise subprocess.CalledProcessError(rc if rc != 0 else 1, cmd)
+    return 1
 
 
 def exec_remote_python(colab_base: list[str], session: str, code: str, retries: int = 3) -> None:
@@ -333,7 +352,7 @@ Path({remote_zip!r}).unlink(missing_ok=True)
 import shutil, zipfile
 uci_zip = Path("/content/realwaste_uci.zip")
 print("[remote] Downloading RealWaste directly from UCI ML Repository...", flush=True)
-subprocess.run(["curl", "-fSL", "https://archive.ics.uci.edu/static/public/908/realwaste.zip", "-o", str(uci_zip)], check=True)
+subprocess.run(["curl", "-fSL", "--retry", "5", "--retry-delay", "5", "--retry-all-errors", "https://archive.ics.uci.edu/static/public/908/realwaste.zip", "-o", str(uci_zip)], check=True)
 extract_tmp = Path("/content/rw_extract")
 extract_tmp.mkdir(exist_ok=True)
 with zipfile.ZipFile(uci_zip, "r") as zf:
@@ -356,8 +375,8 @@ mm_dir = repo / "MMoRWaD"
 mm_dir.mkdir(parents=True, exist_ok=True)
 print("[remote] Downloading MMoRWaD color_img.zip + dataset.csv from Zenodo...", flush=True)
 z_zip = Path("/content/mmorwad_color_img.zip")
-subprocess.run(["curl", "-fSL", "https://zenodo.org/records/18364275/files/color_img.zip?download=1", "-o", str(z_zip)], check=True)
-subprocess.run(["curl", "-fSL", "https://zenodo.org/records/18364275/files/dataset.csv?download=1", "-o", str(mm_dir / "dataset.csv")], check=True)
+subprocess.run(["curl", "-fSL", "--retry", "5", "--retry-delay", "5", "--retry-all-errors", "https://zenodo.org/records/18364275/files/color_img.zip?download=1", "-o", str(z_zip)], check=True)
+subprocess.run(["curl", "-fSL", "--retry", "5", "--retry-delay", "5", "--retry-all-errors", "https://zenodo.org/records/18364275/files/dataset.csv?download=1", "-o", str(mm_dir / "dataset.csv")], check=True)
 color_dir = mm_dir / "color_img"
 color_dir.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(z_zip, "r") as zf:
