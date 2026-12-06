@@ -41,6 +41,7 @@ import warnings
 
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 os.environ.setdefault("HF_XET_HIGH_PERFORMANCE", "1")
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 warnings.filterwarnings("ignore", category=UserWarning, module="PIL")
 
 import huggingface_hub
@@ -98,11 +99,13 @@ def configure_cuda_speed() -> None:
 
 
 def choose_micro_batch_size(requested_bs: int, img_size: int, device: torch.device) -> int:
-    """Use native batch_size=32 on 24GB+ L4 GPUs; halve on <=8GB laptop GPUs for >=384px."""
+    """Keep effective_batch_size=32 via grad_accum while fitting safely inside L4 (22GB) and 8GB GPUs."""
     if device.type != "cuda":
         return requested_bs
     total_gb = torch.cuda.get_device_properties(device).total_memory / (1024 ** 3)
-    if total_gb < 10.0 and img_size >= 384 and requested_bs > 16:
+    if total_gb < 10.0 and img_size >= 448 and requested_bs > 8:
+        return 8
+    if total_gb < 28.0 and img_size >= 384 and requested_bs > 16:
         return 16
     return requested_bs
 
