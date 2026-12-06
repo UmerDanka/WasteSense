@@ -676,7 +676,7 @@ def run_fold(
     if num_workers_override is not None:
         num_workers = num_workers_override
     else:
-        num_workers = 0 if platform.system() == "Windows" else min(4, os.cpu_count() or 2)
+        num_workers = 0 if platform.system() == "Windows" else min(8, os.cpu_count() or 4)
 
     g_train = torch.Generator().manual_seed(seed)
     drop_last = len(train_df) >= batch_size
@@ -699,6 +699,7 @@ def run_fold(
         }
         if num_workers > 0:
             train_loader_kw["persistent_workers"] = True
+            train_loader_kw["prefetch_factor"] = 2
             train_loader_kw["worker_init_fn"] = seed_worker
         train_loader = DataLoader(train_ds, shuffle=True, **train_loader_kw)
     # Deterministic precomputed datasets for comparable train_eval_loss (#62), val_loss, and test
