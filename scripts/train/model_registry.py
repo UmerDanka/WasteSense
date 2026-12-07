@@ -101,6 +101,40 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
         default_head_lr=3e-4,
         citation_key="fang2023eva02",
     ),
+    # Official native high-resolution variants (Resolution Sensitivity Ablation #21)
+    "eva02_base_448": ModelSpec(
+        key="eva02_base_448",
+        display_name="EVA-02 Base (448px)",
+        timm_id="eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
+        native_img_size=448,
+        family="ViT",
+        default_batch_size=32,
+        default_ft_lr=3e-5,
+        default_head_lr=3e-4,
+        citation_key="fang2023eva02",
+    ),
+    "siglip2_base_384": ModelSpec(
+        key="siglip2_base_384",
+        display_name="SigLIP 2-Base (384px)",
+        timm_id="vit_base_patch16_siglip_384.v2_webli",
+        native_img_size=384,
+        family="ViT",
+        default_batch_size=32,
+        default_ft_lr=3e-5,
+        default_head_lr=3e-4,
+        citation_key="tschannen2025siglip2",
+    ),
+    "convnextv2_base_384": ModelSpec(
+        key="convnextv2_base_384",
+        display_name="ConvNeXt V2-Base (384px)",
+        timm_id="convnextv2_base.fcmae_ft_in22k_in1k_384",
+        native_img_size=384,
+        family="CNN",
+        default_batch_size=32,
+        default_ft_lr=1e-4,
+        default_head_lr=1e-3,
+        citation_key="woo2023convnextv2",
+    ),
 }
 
 PRIMARY_SPLIT_REGIME: dict[str, str] = {
