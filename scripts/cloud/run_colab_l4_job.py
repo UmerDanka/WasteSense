@@ -358,7 +358,7 @@ def main() -> None:
     try:
         if not args.attach:
             print(f"=== [{args.session}] Provisioning Colab {args.gpu} VM ({len(pending_jobs)} folds pending) ===", flush=True)
-            run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu], check=True, retries=30, retry_sleep=60.0)
+            run_cmd([*colab_base, "new", "-s", args.session, "--gpu", args.gpu], check=True, retries=60, retry_sleep=60.0)
             run_cmd([*colab_base, "url", "-s", args.session], check=False)
 
             stage_code = build_stage_code(args.dataset_source)
