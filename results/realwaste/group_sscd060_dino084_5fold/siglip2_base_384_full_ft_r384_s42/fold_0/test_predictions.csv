@@ -1,0 +1,952 @@
+sample_idx,path,group_id,true_label,pred_label,correct,confidence,prob_Cardboard,prob_Food Organics,prob_Glass,prob_Metal,prob_Miscellaneous Trash,prob_Paper,prob_Plastic,prob_Textile Trash,prob_Vegetation
+6,RealWaste/Cardboard/Cardboard_104.jpg,5,Cardboard,Plastic,0,0.9429429,0.056628,6.5e-05,9.4e-05,2.1e-05,0.000154,7.2e-05,0.942943,3e-06,2e-05
+14,RealWaste/Cardboard/Cardboard_111.jpg,13,Cardboard,Paper,0,0.5046133,0.489088,0.000279,8e-05,0.000292,0.004909,0.504613,0.000416,0.000122,0.000201
+16,RealWaste/Cardboard/Cardboard_113.jpg,15,Cardboard,Cardboard,1,0.9999894,0.999989,0.0,3e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+17,RealWaste/Cardboard/Cardboard_114.jpg,16,Cardboard,Cardboard,1,0.999966,0.999966,2e-06,1e-06,1e-06,4e-06,1.9e-05,1e-06,0.0,5e-06
+21,RealWaste/Cardboard/Cardboard_118.jpg,20,Cardboard,Cardboard,1,0.99997485,0.999975,1.1e-05,1e-06,2e-06,1e-06,5e-06,2e-06,0.0,3e-06
+34,RealWaste/Cardboard/Cardboard_13.jpg,33,Cardboard,Cardboard,1,0.99998915,0.999989,0.0,3e-06,1e-06,0.0,6e-06,0.0,0.0,1e-06
+46,RealWaste/Cardboard/Cardboard_140.jpg,44,Cardboard,Cardboard,1,0.99998033,0.99998,2e-06,0.0,1e-06,1e-06,1.1e-05,3e-06,0.0,1e-06
+48,RealWaste/Cardboard/Cardboard_142.jpg,44,Cardboard,Cardboard,1,0.9999616,0.999962,4e-06,1e-06,2e-06,2e-06,1.3e-05,1.5e-05,0.0,2e-06
+56,RealWaste/Cardboard/Cardboard_15.jpg,52,Cardboard,Cardboard,1,0.9999906,0.999991,0.0,2e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+83,RealWaste/Cardboard/Cardboard_174.jpg,75,Cardboard,Cardboard,1,0.9989906,0.998991,0.000247,3.6e-05,1.1e-05,2.3e-05,1.7e-05,0.000661,1e-06,1.2e-05
+84,RealWaste/Cardboard/Cardboard_175.jpg,76,Cardboard,Cardboard,1,0.9999279,0.999928,2.5e-05,1.7e-05,1e-06,6e-06,7e-06,7e-06,1e-06,8e-06
+87,RealWaste/Cardboard/Cardboard_178.jpg,79,Cardboard,Cardboard,1,0.9987633,0.998763,0.000386,3e-06,1.9e-05,2.1e-05,1.9e-05,0.000779,1e-06,9e-06
+88,RealWaste/Cardboard/Cardboard_179.jpg,80,Cardboard,Cardboard,1,0.9999597,0.99996,1e-06,8e-06,0.0,0.0,3e-05,0.0,0.0,2e-06
+89,RealWaste/Cardboard/Cardboard_18.jpg,81,Cardboard,Cardboard,1,0.9999827,0.999983,0.0,9e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+93,RealWaste/Cardboard/Cardboard_183.jpg,85,Cardboard,Cardboard,1,0.99987066,0.999871,2.5e-05,1.3e-05,6.7e-05,2e-06,7e-06,8e-06,0.0,7e-06
+113,RealWaste/Cardboard/Cardboard_200.jpg,104,Cardboard,Cardboard,1,0.99992275,0.999923,2e-06,1.4e-05,3.3e-05,0.0,2.5e-05,0.0,0.0,3e-06
+121,RealWaste/Cardboard/Cardboard_208.jpg,112,Cardboard,Cardboard,1,0.99997807,0.999978,1e-06,5e-06,0.0,0.0,1.3e-05,0.0,0.0,1e-06
+125,RealWaste/Cardboard/Cardboard_211.jpg,116,Cardboard,Cardboard,1,0.9998859,0.999886,1e-06,4e-06,0.0,0.0,0.000107,0.0,0.0,1e-06
+127,RealWaste/Cardboard/Cardboard_213.jpg,116,Cardboard,Cardboard,1,0.9998098,0.99981,2e-06,2e-05,1e-06,1e-06,0.000161,0.0,1e-06,4e-06
+131,RealWaste/Cardboard/Cardboard_217.jpg,121,Cardboard,Cardboard,1,0.9999528,0.999953,0.0,6e-06,0.0,0.0,3.8e-05,0.0,0.0,2e-06
+133,RealWaste/Cardboard/Cardboard_219.jpg,123,Cardboard,Cardboard,1,0.9993773,0.999377,7e-06,8e-06,7e-06,0.000134,0.000437,3e-06,5e-06,2.2e-05
+135,RealWaste/Cardboard/Cardboard_220.jpg,125,Cardboard,Cardboard,1,0.99987984,0.99988,2e-06,2e-06,1e-06,1.2e-05,9.8e-05,0.0,1e-06,5e-06
+140,RealWaste/Cardboard/Cardboard_225.jpg,130,Cardboard,Cardboard,1,0.99998534,0.999985,0.0,5e-06,0.0,0.0,8e-06,0.0,0.0,1e-06
+141,RealWaste/Cardboard/Cardboard_226.jpg,131,Cardboard,Cardboard,1,0.9999765,0.999976,0.0,1e-06,0.0,0.0,2.1e-05,0.0,0.0,1e-06
+142,RealWaste/Cardboard/Cardboard_227.jpg,132,Cardboard,Cardboard,1,0.99997354,0.999974,1e-06,7e-06,0.0,0.0,1.6e-05,0.0,0.0,2e-06
+145,RealWaste/Cardboard/Cardboard_23.jpg,135,Cardboard,Cardboard,1,0.9999918,0.999992,0.0,3e-06,0.0,0.0,4e-06,0.0,0.0,1e-06
+149,RealWaste/Cardboard/Cardboard_233.jpg,139,Cardboard,Cardboard,1,0.99998975,0.99999,0.0,2e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+153,RealWaste/Cardboard/Cardboard_237.jpg,143,Cardboard,Cardboard,1,0.99973315,0.999733,0.0,3e-06,0.0,1e-06,0.000261,0.0,0.0,1e-06
+154,RealWaste/Cardboard/Cardboard_238.jpg,144,Cardboard,Cardboard,1,0.9999877,0.999988,0.0,4e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+160,RealWaste/Cardboard/Cardboard_243.jpg,150,Cardboard,Cardboard,1,0.99866545,0.998665,4e-06,4.7e-05,1e-06,6e-06,0.001264,1e-06,2e-06,9e-06
+165,RealWaste/Cardboard/Cardboard_248.jpg,155,Cardboard,Cardboard,1,0.9983903,0.99839,1e-06,5e-06,1e-06,2e-06,0.001598,1e-06,0.0,2e-06
+170,RealWaste/Cardboard/Cardboard_252.jpg,160,Cardboard,Cardboard,1,0.9999808,0.999981,1e-06,5e-06,0.0,0.0,1.1e-05,0.0,0.0,1e-06
+176,RealWaste/Cardboard/Cardboard_258.jpg,166,Cardboard,Cardboard,1,0.9999944,0.999994,0.0,1e-06,0.0,0.0,3e-06,0.0,0.0,1e-06
+178,RealWaste/Cardboard/Cardboard_26.jpg,168,Cardboard,Cardboard,1,0.9997489,0.999749,1.1e-05,1.3e-05,5e-06,4e-06,0.000166,2e-05,2e-06,3e-05
+183,RealWaste/Cardboard/Cardboard_264.jpg,173,Cardboard,Cardboard,1,0.99997115,0.999971,0.0,6e-06,0.0,0.0,2e-05,0.0,0.0,1e-06
+194,RealWaste/Cardboard/Cardboard_274.jpg,184,Cardboard,Cardboard,1,0.7943491,0.794349,5.5e-05,0.003272,0.00018,0.000414,0.200843,1.2e-05,0.000385,0.00049
+202,RealWaste/Cardboard/Cardboard_281.jpg,192,Cardboard,Cardboard,1,0.9998723,0.999872,1e-06,2.2e-05,2e-06,1e-06,9.8e-05,0.0,1e-06,4e-06
+204,RealWaste/Cardboard/Cardboard_283.jpg,194,Cardboard,Cardboard,1,0.9981165,0.998116,1e-06,5.4e-05,3e-06,3e-06,0.00181,1e-06,3e-06,9e-06
+205,RealWaste/Cardboard/Cardboard_284.jpg,195,Cardboard,Cardboard,1,0.9999887,0.999989,1e-06,3e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+214,RealWaste/Cardboard/Cardboard_292.jpg,204,Cardboard,Cardboard,1,0.9999747,0.999975,1e-06,5e-06,0.0,0.0,1.7e-05,0.0,0.0,1e-06
+216,RealWaste/Cardboard/Cardboard_294.jpg,206,Cardboard,Cardboard,1,0.9999794,0.999979,1e-06,4e-06,1e-06,0.0,1.4e-05,0.0,0.0,1e-06
+224,RealWaste/Cardboard/Cardboard_300.jpg,214,Cardboard,Cardboard,1,0.9999943,0.999994,0.0,2e-06,0.0,0.0,2e-06,0.0,0.0,1e-06
+227,RealWaste/Cardboard/Cardboard_303.jpg,217,Cardboard,Cardboard,1,0.99998736,0.999987,1e-06,2e-06,0.0,1e-06,7e-06,0.0,0.0,2e-06
+237,RealWaste/Cardboard/Cardboard_312.jpg,227,Cardboard,Cardboard,1,0.999995,0.999995,0.0,1e-06,0.0,0.0,3e-06,0.0,0.0,1e-06
+241,RealWaste/Cardboard/Cardboard_316.jpg,231,Cardboard,Cardboard,1,0.99997807,0.999978,0.0,4e-06,0.0,0.0,1.6e-05,0.0,0.0,1e-06
+250,RealWaste/Cardboard/Cardboard_324.jpg,239,Cardboard,Cardboard,1,0.9999317,0.999932,0.0,8e-06,0.0,1e-06,5.6e-05,0.0,0.0,2e-06
+260,RealWaste/Cardboard/Cardboard_333.jpg,249,Cardboard,Cardboard,1,0.99999,0.99999,0.0,2e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+263,RealWaste/Cardboard/Cardboard_336.jpg,252,Cardboard,Cardboard,1,0.99983525,0.999835,1e-06,1e-05,3e-06,1e-06,0.000144,0.0,1e-06,4e-06
+266,RealWaste/Cardboard/Cardboard_339.jpg,255,Cardboard,Cardboard,1,0.9999895,0.99999,1e-06,2e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+269,RealWaste/Cardboard/Cardboard_341.jpg,258,Cardboard,Cardboard,1,0.99998546,0.999985,0.0,3e-06,0.0,0.0,1e-05,0.0,0.0,1e-06
+272,RealWaste/Cardboard/Cardboard_344.jpg,261,Cardboard,Cardboard,1,0.9999901,0.99999,1e-06,4e-06,0.0,0.0,3e-06,0.0,0.0,1e-06
+273,RealWaste/Cardboard/Cardboard_345.jpg,262,Cardboard,Cardboard,1,0.9984876,0.998488,1e-06,6e-06,0.0,1e-06,0.001501,0.0,0.0,3e-06
+282,RealWaste/Cardboard/Cardboard_353.jpg,271,Cardboard,Cardboard,1,0.99998295,0.999983,0.0,2e-06,0.0,0.0,1.4e-05,0.0,0.0,1e-06
+285,RealWaste/Cardboard/Cardboard_356.jpg,274,Cardboard,Cardboard,1,0.9999819,0.999982,1e-06,6e-06,0.0,0.0,1e-05,0.0,0.0,1e-06
+288,RealWaste/Cardboard/Cardboard_359.jpg,277,Cardboard,Cardboard,1,0.99998784,0.999988,0.0,3e-06,0.0,0.0,8e-06,0.0,0.0,1e-06
+294,RealWaste/Cardboard/Cardboard_364.jpg,283,Cardboard,Cardboard,1,0.99998724,0.999987,1e-06,3e-06,0.0,0.0,7e-06,0.0,0.0,1e-06
+301,RealWaste/Cardboard/Cardboard_370.jpg,290,Cardboard,Cardboard,1,0.99993813,0.999938,0.0,3e-06,0.0,0.0,5.7e-05,0.0,0.0,1e-06
+309,RealWaste/Cardboard/Cardboard_378.jpg,298,Cardboard,Cardboard,1,0.9998958,0.999896,0.0,9e-06,1e-06,0.0,9e-05,0.0,0.0,3e-06
+311,RealWaste/Cardboard/Cardboard_38.jpg,300,Cardboard,Cardboard,1,0.9999913,0.999991,0.0,1e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+324,RealWaste/Cardboard/Cardboard_391.jpg,313,Cardboard,Cardboard,1,0.99999166,0.999992,0.0,2e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+327,RealWaste/Cardboard/Cardboard_394.jpg,316,Cardboard,Cardboard,1,0.99998784,0.999988,0.0,1e-06,0.0,0.0,9e-06,0.0,0.0,1e-06
+329,RealWaste/Cardboard/Cardboard_396.jpg,318,Cardboard,Cardboard,1,0.9999927,0.999993,0.0,2e-06,0.0,0.0,4e-06,0.0,0.0,1e-06
+334,RealWaste/Cardboard/Cardboard_40.jpg,323,Cardboard,Cardboard,1,0.99999225,0.999992,0.0,1e-06,0.0,0.0,5e-06,0.0,0.0,1e-06
+337,RealWaste/Cardboard/Cardboard_402.jpg,326,Cardboard,Cardboard,1,0.99994767,0.999948,1.3e-05,2e-05,1e-06,1e-06,1.5e-05,0.0,0.0,3e-06
+340,RealWaste/Cardboard/Cardboard_405.jpg,329,Cardboard,Cardboard,1,0.99999106,0.999991,0.0,2e-06,0.0,0.0,5e-06,0.0,0.0,1e-06
+344,RealWaste/Cardboard/Cardboard_409.jpg,333,Cardboard,Cardboard,1,0.9999937,0.999994,0.0,1e-06,0.0,0.0,4e-06,0.0,0.0,1e-06
+346,RealWaste/Cardboard/Cardboard_410.jpg,335,Cardboard,Cardboard,1,0.9999944,0.999994,0.0,1e-06,0.0,0.0,3e-06,0.0,0.0,1e-06
+347,RealWaste/Cardboard/Cardboard_411.jpg,336,Cardboard,Cardboard,1,0.9994161,0.999416,4e-06,6.4e-05,5.3e-05,7e-06,0.000444,1e-06,3e-06,8e-06
+348,RealWaste/Cardboard/Cardboard_412.jpg,337,Cardboard,Cardboard,1,0.9999895,0.99999,0.0,1e-06,0.0,0.0,8e-06,0.0,0.0,1e-06
+357,RealWaste/Cardboard/Cardboard_420.jpg,346,Cardboard,Cardboard,1,0.99998736,0.999987,0.0,5e-06,0.0,0.0,5e-06,0.0,0.0,1e-06
+365,RealWaste/Cardboard/Cardboard_428.jpg,354,Cardboard,Cardboard,1,0.9999348,0.999935,3e-06,3e-06,2e-06,2e-06,4.2e-05,9e-06,0.0,5e-06
+366,RealWaste/Cardboard/Cardboard_429.jpg,355,Cardboard,Cardboard,1,0.9999863,0.999986,0.0,2e-06,0.0,0.0,1.1e-05,0.0,0.0,1e-06
+380,RealWaste/Cardboard/Cardboard_441.jpg,369,Cardboard,Cardboard,1,0.9999727,0.999973,1e-06,4e-06,1e-06,1e-06,1.3e-05,4e-06,0.0,3e-06
+381,RealWaste/Cardboard/Cardboard_442.jpg,370,Cardboard,Cardboard,1,0.9999621,0.999962,2e-06,3e-06,1e-06,0.0,3e-05,0.0,0.0,2e-06
+384,RealWaste/Cardboard/Cardboard_445.jpg,373,Cardboard,Cardboard,1,0.99998415,0.999984,0.0,2e-06,0.0,0.0,1.2e-05,0.0,0.0,1e-06
+391,RealWaste/Cardboard/Cardboard_451.jpg,380,Cardboard,Cardboard,1,0.99998987,0.99999,0.0,2e-06,0.0,0.0,7e-06,0.0,0.0,1e-06
+392,RealWaste/Cardboard/Cardboard_452.jpg,381,Cardboard,Cardboard,1,0.9999912,0.999991,0.0,4e-06,0.0,0.0,4e-06,0.0,0.0,1e-06
+393,RealWaste/Cardboard/Cardboard_453.jpg,381,Cardboard,Cardboard,1,0.99999,0.99999,0.0,4e-06,0.0,0.0,4e-06,0.0,0.0,1e-06
+394,RealWaste/Cardboard/Cardboard_454.jpg,382,Cardboard,Cardboard,1,0.99999285,0.999993,0.0,2e-06,0.0,0.0,4e-06,0.0,0.0,1e-06
+397,RealWaste/Cardboard/Cardboard_457.jpg,385,Cardboard,Cardboard,1,0.9999882,0.999988,0.0,5e-06,0.0,0.0,5e-06,0.0,0.0,1e-06
+402,RealWaste/Cardboard/Cardboard_461.jpg,390,Cardboard,Cardboard,1,0.9999578,0.999958,1e-06,1.4e-05,1e-06,1e-06,2.4e-05,0.0,0.0,2e-06
+405,RealWaste/Cardboard/Cardboard_49.jpg,393,Cardboard,Cardboard,1,0.9999902,0.99999,0.0,2e-06,0.0,0.0,6e-06,0.0,0.0,1e-06
+406,RealWaste/Cardboard/Cardboard_5.jpg,394,Cardboard,Cardboard,1,0.99999523,0.999995,0.0,1e-06,0.0,0.0,3e-06,0.0,0.0,1e-06
+410,RealWaste/Cardboard/Cardboard_53.jpg,398,Cardboard,Cardboard,1,0.99998844,0.999988,1e-06,2e-06,0.0,0.0,8e-06,0.0,0.0,1e-06
+411,RealWaste/Cardboard/Cardboard_54.jpg,399,Cardboard,Cardboard,1,0.99644107,0.996441,0.000142,0.000602,0.000169,0.000762,0.001724,2e-06,5.6e-05,0.000103
+413,RealWaste/Cardboard/Cardboard_56.jpg,401,Cardboard,Cardboard,1,0.99998105,0.999981,0.0,2e-06,0.0,0.0,1.5e-05,0.0,0.0,1e-06
+417,RealWaste/Cardboard/Cardboard_6.jpg,405,Cardboard,Cardboard,1,0.99999464,0.999995,0.0,2e-06,0.0,0.0,2e-06,0.0,0.0,1e-06
+420,RealWaste/Cardboard/Cardboard_62.jpg,408,Cardboard,Cardboard,1,0.99985397,0.999854,0.0,1e-06,1e-06,1e-06,0.00014,0.0,0.0,2e-06
+427,RealWaste/Cardboard/Cardboard_69.jpg,415,Cardboard,Cardboard,1,0.99998295,0.999983,7e-06,1e-06,1e-06,1e-06,4e-06,1e-06,0.0,2e-06
+445,RealWaste/Cardboard/Cardboard_85.jpg,433,Cardboard,Cardboard,1,0.9999902,0.99999,1e-06,1e-06,0.0,1e-06,3e-06,0.0,0.0,3e-06
+446,RealWaste/Cardboard/Cardboard_86.jpg,434,Cardboard,Cardboard,1,0.9999869,0.999987,1e-06,1e-06,0.0,1e-06,5e-06,1e-06,0.0,4e-06
+447,RealWaste/Cardboard/Cardboard_87.jpg,435,Cardboard,Cardboard,1,0.99999,0.99999,2e-06,1e-06,0.0,1e-06,3e-06,0.0,0.0,3e-06
+455,RealWaste/Cardboard/Cardboard_94.jpg,440,Cardboard,Cardboard,1,0.9989563,0.998956,8.1e-05,6e-06,3.6e-05,0.000184,0.000588,0.00011,1.7e-05,2.1e-05
+463,RealWaste/Food Organics/Food Organics_100.jpg,445,Food Organics,Food Organics,1,0.9999964,0.0,0.999996,0.0,0.0,1e-06,0.0,1e-06,0.0,0.0
+472,RealWaste/Food Organics/Food Organics_109.jpg,454,Food Organics,Food Organics,1,0.9999887,2e-06,0.999989,0.0,1e-06,4e-06,0.0,3e-06,0.0,1e-06
+474,RealWaste/Food Organics/Food Organics_110.jpg,456,Food Organics,Food Organics,1,0.9999925,1e-06,0.999992,1e-06,0.0,1e-06,0.0,4e-06,0.0,0.0
+477,RealWaste/Food Organics/Food Organics_113.jpg,459,Food Organics,Food Organics,1,0.9998863,2e-06,0.999886,8e-06,4e-06,8.3e-05,1e-06,6e-06,2e-06,8e-06
+487,RealWaste/Food Organics/Food Organics_122.jpg,468,Food Organics,Plastic,0,0.9834132,1.1e-05,0.0164,8.5e-05,1.5e-05,7.1e-05,1e-06,0.983413,3e-06,1e-06
+493,RealWaste/Food Organics/Food Organics_128.jpg,474,Food Organics,Food Organics,1,0.999997,0.0,0.999997,0.0,0.0,1e-06,0.0,0.0,0.0,1e-06
+497,RealWaste/Food Organics/Food Organics_131.jpg,477,Food Organics,Food Organics,1,0.9999541,4e-06,0.999954,3e-06,2e-06,5e-06,0.0,3e-05,0.0,1e-06
+498,RealWaste/Food Organics/Food Organics_132.jpg,477,Food Organics,Food Organics,1,0.9997687,1.3e-05,0.999769,8e-06,9e-06,8e-06,0.0,0.000188,1e-06,5e-06
+499,RealWaste/Food Organics/Food Organics_133.jpg,478,Food Organics,Food Organics,1,0.9998609,2e-06,0.999861,3e-06,1e-06,0.000123,0.0,6e-06,1e-06,3e-06
+501,RealWaste/Food Organics/Food Organics_135.jpg,480,Food Organics,Food Organics,1,0.99938786,3e-06,0.999388,3e-06,3e-06,0.000579,0.0,6e-06,4e-06,1.4e-05
+512,RealWaste/Food Organics/Food Organics_145.jpg,489,Food Organics,Food Organics,1,0.99998283,1e-06,0.999983,1e-06,1e-06,7e-06,0.0,2e-06,1e-06,5e-06
+513,RealWaste/Food Organics/Food Organics_146.jpg,490,Food Organics,Food Organics,1,0.99918634,2e-06,0.999186,2e-06,2e-06,0.000792,0.0,4e-06,4e-06,8e-06
+531,RealWaste/Food Organics/Food Organics_162.jpg,503,Food Organics,Food Organics,1,0.9999143,2.2e-05,0.999914,4e-06,8e-06,6e-06,0.0,4.1e-05,2e-06,3e-06
+538,RealWaste/Food Organics/Food Organics_169.jpg,508,Food Organics,Food Organics,1,0.99998903,1e-06,0.999989,1e-06,1e-06,4e-06,0.0,1e-06,1e-06,3e-06
+539,RealWaste/Food Organics/Food Organics_17.jpg,509,Food Organics,Food Organics,1,0.9999291,4e-06,0.999929,1.3e-05,1e-06,1.1e-05,0.0,3.3e-05,1e-06,7e-06
+540,RealWaste/Food Organics/Food Organics_170.jpg,508,Food Organics,Food Organics,1,0.9999887,1e-06,0.999989,1e-06,1e-06,4e-06,0.0,1e-06,1e-06,3e-06
+549,RealWaste/Food Organics/Food Organics_179.jpg,517,Food Organics,Food Organics,1,0.9999521,1e-06,0.999952,1e-06,1e-06,3.5e-05,0.0,1e-06,1e-06,7e-06
+557,RealWaste/Food Organics/Food Organics_186.jpg,525,Food Organics,Food Organics,1,0.9999981,0.0,0.999998,0.0,0.0,1e-06,0.0,0.0,0.0,0.0
+558,RealWaste/Food Organics/Food Organics_187.jpg,526,Food Organics,Food Organics,1,0.9999963,0.0,0.999996,0.0,0.0,1e-06,0.0,0.0,0.0,1e-06
+559,RealWaste/Food Organics/Food Organics_188.jpg,526,Food Organics,Food Organics,1,0.99999714,0.0,0.999997,0.0,0.0,1e-06,0.0,0.0,0.0,1e-06
+561,RealWaste/Food Organics/Food Organics_19.jpg,528,Food Organics,Food Organics,1,0.9999927,0.0,0.999993,1e-06,0.0,5e-06,0.0,0.0,0.0,1e-06
+567,RealWaste/Food Organics/Food Organics_195.jpg,532,Food Organics,Food Organics,1,0.9999907,1e-06,0.999991,1e-06,1e-06,2e-06,0.0,2e-06,1e-06,1e-06
+569,RealWaste/Food Organics/Food Organics_197.jpg,534,Food Organics,Food Organics,1,0.99999166,1e-06,0.999992,1e-06,0.0,4e-06,0.0,1e-06,0.0,1e-06
+572,RealWaste/Food Organics/Food Organics_2.jpg,537,Food Organics,Food Organics,1,0.99999535,0.0,0.999995,0.0,0.0,3e-06,0.0,0.0,0.0,1e-06
+573,RealWaste/Food Organics/Food Organics_20.jpg,538,Food Organics,Food Organics,1,0.99998164,0.0,0.999982,1e-06,1e-06,1e-05,0.0,0.0,1e-06,5e-06
+574,RealWaste/Food Organics/Food Organics_200.jpg,539,Food Organics,Food Organics,1,0.99999404,1e-06,0.999994,1e-06,0.0,2e-06,0.0,1e-06,0.0,1e-06
+575,RealWaste/Food Organics/Food Organics_201.jpg,540,Food Organics,Food Organics,1,0.9999144,7e-06,0.999914,3e-06,3e-06,3.2e-05,1e-06,2e-06,3e-06,3.6e-05
+580,RealWaste/Food Organics/Food Organics_206.jpg,545,Food Organics,Food Organics,1,0.99999595,0.0,0.999996,0.0,0.0,2e-06,0.0,0.0,0.0,1e-06
+581,RealWaste/Food Organics/Food Organics_207.jpg,545,Food Organics,Food Organics,1,0.99999416,0.0,0.999994,0.0,0.0,3e-06,0.0,0.0,0.0,1e-06
+586,RealWaste/Food Organics/Food Organics_211.jpg,549,Food Organics,Food Organics,1,0.99998724,1e-06,0.999987,1e-06,1e-06,5e-06,0.0,1e-06,1e-06,3e-06
+589,RealWaste/Food Organics/Food Organics_214.jpg,552,Food Organics,Food Organics,1,0.9999976,0.0,0.999998,0.0,0.0,1e-06,0.0,0.0,0.0,0.0
+597,RealWaste/Food Organics/Food Organics_221.jpg,558,Food Organics,Food Organics,1,0.99998474,0.0,0.999985,1e-06,1e-06,2e-06,0.0,0.0,0.0,1e-05
+598,RealWaste/Food Organics/Food Organics_222.jpg,559,Food Organics,Food Organics,1,0.9999924,1e-06,0.999992,1e-06,1e-06,1e-06,0.0,1e-06,0.0,3e-06
+635,RealWaste/Food Organics/Food Organics_256.jpg,589,Food Organics,Food Organics,1,0.99999666,1e-06,0.999997,0.0,0.0,1e-06,0.0,1e-06,0.0,0.0
+648,RealWaste/Food Organics/Food Organics_268.jpg,602,Food Organics,Food Organics,1,0.9999863,1e-06,0.999986,2e-06,1e-06,4e-06,0.0,2e-06,1e-06,3e-06
+655,RealWaste/Food Organics/Food Organics_274.jpg,608,Food Organics,Food Organics,1,0.99999523,0.0,0.999995,0.0,0.0,2e-06,0.0,0.0,0.0,2e-06
+658,RealWaste/Food Organics/Food Organics_277.jpg,611,Food Organics,Food Organics,1,0.99999523,0.0,0.999995,0.0,0.0,2e-06,0.0,0.0,0.0,2e-06
+660,RealWaste/Food Organics/Food Organics_279.jpg,602,Food Organics,Food Organics,1,0.9999851,1e-06,0.999985,1e-06,1e-06,5e-06,0.0,3e-06,1e-06,3e-06
+662,RealWaste/Food Organics/Food Organics_280.jpg,613,Food Organics,Food Organics,1,0.9999914,0.0,0.999991,0.0,0.0,5e-06,0.0,0.0,0.0,3e-06
+665,RealWaste/Food Organics/Food Organics_283.jpg,616,Food Organics,Food Organics,1,0.9999213,2e-06,0.999921,2e-06,1e-06,6.3e-05,0.0,2e-06,1e-06,8e-06
+667,RealWaste/Food Organics/Food Organics_285.jpg,618,Food Organics,Food Organics,1,0.99999094,0.0,0.999991,1e-06,0.0,4e-06,0.0,0.0,0.0,4e-06
+673,RealWaste/Food Organics/Food Organics_290.jpg,624,Food Organics,Food Organics,1,0.9999876,1e-06,0.999988,1e-06,1e-06,2e-06,0.0,1e-06,1e-06,5e-06
+679,RealWaste/Food Organics/Food Organics_296.jpg,630,Food Organics,Food Organics,1,0.99997854,1e-06,0.999979,1e-06,1e-06,9e-06,0.0,1e-06,1e-06,7e-06
+680,RealWaste/Food Organics/Food Organics_297.jpg,631,Food Organics,Vegetation,0,0.9998764,3e-06,0.000114,1e-06,2e-06,3e-06,0.0,0.0,1e-06,0.999876
+683,RealWaste/Food Organics/Food Organics_3.jpg,634,Food Organics,Food Organics,1,0.847532,8.9e-05,0.847532,6.4e-05,3.3e-05,0.000218,3.3e-05,1.3e-05,6.3e-05,0.151954
+700,RealWaste/Food Organics/Food Organics_314.jpg,650,Food Organics,Food Organics,1,0.9960418,3e-06,0.996042,1.2e-05,4e-06,0.001045,2e-06,1e-06,4e-06,0.002886
+702,RealWaste/Food Organics/Food Organics_316.jpg,652,Food Organics,Food Organics,1,0.99999094,0.0,0.999991,0.0,0.0,6e-06,0.0,0.0,0.0,2e-06
+704,RealWaste/Food Organics/Food Organics_318.jpg,654,Food Organics,Food Organics,1,0.99998724,0.0,0.999987,0.0,0.0,9e-06,0.0,0.0,0.0,2e-06
+706,RealWaste/Food Organics/Food Organics_32.jpg,656,Food Organics,Food Organics,1,0.99999535,0.0,0.999995,0.0,0.0,2e-06,0.0,1e-06,0.0,1e-06
+717,RealWaste/Food Organics/Food Organics_33.jpg,663,Food Organics,Food Organics,1,0.9999666,3e-06,0.999967,1e-06,0.0,2.3e-05,0.0,4e-06,0.0,2e-06
+733,RealWaste/Food Organics/Food Organics_344.jpg,678,Food Organics,Food Organics,1,0.99997926,1e-06,0.999979,0.0,0.0,1.5e-05,0.0,2e-06,0.0,3e-06
+735,RealWaste/Food Organics/Food Organics_346.jpg,680,Food Organics,Food Organics,1,0.9999893,1e-06,0.999989,0.0,0.0,8e-06,0.0,0.0,0.0,1e-06
+736,RealWaste/Food Organics/Food Organics_347.jpg,681,Food Organics,Food Organics,1,0.9998635,9e-06,0.999864,4e-06,2e-06,3.3e-05,3e-06,9e-06,1e-05,6.8e-05
+738,RealWaste/Food Organics/Food Organics_349.jpg,683,Food Organics,Food Organics,1,0.9999391,2e-06,0.999939,1e-06,1e-06,5.4e-05,0.0,1e-06,0.0,2e-06
+740,RealWaste/Food Organics/Food Organics_350.jpg,683,Food Organics,Food Organics,1,0.999821,3e-06,0.999821,1e-06,1e-06,0.000169,0.0,1e-06,1e-06,4e-06
+749,RealWaste/Food Organics/Food Organics_359.jpg,690,Food Organics,Food Organics,1,0.999969,3e-06,0.999969,1e-06,1e-06,7e-06,1e-06,2e-06,2e-06,1.4e-05
+754,RealWaste/Food Organics/Food Organics_363.jpg,690,Food Organics,Food Organics,1,0.999974,3e-06,0.999974,2e-06,1e-06,4e-06,0.0,2e-06,2e-06,1.2e-05
+758,RealWaste/Food Organics/Food Organics_367.jpg,695,Food Organics,Food Organics,1,0.9999901,1e-06,0.99999,1e-06,0.0,1e-06,0.0,1e-06,0.0,6e-06
+760,RealWaste/Food Organics/Food Organics_369.jpg,695,Food Organics,Food Organics,1,0.9999944,1e-06,0.999994,1e-06,0.0,1e-06,0.0,1e-06,0.0,1e-06
+762,RealWaste/Food Organics/Food Organics_370.jpg,697,Food Organics,Food Organics,1,0.99998915,2e-06,0.999989,1e-06,1e-06,4e-06,0.0,1e-06,0.0,2e-06
+768,RealWaste/Food Organics/Food Organics_376.jpg,703,Food Organics,Food Organics,1,0.99894756,2e-06,0.998948,4e-06,2e-06,0.001016,0.0,1e-06,2e-06,2.6e-05
+770,RealWaste/Food Organics/Food Organics_378.jpg,703,Food Organics,Food Organics,1,0.9997851,1e-06,0.999785,1e-06,1e-06,0.000203,0.0,0.0,1e-06,7e-06
+775,RealWaste/Food Organics/Food Organics_382.jpg,708,Food Organics,Food Organics,1,0.99993575,0.0,0.999936,0.0,1e-06,5.6e-05,0.0,0.0,1e-06,5e-06
+778,RealWaste/Food Organics/Food Organics_385.jpg,711,Food Organics,Food Organics,1,0.99999595,0.0,0.999996,0.0,0.0,2e-06,0.0,0.0,0.0,1e-06
+784,RealWaste/Food Organics/Food Organics_390.jpg,715,Food Organics,Food Organics,1,0.9999962,0.0,0.999996,0.0,0.0,2e-06,0.0,0.0,0.0,1e-06
+788,RealWaste/Food Organics/Food Organics_394.jpg,538,Food Organics,Food Organics,1,0.9999846,0.0,0.999985,0.0,1e-06,1e-05,0.0,0.0,1e-06,3e-06
+794,RealWaste/Food Organics/Food Organics_4.jpg,721,Food Organics,Food Organics,1,0.5018766,0.000271,0.501877,0.000125,7.5e-05,0.011088,4.7e-05,2.1e-05,6.1e-05,0.486435
+800,RealWaste/Food Organics/Food Organics_404.jpg,726,Food Organics,Food Organics,1,0.99999774,0.0,0.999998,0.0,0.0,1e-06,0.0,0.0,0.0,0.0
+801,RealWaste/Food Organics/Food Organics_405.jpg,708,Food Organics,Food Organics,1,0.99995387,0.0,0.999954,1e-06,0.0,3.9e-05,0.0,0.0,1e-06,5e-06
+816,RealWaste/Food Organics/Food Organics_49.jpg,738,Food Organics,Food Organics,1,0.9999974,0.0,0.999997,0.0,0.0,1e-06,0.0,0.0,0.0,0.0
+825,RealWaste/Food Organics/Food Organics_57.jpg,745,Food Organics,Food Organics,1,0.9999242,3e-06,0.999924,2e-06,1e-06,9e-06,1e-06,2e-06,4e-06,5.3e-05
+830,RealWaste/Food Organics/Food Organics_61.jpg,749,Food Organics,Food Organics,1,0.9999964,0.0,0.999996,1e-06,0.0,0.0,0.0,1e-06,0.0,0.0
+833,RealWaste/Food Organics/Food Organics_64.jpg,751,Food Organics,Food Organics,1,0.9999927,1e-06,0.999993,1e-06,1e-06,2e-06,0.0,1e-06,0.0,1e-06
+843,RealWaste/Food Organics/Food Organics_73.jpg,760,Food Organics,Food Organics,1,0.99999654,0.0,0.999997,0.0,0.0,2e-06,0.0,0.0,0.0,1e-06
+851,RealWaste/Food Organics/Food Organics_80.jpg,549,Food Organics,Food Organics,1,0.9999845,2e-06,0.999984,2e-06,1e-06,5e-06,0.0,1e-06,1e-06,3e-06
+860,RealWaste/Food Organics/Food Organics_89.jpg,552,Food Organics,Food Organics,1,0.99999726,0.0,0.999997,0.0,0.0,1e-06,0.0,0.0,0.0,1e-06
+861,RealWaste/Food Organics/Food Organics_9.jpg,772,Food Organics,Food Organics,1,0.9999958,0.0,0.999996,1e-06,0.0,1e-06,0.0,1e-06,0.0,1e-06
+863,RealWaste/Food Organics/Food Organics_91.jpg,552,Food Organics,Food Organics,1,0.99999714,0.0,0.999997,0.0,0.0,1e-06,0.0,0.0,0.0,1e-06
+866,RealWaste/Food Organics/Food Organics_94.jpg,776,Food Organics,Food Organics,1,0.99997425,1e-06,0.999974,1e-06,1e-06,5e-06,0.0,3e-06,1e-06,1.4e-05
+867,RealWaste/Food Organics/Food Organics_95.jpg,777,Food Organics,Food Organics,1,0.9999882,1e-06,0.999988,1e-06,1e-06,5e-06,0.0,3e-06,0.0,2e-06
+870,RealWaste/Food Organics/Food Organics_98.jpg,779,Food Organics,Food Organics,1,0.9999975,0.0,0.999998,0.0,0.0,1e-06,0.0,0.0,0.0,0.0
+871,RealWaste/Food Organics/Food Organics_99.jpg,780,Food Organics,Food Organics,1,0.9999901,0.0,0.99999,0.0,0.0,8e-06,0.0,0.0,0.0,1e-06
+873,RealWaste/Glass/Glass_10.jpg,782,Glass,Glass,1,0.99999106,1e-06,1e-06,0.999991,2e-06,1e-06,0.0,2e-06,1e-06,1e-06
+879,RealWaste/Glass/Glass_105.jpg,787,Glass,Glass,1,0.9999988,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+888,RealWaste/Glass/Glass_113.jpg,796,Glass,Plastic,0,0.78536063,6.9e-05,0.000598,0.026457,0.000434,0.18654,0.000145,0.785361,0.000236,0.00016
+894,RealWaste/Glass/Glass_119.jpg,802,Glass,Cardboard,0,0.9757835,0.975784,3.3e-05,0.023677,6e-06,2e-05,0.000427,2e-06,5e-06,4.8e-05
+896,RealWaste/Glass/Glass_120.jpg,804,Glass,Glass,1,0.9999987,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+909,RealWaste/Glass/Glass_132.jpg,817,Glass,Glass,1,0.9999709,2e-06,3e-06,0.999971,6e-06,4e-06,1e-06,1e-06,3e-06,1e-05
+911,RealWaste/Glass/Glass_134.jpg,819,Glass,Glass,1,0.999974,1e-06,1e-06,0.999974,3e-06,2e-06,0.0,1.7e-05,1e-06,2e-06
+914,RealWaste/Glass/Glass_137.jpg,822,Glass,Glass,1,0.99999547,3e-06,0.0,0.999996,1e-06,0.0,0.0,0.0,0.0,1e-06
+916,RealWaste/Glass/Glass_139.jpg,824,Glass,Glass,1,0.9999988,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+920,RealWaste/Glass/Glass_142.jpg,828,Glass,Glass,1,0.9999994,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+926,RealWaste/Glass/Glass_148.jpg,834,Glass,Glass,1,0.99999845,1e-06,0.0,0.999998,0.0,0.0,0.0,0.0,0.0,0.0
+934,RealWaste/Glass/Glass_155.jpg,842,Glass,Glass,1,0.99999964,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+935,RealWaste/Glass/Glass_156.jpg,843,Glass,Glass,1,0.9999982,1e-06,0.0,0.999998,0.0,0.0,0.0,0.0,0.0,0.0
+945,RealWaste/Glass/Glass_165.jpg,852,Glass,Glass,1,0.99999905,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+948,RealWaste/Glass/Glass_168.jpg,855,Glass,Glass,1,0.9999981,1e-06,0.0,0.999998,0.0,0.0,0.0,0.0,0.0,0.0
+959,RealWaste/Glass/Glass_178.jpg,866,Glass,Glass,1,0.9999988,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+961,RealWaste/Glass/Glass_18.jpg,868,Glass,Glass,1,0.9999839,3e-06,3e-06,0.999984,1e-06,2e-06,0.0,2e-06,0.0,4e-06
+965,RealWaste/Glass/Glass_183.jpg,872,Glass,Glass,1,0.99999845,1e-06,0.0,0.999998,0.0,0.0,0.0,0.0,0.0,0.0
+972,RealWaste/Glass/Glass_19.jpg,868,Glass,Glass,1,0.99997187,3e-06,7e-06,0.999972,1e-06,6e-06,0.0,4e-06,1e-06,6e-06
+975,RealWaste/Glass/Glass_192.jpg,881,Glass,Glass,1,0.99999917,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+997,RealWaste/Glass/Glass_211.jpg,902,Glass,Glass,1,0.9999993,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1003,RealWaste/Glass/Glass_217.jpg,908,Glass,Glass,1,0.9999989,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1011,RealWaste/Glass/Glass_224.jpg,916,Glass,Glass,1,0.9999908,1e-06,1e-06,0.999991,2e-06,2e-06,0.0,2e-06,1e-06,1e-06
+1017,RealWaste/Glass/Glass_23.jpg,922,Glass,Glass,1,0.9999858,2e-06,2e-06,0.999986,1e-06,3e-06,0.0,2e-06,1e-06,4e-06
+1018,RealWaste/Glass/Glass_230.jpg,923,Glass,Glass,1,0.9999989,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1027,RealWaste/Glass/Glass_239.jpg,931,Glass,Glass,1,0.9999963,2e-06,0.0,0.999996,0.0,0.0,0.0,0.0,0.0,1e-06
+1028,RealWaste/Glass/Glass_24.jpg,932,Glass,Glass,1,0.9999726,1e-06,3e-06,0.999973,2e-06,5e-06,0.0,6e-06,1e-06,8e-06
+1042,RealWaste/Glass/Glass_252.jpg,946,Glass,Glass,1,0.9999987,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1043,RealWaste/Glass/Glass_253.jpg,947,Glass,Glass,1,0.9999994,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1046,RealWaste/Glass/Glass_256.jpg,950,Glass,Glass,1,0.9999988,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1047,RealWaste/Glass/Glass_257.jpg,951,Glass,Glass,1,0.9999887,1e-06,1e-06,0.999989,2e-06,2e-06,0.0,2e-06,1e-06,2e-06
+1055,RealWaste/Glass/Glass_264.jpg,958,Glass,Glass,1,0.9999994,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1057,RealWaste/Glass/Glass_266.jpg,958,Glass,Glass,1,0.9999989,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1070,RealWaste/Glass/Glass_278.jpg,972,Glass,Glass,1,0.9999987,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1076,RealWaste/Glass/Glass_283.jpg,978,Glass,Glass,1,0.9999988,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1081,RealWaste/Glass/Glass_288.jpg,983,Glass,Glass,1,0.9999987,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1089,RealWaste/Glass/Glass_295.jpg,991,Glass,Glass,1,0.99999845,1e-06,0.0,0.999998,0.0,0.0,0.0,0.0,0.0,0.0
+1090,RealWaste/Glass/Glass_296.jpg,992,Glass,Glass,1,0.9999989,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1092,RealWaste/Glass/Glass_298.jpg,994,Glass,Glass,1,0.9999989,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1093,RealWaste/Glass/Glass_299.jpg,995,Glass,Glass,1,0.99999917,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1098,RealWaste/Glass/Glass_302.jpg,999,Glass,Glass,1,0.99999845,1e-06,0.0,0.999998,0.0,0.0,0.0,0.0,0.0,0.0
+1101,RealWaste/Glass/Glass_305.jpg,1002,Glass,Glass,1,0.9999987,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1105,RealWaste/Glass/Glass_309.jpg,1006,Glass,Glass,1,0.999998,1e-06,0.0,0.999998,0.0,0.0,0.0,0.0,0.0,0.0
+1116,RealWaste/Glass/Glass_319.jpg,1017,Glass,Glass,1,0.99999905,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1125,RealWaste/Glass/Glass_327.jpg,1025,Glass,Glass,1,0.99999845,1e-06,0.0,0.999998,0.0,0.0,0.0,0.0,0.0,0.0
+1126,RealWaste/Glass/Glass_328.jpg,1026,Glass,Glass,1,0.9999988,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1127,RealWaste/Glass/Glass_329.jpg,1027,Glass,Glass,1,0.99999917,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1134,RealWaste/Glass/Glass_335.jpg,1032,Glass,Glass,1,0.6645712,2e-06,1.3e-05,0.664571,0.000331,0.000845,9e-06,0.334167,5.2e-05,1e-05
+1142,RealWaste/Glass/Glass_342.jpg,1040,Glass,Glass,1,0.9999988,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1147,RealWaste/Glass/Glass_347.jpg,1045,Glass,Glass,1,0.99999917,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1149,RealWaste/Glass/Glass_349.jpg,1047,Glass,Glass,1,0.9999963,2e-06,0.0,0.999996,0.0,0.0,0.0,0.0,0.0,0.0
+1158,RealWaste/Glass/Glass_357.jpg,1056,Glass,Glass,1,0.9999989,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1164,RealWaste/Glass/Glass_362.jpg,1062,Glass,Glass,1,0.99999905,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1168,RealWaste/Glass/Glass_366.jpg,1066,Glass,Glass,1,0.99999607,1e-06,0.0,0.999996,1e-06,0.0,0.0,1e-06,0.0,1e-06
+1169,RealWaste/Glass/Glass_367.jpg,1067,Glass,Glass,1,0.9999964,1e-06,0.0,0.999996,1e-06,0.0,0.0,0.0,0.0,0.0
+1174,RealWaste/Glass/Glass_371.jpg,1072,Glass,Glass,1,0.99955016,7e-06,6e-06,0.99955,2.4e-05,2.3e-05,4e-06,0.000365,1.2e-05,9e-06
+1175,RealWaste/Glass/Glass_372.jpg,1073,Glass,Glass,1,0.9999926,1e-06,0.0,0.999993,1e-06,0.0,0.0,2e-06,1e-06,1e-06
+1177,RealWaste/Glass/Glass_374.jpg,1075,Glass,Glass,1,0.99980444,0.0,1e-06,0.999804,1.1e-05,2.7e-05,1e-06,0.000151,4e-06,1e-06
+1180,RealWaste/Glass/Glass_377.jpg,1078,Glass,Glass,1,0.9999957,0.0,0.0,0.999996,1e-06,1e-06,0.0,1e-06,0.0,1e-06
+1183,RealWaste/Glass/Glass_38.jpg,1081,Glass,Glass,1,0.99958163,8e-06,3e-06,0.999582,1.9e-05,2e-06,1e-06,0.00038,2e-06,3e-06
+1185,RealWaste/Glass/Glass_381.jpg,1083,Glass,Glass,1,0.9999902,1e-06,0.0,0.99999,1e-06,1e-06,0.0,4e-06,1e-06,1e-06
+1195,RealWaste/Glass/Glass_390.jpg,1092,Glass,Glass,1,0.9999683,1e-06,0.0,0.999968,1.9e-05,3e-06,1e-06,3e-06,3e-06,2e-06
+1199,RealWaste/Glass/Glass_394.jpg,1096,Glass,Glass,1,0.99337065,1.7e-05,2.4e-05,0.993371,0.000324,4.4e-05,5e-06,0.00619,1.3e-05,1.1e-05
+1200,RealWaste/Glass/Glass_395.jpg,1097,Glass,Glass,1,0.9999924,0.0,1e-06,0.999992,1e-06,1e-06,0.0,3e-06,0.0,1e-06
+1205,RealWaste/Glass/Glass_4.jpg,1102,Glass,Glass,1,0.9999974,0.0,0.0,0.999997,1e-06,0.0,0.0,0.0,0.0,0.0
+1212,RealWaste/Glass/Glass_405.jpg,1107,Glass,Glass,1,0.9999796,3e-06,3e-06,0.99998,1e-06,3e-06,1e-06,1e-06,1e-06,7e-06
+1214,RealWaste/Glass/Glass_407.jpg,1109,Glass,Glass,1,0.99999785,0.0,0.0,0.999998,0.0,0.0,0.0,1e-06,0.0,0.0
+1221,RealWaste/Glass/Glass_413.jpg,1115,Glass,Glass,1,0.9999969,0.0,0.0,0.999997,1e-06,0.0,0.0,0.0,0.0,0.0
+1222,RealWaste/Glass/Glass_414.jpg,1116,Glass,Glass,1,0.9999956,0.0,0.0,0.999996,1e-06,1e-06,0.0,1e-06,0.0,1e-06
+1230,RealWaste/Glass/Glass_43.jpg,1124,Glass,Glass,1,0.99999607,0.0,0.0,0.999996,0.0,1e-06,0.0,1e-06,0.0,1e-06
+1231,RealWaste/Glass/Glass_44.jpg,1125,Glass,Glass,1,0.9999969,0.0,0.0,0.999997,0.0,0.0,0.0,1e-06,0.0,1e-06
+1232,RealWaste/Glass/Glass_45.jpg,1124,Glass,Glass,1,0.99999654,0.0,0.0,0.999997,0.0,0.0,0.0,1e-06,0.0,1e-06
+1242,RealWaste/Glass/Glass_54.jpg,1135,Glass,Glass,1,0.99999106,1e-06,2e-06,0.999991,0.0,1e-06,0.0,1e-06,0.0,3e-06
+1249,RealWaste/Glass/Glass_60.jpg,1140,Glass,Glass,1,0.9999902,2e-06,1e-06,0.99999,1e-06,2e-06,0.0,1e-06,0.0,2e-06
+1251,RealWaste/Glass/Glass_62.jpg,1142,Glass,Glass,1,0.6248142,0.000163,0.000163,0.624814,0.007389,7.5e-05,2.1e-05,0.367309,4.9e-05,1.6e-05
+1253,RealWaste/Glass/Glass_64.jpg,1144,Glass,Glass,1,0.99998355,2e-06,4e-06,0.999984,1e-06,3e-06,0.0,1e-06,0.0,4e-06
+1256,RealWaste/Glass/Glass_67.jpg,1146,Glass,Glass,1,0.99999905,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1264,RealWaste/Glass/Glass_74.jpg,1152,Glass,Glass,1,0.99999905,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1265,RealWaste/Glass/Glass_75.jpg,1146,Glass,Glass,1,0.9999995,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+1267,RealWaste/Glass/Glass_77.jpg,1154,Glass,Glass,1,0.9999989,1e-06,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1272,RealWaste/Glass/Glass_81.jpg,1158,Glass,Glass,1,0.99999917,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0,0.0
+1279,RealWaste/Glass/Glass_88.jpg,1165,Glass,Glass,1,0.99920255,2e-06,7e-06,0.999203,4e-06,2.7e-05,1e-06,0.000744,6e-06,7e-06
+1286,RealWaste/Glass/Glass_94.jpg,1171,Glass,Glass,1,0.99998856,1e-06,1e-06,0.999989,2e-06,1e-06,0.0,3e-06,1e-06,2e-06
+1289,RealWaste/Glass/Glass_97.jpg,1174,Glass,Glass,1,0.99999666,1e-06,0.0,0.999997,0.0,0.0,0.0,0.0,0.0,1e-06
+1292,RealWaste/Metal/Metal_1.jpg,1177,Metal,Metal,1,0.99999905,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1293,RealWaste/Metal/Metal_10.jpg,1178,Metal,Metal,1,0.99999607,0.0,0.0,1e-06,0.999996,0.0,1e-06,0.0,0.0,1e-06
+1298,RealWaste/Metal/Metal_104.jpg,1183,Metal,Metal,1,0.99998903,1e-06,1e-06,3e-06,0.999989,0.0,2e-06,1e-06,1e-06,3e-06
+1308,RealWaste/Metal/Metal_113.jpg,1193,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1318,RealWaste/Metal/Metal_122.jpg,1203,Metal,Metal,1,0.999998,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1326,RealWaste/Metal/Metal_13.jpg,1211,Metal,Metal,1,0.99999785,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1338,RealWaste/Metal/Metal_140.jpg,1223,Metal,Miscellaneous Trash,0,0.99862516,2.2e-05,1.2e-05,5e-06,0.000687,0.998625,0.000438,1.1e-05,0.000171,2.9e-05
+1340,RealWaste/Metal/Metal_142.jpg,1225,Metal,Miscellaneous Trash,0,0.9872614,0.000231,0.000839,0.000159,0.000735,0.987261,0.007306,0.001943,0.001405,0.00012
+1347,RealWaste/Metal/Metal_149.jpg,1232,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1363,RealWaste/Metal/Metal_163.jpg,1248,Metal,Metal,1,0.99999905,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1365,RealWaste/Metal/Metal_165.jpg,1250,Metal,Metal,1,0.99999785,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1368,RealWaste/Metal/Metal_168.jpg,1253,Metal,Metal,1,0.99999714,0.0,0.0,1e-06,0.999997,0.0,1e-06,0.0,0.0,0.0
+1374,RealWaste/Metal/Metal_173.jpg,1259,Metal,Metal,1,0.9999987,0.0,0.0,0.0,0.999999,0.0,1e-06,0.0,0.0,0.0
+1384,RealWaste/Metal/Metal_182.jpg,1269,Metal,Metal,1,0.9999964,0.0,0.0,0.0,0.999996,0.0,1e-06,0.0,0.0,1e-06
+1387,RealWaste/Metal/Metal_185.jpg,1272,Metal,Metal,1,0.99999857,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1390,RealWaste/Metal/Metal_188.jpg,1275,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1393,RealWaste/Metal/Metal_190.jpg,1278,Metal,Metal,1,0.99999785,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1398,RealWaste/Metal/Metal_195.jpg,1282,Metal,Metal,1,0.9999987,0.0,0.0,0.0,0.999999,0.0,1e-06,0.0,0.0,0.0
+1413,RealWaste/Metal/Metal_208.jpg,1297,Metal,Metal,1,0.99999666,0.0,0.0,1e-06,0.999997,0.0,0.0,0.0,0.0,1e-06
+1414,RealWaste/Metal/Metal_209.jpg,1298,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1416,RealWaste/Metal/Metal_210.jpg,1300,Metal,Metal,1,0.9999944,0.0,0.0,2e-06,0.999994,0.0,1e-06,0.0,0.0,1e-06
+1418,RealWaste/Metal/Metal_212.jpg,1302,Metal,Metal,1,0.9999982,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1420,RealWaste/Metal/Metal_214.jpg,1304,Metal,Metal,1,0.9999949,0.0,0.0,0.0,0.999995,0.0,1e-06,1e-06,1e-06,1e-06
+1421,RealWaste/Metal/Metal_215.jpg,1305,Metal,Metal,1,0.9999852,0.0,0.0,1e-06,0.999985,1e-06,6e-06,4e-06,1e-06,2e-06
+1430,RealWaste/Metal/Metal_223.jpg,1312,Metal,Metal,1,0.9999962,0.0,0.0,0.0,0.999996,0.0,0.0,3e-06,0.0,0.0
+1431,RealWaste/Metal/Metal_224.jpg,1313,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1434,RealWaste/Metal/Metal_227.jpg,1316,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1437,RealWaste/Metal/Metal_23.jpg,1319,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1438,RealWaste/Metal/Metal_230.jpg,1320,Metal,Metal,1,0.9999958,0.0,0.0,1e-06,0.999996,0.0,1e-06,1e-06,0.0,1e-06
+1439,RealWaste/Metal/Metal_231.jpg,1321,Metal,Metal,1,0.9999974,0.0,0.0,1e-06,0.999997,0.0,0.0,0.0,0.0,0.0
+1443,RealWaste/Metal/Metal_235.jpg,1324,Metal,Metal,1,0.9999982,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1445,RealWaste/Metal/Metal_237.jpg,1326,Metal,Metal,1,0.9999968,0.0,1e-06,1e-06,0.999997,0.0,1e-06,0.0,0.0,1e-06
+1458,RealWaste/Metal/Metal_249.jpg,1338,Metal,Metal,1,0.9997247,1e-06,2e-06,6e-06,0.999725,2.1e-05,2.2e-05,0.000213,3e-06,7e-06
+1459,RealWaste/Metal/Metal_25.jpg,1339,Metal,Metal,1,0.9999981,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,1e-06
+1475,RealWaste/Metal/Metal_264.jpg,1350,Metal,Metal,1,0.9440001,7.8e-05,0.000379,0.000235,0.944,0.054096,0.000225,0.000443,0.000228,0.000317
+1476,RealWaste/Metal/Metal_265.jpg,1351,Metal,Metal,1,0.9602306,3e-06,3e-06,9e-06,0.960231,5.8e-05,3.3e-05,0.039633,2.7e-05,3e-06
+1478,RealWaste/Metal/Metal_267.jpg,1353,Metal,Metal,1,0.999998,0.0,0.0,0.0,0.999998,0.0,0.0,1e-06,0.0,0.0
+1479,RealWaste/Metal/Metal_268.jpg,1354,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1481,RealWaste/Metal/Metal_27.jpg,1356,Metal,Metal,1,0.9999987,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1482,RealWaste/Metal/Metal_270.jpg,1357,Metal,Metal,1,0.9984572,0.0,2e-06,2e-06,0.998457,0.001346,1.1e-05,1.3e-05,0.000167,2e-06
+1491,RealWaste/Metal/Metal_279.jpg,1364,Metal,Metal,1,0.99999774,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1502,RealWaste/Metal/Metal_289.jpg,1374,Metal,Metal,1,0.99999833,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+1506,RealWaste/Metal/Metal_292.jpg,1378,Metal,Metal,1,0.99999845,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+1514,RealWaste/Metal/Metal_3.jpg,1386,Metal,Metal,1,0.999998,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1521,RealWaste/Metal/Metal_305.jpg,1378,Metal,Metal,1,0.999998,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+1524,RealWaste/Metal/Metal_308.jpg,1378,Metal,Metal,1,0.99999833,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+1528,RealWaste/Metal/Metal_311.jpg,1397,Metal,Metal,1,0.86453015,0.000281,4.8e-05,0.13258,0.86453,3.3e-05,4.8e-05,0.002428,1.3e-05,3.8e-05
+1530,RealWaste/Metal/Metal_313.jpg,1399,Metal,Metal,1,0.99997795,7e-06,1e-06,6e-06,0.999978,0.0,2e-06,1e-06,1e-06,2e-06
+1531,RealWaste/Metal/Metal_314.jpg,1400,Metal,Metal,1,0.999995,0.0,0.0,2e-06,0.999995,0.0,1e-06,0.0,0.0,1e-06
+1540,RealWaste/Metal/Metal_322.jpg,1407,Metal,Metal,1,0.99999845,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1544,RealWaste/Metal/Metal_326.jpg,1410,Metal,Metal,1,0.99999774,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1546,RealWaste/Metal/Metal_328.jpg,1412,Metal,Metal,1,0.99999857,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1551,RealWaste/Metal/Metal_332.jpg,1417,Metal,Metal,1,0.9999987,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1554,RealWaste/Metal/Metal_335.jpg,1420,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1562,RealWaste/Metal/Metal_342.jpg,1428,Metal,Metal,1,0.99999726,0.0,0.0,0.0,0.999997,0.0,0.0,1e-06,0.0,0.0
+1570,RealWaste/Metal/Metal_35.jpg,1435,Metal,Metal,1,0.99999774,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1584,RealWaste/Metal/Metal_362.jpg,1445,Metal,Metal,1,0.99999857,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1586,RealWaste/Metal/Metal_364.jpg,1446,Metal,Metal,1,0.99999857,0.0,0.0,0.0,0.999999,0.0,1e-06,0.0,0.0,0.0
+1592,RealWaste/Metal/Metal_37.jpg,1451,Metal,Metal,1,0.99999,0.0,0.0,2e-06,0.99999,1e-06,2e-06,1e-06,1e-06,2e-06
+1603,RealWaste/Metal/Metal_38.jpg,1459,Metal,Metal,1,0.9999933,0.0,0.0,1e-06,0.999993,0.0,1e-06,3e-06,0.0,1e-06
+1604,RealWaste/Metal/Metal_380.jpg,1460,Metal,Metal,1,0.99999857,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1605,RealWaste/Metal/Metal_381.jpg,1461,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1608,RealWaste/Metal/Metal_384.jpg,1464,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1625,RealWaste/Metal/Metal_4.jpg,1480,Metal,Metal,1,0.9999951,0.0,0.0,2e-06,0.999995,0.0,1e-06,1e-06,1e-06,0.0
+1630,RealWaste/Metal/Metal_403.jpg,1485,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,1e-06,0.0,0.0,0.0
+1637,RealWaste/Metal/Metal_41.jpg,1492,Metal,Metal,1,0.99999774,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,1e-06
+1647,RealWaste/Metal/Metal_419.jpg,1499,Metal,Metal,1,0.9999682,0.0,0.0,1e-06,0.999968,1.9e-05,3e-06,3e-06,6e-06,1e-06
+1652,RealWaste/Metal/Metal_423.jpg,1504,Metal,Metal,1,0.9998783,0.0,0.0,2e-06,0.999878,5e-06,3e-06,0.000109,2e-06,1e-06
+1659,RealWaste/Metal/Metal_43.jpg,1511,Metal,Metal,1,0.99999905,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1664,RealWaste/Metal/Metal_434.jpg,1512,Metal,Metal,1,0.99999726,0.0,0.0,0.0,0.999997,0.0,1e-06,0.0,0.0,0.0
+1669,RealWaste/Metal/Metal_439.jpg,1514,Metal,Metal,1,0.9999913,0.0,0.0,0.0,0.999991,3e-06,2e-06,1e-06,3e-06,0.0
+1675,RealWaste/Metal/Metal_444.jpg,1519,Metal,Metal,1,0.99932706,0.0,1e-06,2e-06,0.999327,0.00057,3.2e-05,4e-06,5.9e-05,3e-06
+1679,RealWaste/Metal/Metal_448.jpg,1523,Metal,Metal,1,0.99999344,0.0,0.0,0.0,0.999993,2e-06,2e-06,1e-06,1e-06,0.0
+1681,RealWaste/Metal/Metal_45.jpg,1525,Metal,Metal,1,0.9999944,0.0,0.0,2e-06,0.999994,0.0,1e-06,0.0,0.0,2e-06
+1684,RealWaste/Metal/Metal_452.jpg,1528,Metal,Metal,1,0.99998224,0.0,0.0,0.0,0.999982,9e-06,1e-06,1e-06,5e-06,0.0
+1693,RealWaste/Metal/Metal_460.jpg,1537,Metal,Metal,1,0.99999845,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+1694,RealWaste/Metal/Metal_461.jpg,1538,Metal,Metal,1,0.98573977,2e-06,1.2e-05,7e-06,0.98574,0.014061,3.4e-05,8e-05,2.6e-05,3.8e-05
+1696,RealWaste/Metal/Metal_463.jpg,1540,Metal,Miscellaneous Trash,0,0.99521893,0.0,7e-06,0.0,0.004755,0.995219,3e-06,1e-06,8e-06,6e-06
+1699,RealWaste/Metal/Metal_466.jpg,1542,Metal,Metal,1,0.9999118,0.0,0.0,2e-06,0.999912,7.4e-05,3e-06,3e-06,4e-06,2e-06
+1702,RealWaste/Metal/Metal_469.jpg,1545,Metal,Metal,1,0.99999857,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1704,RealWaste/Metal/Metal_470.jpg,1547,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1705,RealWaste/Metal/Metal_471.jpg,1548,Metal,Metal,1,0.9999982,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1709,RealWaste/Metal/Metal_475.jpg,1552,Metal,Miscellaneous Trash,0,0.56397176,0.000162,9.5e-05,0.00044,0.412611,0.563972,0.015999,0.00205,0.004239,0.000433
+1717,RealWaste/Metal/Metal_482.jpg,1559,Metal,Metal,1,0.99999833,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+1729,RealWaste/Metal/Metal_493.jpg,1569,Metal,Metal,1,0.9999976,0.0,0.0,0.0,0.999998,1e-06,1e-06,0.0,1e-06,0.0
+1730,RealWaste/Metal/Metal_494.jpg,1570,Metal,Metal,1,0.99999356,0.0,0.0,0.0,0.999994,1e-06,3e-06,1e-06,1e-06,0.0
+1737,RealWaste/Metal/Metal_50.jpg,1576,Metal,Metal,1,0.9999974,0.0,0.0,1e-06,0.999997,0.0,1e-06,0.0,0.0,0.0
+1739,RealWaste/Metal/Metal_501.jpg,1577,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,1e-06,0.0,0.0,0.0
+1741,RealWaste/Metal/Metal_503.jpg,1579,Metal,Metal,1,0.99999535,0.0,0.0,0.0,0.999995,1e-06,1e-06,1e-06,1e-06,0.0
+1743,RealWaste/Metal/Metal_505.jpg,1581,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1751,RealWaste/Metal/Metal_512.jpg,1589,Metal,Metal,1,0.9999974,0.0,0.0,0.0,0.999997,0.0,2e-06,0.0,0.0,0.0
+1754,RealWaste/Metal/Metal_515.jpg,1591,Metal,Metal,1,0.9999747,0.0,1e-06,2e-06,0.999975,4e-06,5e-06,5e-06,3e-06,5e-06
+1755,RealWaste/Metal/Metal_516.jpg,1592,Metal,Metal,1,0.9999348,0.0,1e-06,3e-06,0.999935,1.2e-05,8e-06,4e-06,4e-06,3.2e-05
+1762,RealWaste/Metal/Metal_522.jpg,1598,Metal,Metal,1,0.9999987,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1763,RealWaste/Metal/Metal_523.jpg,1599,Metal,Metal,1,0.99999785,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1764,RealWaste/Metal/Metal_524.jpg,1547,Metal,Metal,1,0.9999987,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1767,RealWaste/Metal/Metal_527.jpg,1602,Metal,Metal,1,0.99999917,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1772,RealWaste/Metal/Metal_531.jpg,1605,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1776,RealWaste/Metal/Metal_535.jpg,1608,Metal,Metal,1,0.9999993,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1778,RealWaste/Metal/Metal_537.jpg,1592,Metal,Metal,1,0.9999136,0.0,1e-06,4e-06,0.999914,1.8e-05,1.2e-05,7e-06,6e-06,3.8e-05
+1794,RealWaste/Metal/Metal_551.jpg,1625,Metal,Metal,1,0.99999917,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1799,RealWaste/Metal/Metal_556.jpg,1627,Metal,Metal,1,0.99999857,0.0,0.0,0.0,0.999999,0.0,1e-06,0.0,0.0,0.0
+1805,RealWaste/Metal/Metal_561.jpg,1633,Metal,Miscellaneous Trash,0,0.99996316,0.0,1e-06,0.0,1e-06,0.999963,0.0,0.0,3.3e-05,0.0
+1806,RealWaste/Metal/Metal_562.jpg,1634,Metal,Miscellaneous Trash,0,0.99852043,0.0,0.000732,0.0,4.3e-05,0.99852,3e-06,6e-06,0.000687,8e-06
+1807,RealWaste/Metal/Metal_563.jpg,1633,Metal,Miscellaneous Trash,0,0.9999895,0.0,1e-06,0.0,2e-06,0.99999,1e-06,0.0,6e-06,0.0
+1813,RealWaste/Metal/Metal_569.jpg,1640,Metal,Metal,1,0.9999975,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,1e-06
+1814,RealWaste/Metal/Metal_57.jpg,1641,Metal,Metal,1,0.999998,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1818,RealWaste/Metal/Metal_573.jpg,1645,Metal,Metal,1,0.9999764,0.0,0.0,2e-06,0.999976,5e-06,5e-06,4e-06,2e-06,5e-06
+1824,RealWaste/Metal/Metal_579.jpg,1650,Metal,Metal,1,0.99999833,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1825,RealWaste/Metal/Metal_58.jpg,1651,Metal,Metal,1,0.9999975,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,1e-06
+1833,RealWaste/Metal/Metal_587.jpg,1659,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1836,RealWaste/Metal/Metal_59.jpg,1511,Metal,Metal,1,0.99999905,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1839,RealWaste/Metal/Metal_592.jpg,1664,Metal,Metal,1,0.99999917,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1841,RealWaste/Metal/Metal_594.jpg,1665,Metal,Metal,1,0.99999845,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+1850,RealWaste/Metal/Metal_601.jpg,1672,Metal,Metal,1,0.9999982,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1864,RealWaste/Metal/Metal_614.jpg,1540,Metal,Miscellaneous Trash,0,0.9577833,1e-06,2.6e-05,1e-06,0.042082,0.957783,1.6e-05,1e-05,5.1e-05,3e-05
+1866,RealWaste/Metal/Metal_616.jpg,1305,Metal,Metal,1,0.9999888,0.0,0.0,1e-06,0.999989,1e-06,3e-06,3e-06,0.0,2e-06
+1867,RealWaste/Metal/Metal_617.jpg,1686,Metal,Metal,1,0.9999764,0.0,0.0,1e-06,0.999976,1.4e-05,3e-06,2e-06,4e-06,0.0
+1886,RealWaste/Metal/Metal_634.jpg,1701,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1898,RealWaste/Metal/Metal_645.jpg,1712,Metal,Metal,1,0.99999845,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1909,RealWaste/Metal/Metal_655.jpg,1259,Metal,Metal,1,0.999997,0.0,0.0,0.0,0.999997,0.0,0.0,2e-06,0.0,0.0
+1912,RealWaste/Metal/Metal_658.jpg,1259,Metal,Metal,1,0.99999857,0.0,0.0,0.0,0.999999,0.0,0.0,1e-06,0.0,0.0
+1917,RealWaste/Metal/Metal_662.jpg,1729,Metal,Metal,1,0.99966204,0.0,1e-06,1e-06,0.999662,3e-06,4e-06,0.000325,1e-06,3e-06
+1918,RealWaste/Metal/Metal_663.jpg,1729,Metal,Metal,1,0.5697409,5e-06,8e-06,2.1e-05,0.569741,9.8e-05,3e-05,0.430063,1.5e-05,1.9e-05
+1919,RealWaste/Metal/Metal_664.jpg,1730,Metal,Metal,1,0.9999974,0.0,0.0,0.0,0.999997,1e-06,0.0,1e-06,0.0,0.0
+1921,RealWaste/Metal/Metal_666.jpg,1732,Metal,Metal,1,0.99095446,5e-06,9e-06,2.8e-05,0.990954,0.008846,3.5e-05,8.9e-05,2.1e-05,1.4e-05
+1922,RealWaste/Metal/Metal_667.jpg,1733,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1924,RealWaste/Metal/Metal_669.jpg,1735,Metal,Metal,1,0.99999845,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+1928,RealWaste/Metal/Metal_672.jpg,1739,Metal,Metal,1,0.99998987,0.0,0.0,1e-06,0.99999,2e-06,1e-06,6e-06,0.0,0.0
+1948,RealWaste/Metal/Metal_690.jpg,1758,Metal,Metal,1,0.99999833,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+1959,RealWaste/Metal/Metal_70.jpg,1769,Metal,Metal,1,0.9999993,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1965,RealWaste/Metal/Metal_705.jpg,1774,Metal,Metal,1,0.9999988,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1966,RealWaste/Metal/Metal_706.jpg,1775,Metal,Metal,1,0.99625695,0.0,0.0,2.1e-05,0.996257,7e-06,2e-06,0.003707,5e-06,1e-06
+1968,RealWaste/Metal/Metal_708.jpg,1777,Metal,Metal,1,0.99999297,0.0,0.0,1e-06,0.999993,1e-06,1e-06,3e-06,1e-06,1e-06
+1972,RealWaste/Metal/Metal_711.jpg,1781,Metal,Metal,1,0.99999917,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1977,RealWaste/Metal/Metal_716.jpg,1786,Metal,Metal,1,0.99980253,0.0,2e-06,1e-06,0.999802,0.00018,2e-06,7e-06,3e-06,2e-06
+1978,RealWaste/Metal/Metal_717.jpg,1787,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1980,RealWaste/Metal/Metal_719.jpg,1789,Metal,Metal,1,0.9999982,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,1e-06
+1986,RealWaste/Metal/Metal_724.jpg,1795,Metal,Metal,1,0.99999905,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1987,RealWaste/Metal/Metal_725.jpg,1796,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+1989,RealWaste/Metal/Metal_727.jpg,1798,Metal,Metal,1,0.9999982,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,1e-06
+1999,RealWaste/Metal/Metal_736.jpg,1808,Metal,Metal,1,0.9999989,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+2008,RealWaste/Metal/Metal_744.jpg,1177,Metal,Metal,1,0.99999905,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+2009,RealWaste/Metal/Metal_745.jpg,1817,Metal,Metal,1,0.99999833,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+2017,RealWaste/Metal/Metal_752.jpg,1504,Metal,Plastic,0,0.62428063,0.000518,5e-05,1.5e-05,0.190395,0.181676,0.002759,0.624281,0.000277,2.9e-05
+2018,RealWaste/Metal/Metal_753.jpg,1504,Metal,Metal,1,0.99561477,3e-06,1e-06,4e-06,0.995615,2.9e-05,9e-06,0.004331,5e-06,2e-06
+2019,RealWaste/Metal/Metal_754.jpg,1504,Metal,Metal,1,0.9999926,0.0,0.0,0.0,0.999993,0.0,0.0,6e-06,0.0,0.0
+2025,RealWaste/Metal/Metal_76.jpg,1828,Metal,Metal,1,0.99999845,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+2026,RealWaste/Metal/Metal_760.jpg,1829,Metal,Metal,1,0.9999981,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+2028,RealWaste/Metal/Metal_762.jpg,1831,Metal,Metal,1,0.9999933,0.0,0.0,1e-06,0.999993,1e-06,0.0,3e-06,1e-06,0.0
+2031,RealWaste/Metal/Metal_765.jpg,1834,Metal,Metal,1,0.99999905,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+2038,RealWaste/Metal/Metal_771.jpg,1839,Metal,Metal,1,0.9999987,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+2043,RealWaste/Metal/Metal_776.jpg,1843,Metal,Metal,1,0.9999981,0.0,0.0,0.0,0.999998,0.0,1e-06,0.0,0.0,0.0
+2048,RealWaste/Metal/Metal_780.jpg,1848,Metal,Metal,1,0.9999968,0.0,0.0,0.0,0.999997,0.0,2e-06,0.0,0.0,0.0
+2066,RealWaste/Metal/Metal_85.jpg,1863,Metal,Metal,1,0.9999963,0.0,0.0,0.0,0.999996,0.0,1e-06,0.0,0.0,1e-06
+2071,RealWaste/Metal/Metal_9.jpg,1868,Metal,Metal,1,0.9999982,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,1e-06
+2076,RealWaste/Metal/Metal_94.jpg,1873,Metal,Metal,1,0.99999905,0.0,0.0,0.0,0.999999,0.0,0.0,0.0,0.0,0.0
+2079,RealWaste/Metal/Metal_97.jpg,1876,Metal,Metal,1,0.99999845,0.0,0.0,0.0,0.999998,0.0,0.0,0.0,0.0,0.0
+2085,RealWaste/Miscellaneous Trash/Miscellaneous Trash_101.jpg,1882,Miscellaneous Trash,Miscellaneous Trash,1,0.9999908,0.0,1e-06,0.0,1e-06,0.999991,1e-06,3e-06,2e-06,1e-06
+2086,RealWaste/Miscellaneous Trash/Miscellaneous Trash_102.jpg,1883,Miscellaneous Trash,Metal,0,0.84757817,1.1e-05,1.7e-05,1.1e-05,0.847578,0.151962,0.000202,1.1e-05,0.000166,4.2e-05
+2104,RealWaste/Miscellaneous Trash/Miscellaneous Trash_119.jpg,1901,Miscellaneous Trash,Miscellaneous Trash,1,0.9914586,3e-06,1.1e-05,2e-06,0.005452,0.991459,5.2e-05,0.002918,9.8e-05,6e-06
+2106,RealWaste/Miscellaneous Trash/Miscellaneous Trash_120.jpg,1903,Miscellaneous Trash,Miscellaneous Trash,1,0.9987853,0.0,4e-06,0.0,1e-06,0.998785,2e-06,1e-06,0.001207,0.0
+2132,RealWaste/Miscellaneous Trash/Miscellaneous Trash_144.jpg,1929,Miscellaneous Trash,Miscellaneous Trash,1,0.99999535,0.0,0.0,0.0,0.0,0.999995,0.0,3e-06,0.0,0.0
+2137,RealWaste/Miscellaneous Trash/Miscellaneous Trash_149.jpg,1934,Miscellaneous Trash,Miscellaneous Trash,1,0.9999924,0.0,1e-06,0.0,1e-06,0.999992,1e-06,2e-06,1e-06,1e-06
+2150,RealWaste/Miscellaneous Trash/Miscellaneous Trash_160.jpg,1947,Miscellaneous Trash,Miscellaneous Trash,1,0.9999795,0.0,1e-06,0.0,1e-06,0.99998,0.0,1.5e-05,3e-06,0.0
+2156,RealWaste/Miscellaneous Trash/Miscellaneous Trash_166.jpg,1953,Miscellaneous Trash,Miscellaneous Trash,1,0.999997,0.0,0.0,0.0,0.0,0.999997,0.0,1e-06,1e-06,0.0
+2161,RealWaste/Miscellaneous Trash/Miscellaneous Trash_170.jpg,1957,Miscellaneous Trash,Plastic,0,0.9995092,0.0,1.9e-05,2.8e-05,0.000272,0.000154,2e-06,0.999509,1.5e-05,1e-06
+2168,RealWaste/Miscellaneous Trash/Miscellaneous Trash_177.jpg,1964,Miscellaneous Trash,Miscellaneous Trash,1,0.99997675,0.0,0.0,0.0,1e-06,0.999977,1e-06,1.8e-05,2e-06,0.0
+2173,RealWaste/Miscellaneous Trash/Miscellaneous Trash_181.jpg,1968,Miscellaneous Trash,Miscellaneous Trash,1,0.99999225,0.0,1e-06,0.0,1e-06,0.999992,1e-06,5e-06,1e-06,0.0
+2174,RealWaste/Miscellaneous Trash/Miscellaneous Trash_182.jpg,1969,Miscellaneous Trash,Miscellaneous Trash,1,0.99999416,0.0,1e-06,0.0,1e-06,0.999994,1e-06,2e-06,1e-06,0.0
+2178,RealWaste/Miscellaneous Trash/Miscellaneous Trash_186.jpg,1973,Miscellaneous Trash,Miscellaneous Trash,1,0.9999964,0.0,1e-06,0.0,0.0,0.999996,0.0,1e-06,1e-06,0.0
+2188,RealWaste/Miscellaneous Trash/Miscellaneous Trash_195.jpg,1982,Miscellaneous Trash,Miscellaneous Trash,1,0.99997413,0.0,0.0,0.0,1e-06,0.999974,0.0,2e-05,5e-06,0.0
+2190,RealWaste/Miscellaneous Trash/Miscellaneous Trash_197.jpg,1984,Miscellaneous Trash,Plastic,0,0.9999876,0.0,0.0,1e-06,2e-06,9e-06,0.0,0.999988,0.0,0.0
+2192,RealWaste/Miscellaneous Trash/Miscellaneous Trash_199.jpg,1986,Miscellaneous Trash,Miscellaneous Trash,1,0.99976057,0.0,1e-06,0.0,1e-06,0.999761,1e-06,0.000234,2e-06,0.0
+2193,RealWaste/Miscellaneous Trash/Miscellaneous Trash_2.jpg,1987,Miscellaneous Trash,Miscellaneous Trash,1,0.999998,0.0,0.0,0.0,1e-06,0.999998,0.0,0.0,0.0,0.0
+2199,RealWaste/Miscellaneous Trash/Miscellaneous Trash_204.jpg,1993,Miscellaneous Trash,Miscellaneous Trash,1,0.99987006,0.0,2e-06,0.0,1e-06,0.99987,0.0,0.000125,1e-06,0.0
+2208,RealWaste/Miscellaneous Trash/Miscellaneous Trash_212.jpg,2002,Miscellaneous Trash,Miscellaneous Trash,1,0.9999747,0.0,1e-06,0.0,2.1e-05,0.999975,0.0,1e-06,1e-06,0.0
+2211,RealWaste/Miscellaneous Trash/Miscellaneous Trash_215.jpg,2005,Miscellaneous Trash,Miscellaneous Trash,1,0.99998057,0.0,1e-06,0.0,1e-06,0.999981,0.0,2e-06,1.5e-05,0.0
+2213,RealWaste/Miscellaneous Trash/Miscellaneous Trash_217.jpg,2007,Miscellaneous Trash,Miscellaneous Trash,1,0.9999956,0.0,1e-06,0.0,1e-06,0.999996,0.0,0.0,2e-06,0.0
+2218,RealWaste/Miscellaneous Trash/Miscellaneous Trash_221.jpg,2012,Miscellaneous Trash,Miscellaneous Trash,1,0.999951,0.0,1e-06,0.0,1e-06,0.999951,0.0,1.8e-05,2.9e-05,0.0
+2219,RealWaste/Miscellaneous Trash/Miscellaneous Trash_222.jpg,2013,Miscellaneous Trash,Miscellaneous Trash,1,0.99999535,0.0,2e-06,0.0,0.0,0.999995,0.0,1e-06,1e-06,0.0
+2221,RealWaste/Miscellaneous Trash/Miscellaneous Trash_224.jpg,2015,Miscellaneous Trash,Miscellaneous Trash,1,0.94649744,1e-06,8e-06,1e-06,0.053398,0.946497,1.7e-05,4.7e-05,2.2e-05,9e-06
+2228,RealWaste/Miscellaneous Trash/Miscellaneous Trash_230.jpg,2020,Miscellaneous Trash,Miscellaneous Trash,1,0.9999896,0.0,6e-06,0.0,0.0,0.99999,0.0,1e-06,2e-06,1e-06
+2229,RealWaste/Miscellaneous Trash/Miscellaneous Trash_231.jpg,2021,Miscellaneous Trash,Miscellaneous Trash,1,0.9999956,0.0,0.0,0.0,1e-06,0.999996,0.0,0.0,2e-06,0.0
+2230,RealWaste/Miscellaneous Trash/Miscellaneous Trash_232.jpg,2022,Miscellaneous Trash,Miscellaneous Trash,1,0.9997255,0.0,2e-06,0.0,7.5e-05,0.999726,4e-06,0.000182,1.1e-05,1e-06
+2231,RealWaste/Miscellaneous Trash/Miscellaneous Trash_233.jpg,2021,Miscellaneous Trash,Miscellaneous Trash,1,0.9999887,0.0,1e-06,0.0,6e-06,0.999989,1e-06,1e-06,3e-06,1e-06
+2232,RealWaste/Miscellaneous Trash/Miscellaneous Trash_234.jpg,2023,Miscellaneous Trash,Miscellaneous Trash,1,0.9998615,0.0,2e-06,0.0,2e-06,0.999862,1e-06,1.4e-05,0.00012,0.0
+2235,RealWaste/Miscellaneous Trash/Miscellaneous Trash_237.jpg,2025,Miscellaneous Trash,Miscellaneous Trash,1,0.9998286,0.0,6e-06,0.0,4e-06,0.999829,1e-06,8.3e-05,7.8e-05,0.0
+2236,RealWaste/Miscellaneous Trash/Miscellaneous Trash_238.jpg,2026,Miscellaneous Trash,Miscellaneous Trash,1,0.9998994,0.0,1e-06,0.0,1e-06,0.999899,1e-06,9.8e-05,1e-06,0.0
+2237,RealWaste/Miscellaneous Trash/Miscellaneous Trash_239.jpg,2026,Miscellaneous Trash,Miscellaneous Trash,1,0.9998455,0.0,1e-06,0.0,1e-06,0.999846,0.0,0.000151,1e-06,0.0
+2239,RealWaste/Miscellaneous Trash/Miscellaneous Trash_240.jpg,2026,Miscellaneous Trash,Miscellaneous Trash,1,0.9998338,0.0,1e-06,0.0,1e-06,0.999834,1e-06,0.000161,2e-06,0.0
+2242,RealWaste/Miscellaneous Trash/Miscellaneous Trash_243.jpg,2029,Miscellaneous Trash,Miscellaneous Trash,1,0.9999949,0.0,0.0,0.0,0.0,0.999995,0.0,4e-06,1e-06,0.0
+2244,RealWaste/Miscellaneous Trash/Miscellaneous Trash_245.jpg,2031,Miscellaneous Trash,Miscellaneous Trash,1,0.9999964,0.0,0.0,0.0,1e-06,0.999996,0.0,2e-06,1e-06,0.0
+2250,RealWaste/Miscellaneous Trash/Miscellaneous Trash_250.jpg,2037,Miscellaneous Trash,Miscellaneous Trash,1,0.9999944,0.0,1e-06,0.0,1e-06,0.999994,0.0,1e-06,1e-06,0.0
+2252,RealWaste/Miscellaneous Trash/Miscellaneous Trash_252.jpg,2039,Miscellaneous Trash,Metal,0,0.99998665,1e-06,1e-06,3e-06,0.999987,4e-06,2e-06,0.0,0.0,2e-06
+2253,RealWaste/Miscellaneous Trash/Miscellaneous Trash_253.jpg,2040,Miscellaneous Trash,Miscellaneous Trash,1,0.99999034,0.0,7e-06,0.0,0.0,0.99999,0.0,0.0,1e-06,0.0
+2255,RealWaste/Miscellaneous Trash/Miscellaneous Trash_255.jpg,2042,Miscellaneous Trash,Miscellaneous Trash,1,0.999998,0.0,1e-06,0.0,0.0,0.999998,0.0,0.0,1e-06,0.0
+2270,RealWaste/Miscellaneous Trash/Miscellaneous Trash_269.jpg,2051,Miscellaneous Trash,Miscellaneous Trash,1,0.9999739,0.0,1e-05,0.0,1e-06,0.999974,1e-06,1e-05,3e-06,0.0
+2273,RealWaste/Miscellaneous Trash/Miscellaneous Trash_271.jpg,2053,Miscellaneous Trash,Plastic,0,0.92753243,0.071524,1.7e-05,6.4e-05,0.000169,4.4e-05,0.000625,0.927532,1.3e-05,1.2e-05
+2281,RealWaste/Miscellaneous Trash/Miscellaneous Trash_279.jpg,2061,Miscellaneous Trash,Miscellaneous Trash,1,0.99997795,0.0,8e-06,0.0,2e-06,0.999978,0.0,8e-06,2e-06,2e-06
+2284,RealWaste/Miscellaneous Trash/Miscellaneous Trash_281.jpg,2063,Miscellaneous Trash,Miscellaneous Trash,1,0.9999963,0.0,1e-06,0.0,0.0,0.999996,0.0,0.0,1e-06,1e-06
+2299,RealWaste/Miscellaneous Trash/Miscellaneous Trash_295.jpg,2077,Miscellaneous Trash,Miscellaneous Trash,1,0.9999893,0.0,3e-06,0.0,0.0,0.999989,1e-06,0.0,5e-06,1e-06
+2306,RealWaste/Miscellaneous Trash/Miscellaneous Trash_300.jpg,2084,Miscellaneous Trash,Miscellaneous Trash,1,0.99835026,0.001048,7.2e-05,8e-06,3e-05,0.99835,0.00021,0.000103,0.000165,1.3e-05
+2307,RealWaste/Miscellaneous Trash/Miscellaneous Trash_301.jpg,2085,Miscellaneous Trash,Miscellaneous Trash,1,0.9999248,0.0,1e-06,0.0,5e-06,0.999925,4e-06,1.2e-05,5.1e-05,0.0
+2309,RealWaste/Miscellaneous Trash/Miscellaneous Trash_303.jpg,2087,Miscellaneous Trash,Miscellaneous Trash,1,0.9614306,2e-06,0.038462,3e-06,4.4e-05,0.961431,3e-06,6e-06,7e-06,4.2e-05
+2321,RealWaste/Miscellaneous Trash/Miscellaneous Trash_314.jpg,2097,Miscellaneous Trash,Miscellaneous Trash,1,0.99998987,0.0,5e-06,0.0,1e-06,0.99999,0.0,0.0,3e-06,1e-06
+2324,RealWaste/Miscellaneous Trash/Miscellaneous Trash_317.jpg,2099,Miscellaneous Trash,Miscellaneous Trash,1,0.9995727,0.000107,3.9e-05,1e-05,2e-06,0.999573,0.000187,6.7e-05,1.3e-05,4e-06
+2327,RealWaste/Miscellaneous Trash/Miscellaneous Trash_32.jpg,2101,Miscellaneous Trash,Miscellaneous Trash,1,0.99992406,0.0,1e-05,0.0,0.0,0.999924,1e-06,0.0,6.3e-05,1e-06
+2330,RealWaste/Miscellaneous Trash/Miscellaneous Trash_322.jpg,2102,Miscellaneous Trash,Miscellaneous Trash,1,0.9999957,0.0,2e-06,0.0,0.0,0.999996,0.0,0.0,2e-06,0.0
+2333,RealWaste/Miscellaneous Trash/Miscellaneous Trash_325.jpg,2102,Miscellaneous Trash,Miscellaneous Trash,1,0.9999931,0.0,5e-06,0.0,0.0,0.999993,0.0,0.0,1e-06,0.0
+2340,RealWaste/Miscellaneous Trash/Miscellaneous Trash_331.jpg,2108,Miscellaneous Trash,Miscellaneous Trash,1,0.9999963,0.0,1e-06,0.0,0.0,0.999996,1e-06,0.0,1e-06,1e-06
+2341,RealWaste/Miscellaneous Trash/Miscellaneous Trash_332.jpg,2109,Miscellaneous Trash,Miscellaneous Trash,1,0.9999664,7e-06,3e-06,0.0,1e-06,0.999966,7e-06,2e-06,7e-06,6e-06
+2342,RealWaste/Miscellaneous Trash/Miscellaneous Trash_333.jpg,2109,Miscellaneous Trash,Cardboard,0,0.98404974,0.98405,0.000101,1.4e-05,2.5e-05,0.014258,0.001108,0.000193,4.8e-05,0.000203
+2345,RealWaste/Miscellaneous Trash/Miscellaneous Trash_336.jpg,2042,Miscellaneous Trash,Miscellaneous Trash,1,0.99999774,0.0,1e-06,0.0,0.0,0.999998,0.0,0.0,0.0,0.0
+2350,RealWaste/Miscellaneous Trash/Miscellaneous Trash_340.jpg,2115,Miscellaneous Trash,Miscellaneous Trash,1,0.99999404,0.0,2e-06,0.0,0.0,0.999994,0.0,0.0,3e-06,1e-06
+2365,RealWaste/Miscellaneous Trash/Miscellaneous Trash_354.jpg,2130,Miscellaneous Trash,Miscellaneous Trash,1,0.9999968,0.0,1e-06,0.0,0.0,0.999997,1e-06,0.0,1e-06,0.0
+2366,RealWaste/Miscellaneous Trash/Miscellaneous Trash_355.jpg,2131,Miscellaneous Trash,Miscellaneous Trash,1,0.9828997,1e-05,1.1e-05,2e-06,5e-06,0.9829,0.016912,8e-06,0.000115,3.6e-05
+2369,RealWaste/Miscellaneous Trash/Miscellaneous Trash_358.jpg,2134,Miscellaneous Trash,Miscellaneous Trash,1,0.9991423,3e-06,3e-05,3e-06,2e-05,0.999142,1.2e-05,0.000761,2e-05,9e-06
+2371,RealWaste/Miscellaneous Trash/Miscellaneous Trash_36.jpg,2136,Miscellaneous Trash,Textile Trash,0,0.9999659,0.0,1e-06,1e-06,1e-06,2.2e-05,7e-06,1e-06,0.999966,1e-06
+2380,RealWaste/Miscellaneous Trash/Miscellaneous Trash_368.jpg,2145,Miscellaneous Trash,Miscellaneous Trash,1,0.99987864,0.0,3.7e-05,0.0,6e-06,0.999879,1e-06,1.2e-05,5e-06,5.9e-05
+2391,RealWaste/Miscellaneous Trash/Miscellaneous Trash_378.jpg,2155,Miscellaneous Trash,Miscellaneous Trash,1,0.99993885,0.0,1.7e-05,2e-06,1.1e-05,0.999939,1e-06,7e-06,8e-06,1.6e-05
+2396,RealWaste/Miscellaneous Trash/Miscellaneous Trash_382.jpg,2160,Miscellaneous Trash,Textile Trash,0,0.9998555,4e-06,1.7e-05,5e-06,1e-06,9.4e-05,1.6e-05,3e-06,0.999856,5e-06
+2397,RealWaste/Miscellaneous Trash/Miscellaneous Trash_383.jpg,2160,Miscellaneous Trash,Textile Trash,0,0.9989839,1.4e-05,4.8e-05,1.2e-05,5e-06,0.000842,3.9e-05,4.2e-05,0.998984,1.2e-05
+2408,RealWaste/Miscellaneous Trash/Miscellaneous Trash_393.jpg,2171,Miscellaneous Trash,Miscellaneous Trash,1,0.9999616,0.0,1.8e-05,1e-06,6e-06,0.999962,2e-06,1e-06,2e-06,9e-06
+2409,RealWaste/Miscellaneous Trash/Miscellaneous Trash_394.jpg,2172,Miscellaneous Trash,Miscellaneous Trash,1,0.9994117,1e-06,0.000473,2e-06,1.1e-05,0.999412,2e-06,1e-06,5e-06,9.5e-05
+2411,RealWaste/Miscellaneous Trash/Miscellaneous Trash_396.jpg,2174,Miscellaneous Trash,Miscellaneous Trash,1,0.9999951,0.0,2e-06,0.0,1e-06,0.999995,0.0,0.0,1e-06,1e-06
+2412,RealWaste/Miscellaneous Trash/Miscellaneous Trash_397.jpg,2174,Miscellaneous Trash,Miscellaneous Trash,1,0.99999607,0.0,1e-06,0.0,2e-06,0.999996,0.0,0.0,0.0,0.0
+2415,RealWaste/Miscellaneous Trash/Miscellaneous Trash_4.jpg,2177,Miscellaneous Trash,Miscellaneous Trash,1,0.9999951,0.0,0.0,0.0,0.0,0.999995,0.0,1e-06,3e-06,0.0
+2419,RealWaste/Miscellaneous Trash/Miscellaneous Trash_402.jpg,2179,Miscellaneous Trash,Miscellaneous Trash,1,0.99992085,5e-06,4.6e-05,3e-06,3e-06,0.999921,2e-06,2e-06,1.3e-05,6e-06
+2421,RealWaste/Miscellaneous Trash/Miscellaneous Trash_404.jpg,2181,Miscellaneous Trash,Food Organics,0,0.99844545,4.3e-05,0.998445,2e-05,8e-06,0.000101,1e-06,0.001367,3e-06,1.1e-05
+2422,RealWaste/Miscellaneous Trash/Miscellaneous Trash_405.jpg,2182,Miscellaneous Trash,Miscellaneous Trash,1,0.9999757,0.0,2e-06,0.0,0.0,0.999976,4e-06,0.0,1.7e-05,1e-06
+2423,RealWaste/Miscellaneous Trash/Miscellaneous Trash_406.jpg,2183,Miscellaneous Trash,Miscellaneous Trash,1,0.9999411,0.0,3e-06,0.0,1e-06,0.999941,9e-06,0.0,4.5e-05,1e-06
+2430,RealWaste/Miscellaneous Trash/Miscellaneous Trash_412.jpg,2190,Miscellaneous Trash,Miscellaneous Trash,1,0.9538882,3.2e-05,6.7e-05,6.5e-05,0.000227,0.953888,0.000528,0.040621,0.004505,6.7e-05
+2432,RealWaste/Miscellaneous Trash/Miscellaneous Trash_414.jpg,2192,Miscellaneous Trash,Miscellaneous Trash,1,0.9999789,0.0,1e-05,0.0,0.0,0.999979,1e-06,3e-06,5e-06,1e-06
+2433,RealWaste/Miscellaneous Trash/Miscellaneous Trash_415.jpg,2193,Miscellaneous Trash,Miscellaneous Trash,1,0.8308297,0.004275,0.158567,9.3e-05,7.2e-05,0.83083,0.000474,0.0009,0.004569,0.00022
+2434,RealWaste/Miscellaneous Trash/Miscellaneous Trash_416.jpg,2194,Miscellaneous Trash,Miscellaneous Trash,1,0.9688166,5.8e-05,0.010596,2.8e-05,2.2e-05,0.968817,8e-05,0.00023,0.020107,6.2e-05
+2442,RealWaste/Miscellaneous Trash/Miscellaneous Trash_423.jpg,2171,Miscellaneous Trash,Miscellaneous Trash,1,0.999961,0.0,1.8e-05,1e-06,7e-06,0.999961,1e-06,1e-06,2e-06,8e-06
+2445,RealWaste/Miscellaneous Trash/Miscellaneous Trash_426.jpg,2199,Miscellaneous Trash,Plastic,0,0.99593157,5e-06,7.7e-05,0.000117,0.003706,0.000142,7e-06,0.995932,1.2e-05,2e-06
+2452,RealWaste/Miscellaneous Trash/Miscellaneous Trash_432.jpg,2206,Miscellaneous Trash,Miscellaneous Trash,1,0.9999944,0.0,3e-06,0.0,0.0,0.999994,1e-06,0.0,1e-06,1e-06
+2453,RealWaste/Miscellaneous Trash/Miscellaneous Trash_433.jpg,2207,Miscellaneous Trash,Plastic,0,0.999006,6.3e-05,2e-06,0.000911,1e-06,1.1e-05,4e-06,0.999006,1e-06,0.0
+2461,RealWaste/Miscellaneous Trash/Miscellaneous Trash_440.jpg,2181,Miscellaneous Trash,Food Organics,0,0.99245715,5.5e-05,0.992457,4.2e-05,2.8e-05,0.000494,3e-06,0.006899,1e-05,1.2e-05
+2465,RealWaste/Miscellaneous Trash/Miscellaneous Trash_444.jpg,2217,Miscellaneous Trash,Miscellaneous Trash,1,0.9997774,0.0,0.000182,1e-06,1e-06,0.999777,4e-06,1e-06,1.2e-05,2.1e-05
+2468,RealWaste/Miscellaneous Trash/Miscellaneous Trash_447.jpg,2220,Miscellaneous Trash,Miscellaneous Trash,1,0.9999505,0.0,3.9e-05,0.0,0.0,0.99995,2e-06,0.0,5e-06,3e-06
+2474,RealWaste/Miscellaneous Trash/Miscellaneous Trash_452.jpg,2226,Miscellaneous Trash,Miscellaneous Trash,1,0.99998045,0.0,1e-05,0.0,1e-06,0.99998,0.0,5e-06,1e-06,2e-06
+2476,RealWaste/Miscellaneous Trash/Miscellaneous Trash_454.jpg,2228,Miscellaneous Trash,Miscellaneous Trash,1,0.999899,1e-06,6.8e-05,3e-06,2e-06,0.999899,2e-06,2e-06,4e-06,2e-05
+2484,RealWaste/Miscellaneous Trash/Miscellaneous Trash_461.jpg,2234,Miscellaneous Trash,Miscellaneous Trash,1,0.7743351,0.002881,0.007817,0.001361,0.002407,0.774335,0.003395,0.002108,0.205178,0.000517
+2493,RealWaste/Miscellaneous Trash/Miscellaneous Trash_47.jpg,2243,Miscellaneous Trash,Miscellaneous Trash,1,0.999995,0.0,1e-06,0.0,0.0,0.999995,0.0,0.0,2e-06,1e-06
+2524,RealWaste/Miscellaneous Trash/Miscellaneous Trash_51.jpg,2269,Miscellaneous Trash,Miscellaneous Trash,1,0.9999727,0.0,1e-06,0.0,1e-06,0.999973,8e-06,0.0,1.6e-05,0.0
+2527,RealWaste/Miscellaneous Trash/Miscellaneous Trash_54.jpg,2272,Miscellaneous Trash,Miscellaneous Trash,1,0.99995756,0.0,1e-06,0.0,3e-06,0.999958,5e-06,1e-05,2.3e-05,0.0
+2530,RealWaste/Miscellaneous Trash/Miscellaneous Trash_57.jpg,2275,Miscellaneous Trash,Miscellaneous Trash,1,0.99999166,0.0,1e-06,0.0,4e-06,0.999992,0.0,2e-06,1e-06,1e-06
+2533,RealWaste/Miscellaneous Trash/Miscellaneous Trash_6.jpg,2278,Miscellaneous Trash,Miscellaneous Trash,1,0.99999166,0.0,1e-06,0.0,0.0,0.999992,0.0,1e-06,6e-06,0.0
+2543,RealWaste/Miscellaneous Trash/Miscellaneous Trash_69.jpg,2288,Miscellaneous Trash,Miscellaneous Trash,1,0.9999951,0.0,0.0,0.0,1e-06,0.999995,0.0,1e-06,2e-06,0.0
+2544,RealWaste/Miscellaneous Trash/Miscellaneous Trash_7.jpg,2289,Miscellaneous Trash,Miscellaneous Trash,1,0.9999906,0.0,1e-06,0.0,1e-06,0.999991,0.0,1e-06,7e-06,0.0
+2546,RealWaste/Miscellaneous Trash/Miscellaneous Trash_71.jpg,2291,Miscellaneous Trash,Miscellaneous Trash,1,0.99984133,0.0,1e-06,0.0,6e-06,0.999841,2e-06,0.000121,2.8e-05,0.0
+2547,RealWaste/Miscellaneous Trash/Miscellaneous Trash_72.jpg,2292,Miscellaneous Trash,Miscellaneous Trash,1,0.99997115,0.0,2e-06,0.0,1.6e-05,0.999971,2e-06,4e-06,4e-06,0.0
+2549,RealWaste/Miscellaneous Trash/Miscellaneous Trash_74.jpg,2294,Miscellaneous Trash,Miscellaneous Trash,1,0.99633825,0.0,3e-06,1e-06,2.5e-05,0.996338,1.3e-05,0.003593,2.6e-05,1e-06
+2556,RealWaste/Miscellaneous Trash/Miscellaneous Trash_80.jpg,2300,Miscellaneous Trash,Miscellaneous Trash,1,0.9999957,0.0,1e-06,0.0,0.0,0.999996,0.0,0.0,3e-06,0.0
+2579,RealWaste/Paper/Paper_100.jpg,2321,Paper,Paper,1,0.99998903,1e-06,0.0,1e-06,1e-06,1e-06,0.999989,1e-06,4e-06,1e-06
+2581,RealWaste/Paper/Paper_102.jpg,2323,Paper,Paper,1,0.98220336,0.001324,3.9e-05,3.6e-05,1.1e-05,0.013579,0.982203,0.000159,0.002612,3.6e-05
+2588,RealWaste/Paper/Paper_109.jpg,2330,Paper,Paper,1,0.9998864,1e-05,1e-06,2.9e-05,2.6e-05,2.6e-05,0.999886,3e-06,1.4e-05,3e-06
+2589,RealWaste/Paper/Paper_11.jpg,2331,Paper,Paper,1,0.99999523,0.0,0.0,0.0,1e-06,1e-06,0.999995,2e-06,1e-06,0.0
+2591,RealWaste/Paper/Paper_111.jpg,2333,Paper,Paper,1,0.99999726,0.0,0.0,0.0,0.0,1e-06,0.999997,0.0,1e-06,0.0
+2600,RealWaste/Paper/Paper_12.jpg,2342,Paper,Paper,1,0.99998164,0.0,0.0,0.0,1e-06,1e-05,0.999982,5e-06,2e-06,0.0
+2604,RealWaste/Paper/Paper_123.jpg,2346,Paper,Paper,1,0.99974316,0.000242,0.0,9e-06,2e-06,1e-06,0.999743,0.0,1e-06,2e-06
+2606,RealWaste/Paper/Paper_125.jpg,2348,Paper,Cardboard,0,0.98407525,0.984075,1e-06,9e-06,1e-06,1e-06,0.015906,0.0,1e-06,5e-06
+2610,RealWaste/Paper/Paper_129.jpg,2352,Paper,Paper,1,0.99999595,1e-06,0.0,1e-06,0.0,1e-06,0.999996,0.0,1e-06,0.0
+2627,RealWaste/Paper/Paper_144.jpg,2368,Paper,Paper,1,0.9999975,0.0,0.0,0.0,0.0,1e-06,0.999998,0.0,1e-06,0.0
+2632,RealWaste/Paper/Paper_149.jpg,2373,Paper,Paper,1,0.99999154,0.0,0.0,0.0,1e-06,2e-06,0.999992,3e-06,2e-06,0.0
+2634,RealWaste/Paper/Paper_150.jpg,2375,Paper,Paper,1,0.99999416,1e-06,0.0,1e-06,1e-06,1e-06,0.999994,1e-06,1e-06,0.0
+2655,RealWaste/Paper/Paper_17.jpg,2396,Paper,Paper,1,0.62662023,7e-06,3.3e-05,5e-06,0.002769,0.368371,0.62662,0.000281,0.001866,4.8e-05
+2657,RealWaste/Paper/Paper_171.jpg,2398,Paper,Paper,1,0.999997,0.0,0.0,0.0,0.0,1e-06,0.999997,1e-06,1e-06,0.0
+2658,RealWaste/Paper/Paper_172.jpg,2399,Paper,Paper,1,0.99996555,3.1e-05,0.0,0.0,0.0,1e-06,0.999966,0.0,1e-06,0.0
+2666,RealWaste/Paper/Paper_18.jpg,2407,Paper,Paper,1,0.999997,0.0,0.0,0.0,0.0,1e-06,0.999997,1e-06,1e-06,0.0
+2667,RealWaste/Paper/Paper_180.jpg,2408,Paper,Paper,1,0.99999726,1e-06,0.0,0.0,0.0,0.0,0.999997,0.0,0.0,0.0
+2671,RealWaste/Paper/Paper_184.jpg,2412,Paper,Paper,1,0.999997,1e-06,0.0,0.0,1e-06,0.0,0.999997,1e-06,0.0,0.0
+2672,RealWaste/Paper/Paper_185.jpg,2413,Paper,Paper,1,0.99999297,1e-06,0.0,1e-06,1e-06,2e-06,0.999993,0.0,1e-06,1e-06
+2691,RealWaste/Paper/Paper_201.jpg,2431,Paper,Paper,1,0.99999666,0.0,0.0,0.0,0.0,1e-06,0.999997,1e-06,1e-06,0.0
+2694,RealWaste/Paper/Paper_204.jpg,2434,Paper,Paper,1,0.99993324,6e-06,1e-06,7e-06,7e-06,3e-05,0.999933,1e-06,1.1e-05,3e-06
+2698,RealWaste/Paper/Paper_208.jpg,2438,Paper,Paper,1,0.999992,2e-06,0.0,0.0,1e-06,2e-06,0.999992,2e-06,0.0,0.0
+2704,RealWaste/Paper/Paper_213.jpg,2444,Paper,Paper,1,0.9999937,1e-06,0.0,1e-06,1e-06,1e-06,0.999994,0.0,1e-06,0.0
+2728,RealWaste/Paper/Paper_235.jpg,2468,Paper,Paper,1,0.9999958,0.0,0.0,0.0,1e-06,1e-06,0.999996,2e-06,1e-06,0.0
+2731,RealWaste/Paper/Paper_238.jpg,2471,Paper,Paper,1,0.9999919,0.0,0.0,0.0,1e-06,3e-06,0.999992,1e-06,2e-06,0.0
+2738,RealWaste/Paper/Paper_244.jpg,2478,Paper,Paper,1,0.99999404,0.0,0.0,0.0,1e-06,2e-06,0.999994,2e-06,1e-06,0.0
+2739,RealWaste/Paper/Paper_245.jpg,2479,Paper,Paper,1,0.9999907,0.0,0.0,0.0,1e-06,3e-06,0.999991,3e-06,1e-06,0.0
+2742,RealWaste/Paper/Paper_248.jpg,2482,Paper,Paper,1,0.9999949,0.0,0.0,0.0,1e-06,2e-06,0.999995,1e-06,1e-06,0.0
+2751,RealWaste/Paper/Paper_256.jpg,2490,Paper,Paper,1,0.9999621,0.0,0.0,0.0,4e-06,1.9e-05,0.999962,5e-06,1e-05,0.0
+2759,RealWaste/Paper/Paper_263.jpg,2498,Paper,Paper,1,0.99997914,0.0,0.0,0.0,2e-06,7e-06,0.999979,8e-06,4e-06,0.0
+2766,RealWaste/Paper/Paper_27.jpg,2505,Paper,Paper,1,0.9999931,0.0,0.0,0.0,1e-06,2e-06,0.999993,1e-06,2e-06,0.0
+2767,RealWaste/Paper/Paper_270.jpg,2506,Paper,Paper,1,0.99999,0.0,0.0,0.0,1e-06,7e-06,0.99999,1e-06,1e-06,0.0
+2770,RealWaste/Paper/Paper_273.jpg,2509,Paper,Paper,1,0.9999939,0.0,0.0,0.0,2e-06,2e-06,0.999994,1e-06,2e-06,0.0
+2776,RealWaste/Paper/Paper_279.jpg,2515,Paper,Paper,1,0.99998367,0.0,0.0,0.0,1e-06,3e-06,0.999984,1.1e-05,1e-06,0.0
+2780,RealWaste/Paper/Paper_282.jpg,2519,Paper,Paper,1,0.99999094,0.0,0.0,0.0,2e-06,5e-06,0.999991,1e-06,1e-06,0.0
+2795,RealWaste/Paper/Paper_296.jpg,2533,Paper,Paper,1,0.9999982,0.0,0.0,0.0,0.0,1e-06,0.999998,0.0,0.0,0.0
+2798,RealWaste/Paper/Paper_299.jpg,2536,Paper,Paper,1,0.99998915,0.0,0.0,0.0,2e-06,4e-06,0.999989,3e-06,1e-06,0.0
+2805,RealWaste/Paper/Paper_304.jpg,2542,Paper,Paper,1,0.99999225,0.0,0.0,0.0,2e-06,3e-06,0.999992,1e-06,2e-06,0.0
+2810,RealWaste/Paper/Paper_309.jpg,2547,Paper,Paper,1,0.9999958,0.0,0.0,0.0,2e-06,1e-06,0.999996,1e-06,1e-06,0.0
+2812,RealWaste/Paper/Paper_310.jpg,2549,Paper,Paper,1,0.99998987,0.0,0.0,0.0,1e-06,5e-06,0.99999,2e-06,2e-06,0.0
+2817,RealWaste/Paper/Paper_315.jpg,2554,Paper,Paper,1,0.99980825,4e-06,1e-06,0.0,8.2e-05,5.6e-05,0.999808,1.3e-05,3.2e-05,4e-06
+2828,RealWaste/Paper/Paper_325.jpg,2565,Paper,Paper,1,0.99999666,0.0,0.0,0.0,0.0,1e-06,0.999997,1e-06,0.0,0.0
+2834,RealWaste/Paper/Paper_330.jpg,2571,Paper,Paper,1,0.9999944,0.0,0.0,0.0,1e-06,1e-06,0.999994,1e-06,1e-06,0.0
+2836,RealWaste/Paper/Paper_332.jpg,2573,Paper,Paper,1,0.9999913,0.0,0.0,0.0,3e-06,2e-06,0.999991,2e-06,2e-06,0.0
+2845,RealWaste/Paper/Paper_340.jpg,2582,Paper,Paper,1,0.99999833,0.0,0.0,0.0,0.0,0.0,0.999998,0.0,0.0,0.0
+2846,RealWaste/Paper/Paper_341.jpg,2583,Paper,Paper,1,0.999998,0.0,0.0,0.0,0.0,1e-06,0.999998,1e-06,0.0,0.0
+2848,RealWaste/Paper/Paper_343.jpg,2585,Paper,Paper,1,0.9999981,0.0,0.0,0.0,0.0,1e-06,0.999998,0.0,0.0,0.0
+2853,RealWaste/Paper/Paper_348.jpg,2590,Paper,Paper,1,0.99996066,2e-06,1e-06,0.0,2e-06,1.6e-05,0.999961,1.1e-05,6e-06,1e-06
+2854,RealWaste/Paper/Paper_349.jpg,2591,Paper,Paper,1,0.92522407,0.000652,4.8e-05,1.9e-05,4e-05,0.00893,0.925224,0.064961,9.8e-05,2.8e-05
+2855,RealWaste/Paper/Paper_35.jpg,2592,Paper,Paper,1,0.99999106,0.0,0.0,0.0,1e-06,6e-06,0.999991,1e-06,1e-06,0.0
+2856,RealWaste/Paper/Paper_350.jpg,2593,Paper,Paper,1,0.999998,0.0,0.0,0.0,0.0,0.0,0.999998,0.0,0.0,0.0
+2862,RealWaste/Paper/Paper_356.jpg,2598,Paper,Paper,1,0.9999975,0.0,0.0,0.0,0.0,1e-06,0.999998,1e-06,0.0,0.0
+2870,RealWaste/Paper/Paper_363.jpg,2604,Paper,Paper,1,0.9999962,0.0,0.0,0.0,0.0,2e-06,0.999996,1e-06,0.0,0.0
+2876,RealWaste/Paper/Paper_369.jpg,2610,Paper,Paper,1,0.9999963,0.0,0.0,0.0,0.0,1e-06,0.999996,1e-06,0.0,0.0
+2879,RealWaste/Paper/Paper_371.jpg,2613,Paper,Paper,1,0.999998,0.0,0.0,0.0,0.0,1e-06,0.999998,0.0,0.0,0.0
+2890,RealWaste/Paper/Paper_381.jpg,2624,Paper,Paper,1,0.99953437,2.3e-05,2e-06,1e-06,1e-06,0.000424,0.999534,3e-06,8e-06,4e-06
+2892,RealWaste/Paper/Paper_383.jpg,2625,Paper,Paper,1,0.99999595,0.0,0.0,0.0,0.0,2e-06,0.999996,0.0,0.0,0.0
+2898,RealWaste/Paper/Paper_389.jpg,2630,Paper,Paper,1,0.9999901,1e-06,0.0,0.0,1e-06,3e-06,0.99999,3e-06,2e-06,0.0
+2899,RealWaste/Paper/Paper_39.jpg,2631,Paper,Paper,1,0.99984634,1e-06,1e-06,0.0,2e-06,2.2e-05,0.999846,7e-06,0.00012,1e-06
+2901,RealWaste/Paper/Paper_391.jpg,2633,Paper,Paper,1,0.9999951,0.0,0.0,0.0,1e-06,2e-06,0.999995,1e-06,0.0,0.0
+2908,RealWaste/Paper/Paper_398.jpg,2640,Paper,Paper,1,0.99999785,0.0,0.0,0.0,0.0,1e-06,0.999998,0.0,0.0,0.0
+2916,RealWaste/Paper/Paper_404.jpg,2645,Paper,Paper,1,0.9999763,2e-06,0.0,0.0,1e-06,1.3e-05,0.999976,1e-06,3e-06,2e-06
+2920,RealWaste/Paper/Paper_408.jpg,2649,Paper,Paper,1,0.99999344,1e-06,0.0,0.0,1e-06,1e-06,0.999993,3e-06,0.0,0.0
+2922,RealWaste/Paper/Paper_41.jpg,2651,Paper,Paper,1,0.9999895,0.0,0.0,0.0,1e-06,3e-06,0.99999,1e-06,6e-06,0.0
+2931,RealWaste/Paper/Paper_418.jpg,2660,Paper,Paper,1,0.9999943,1e-06,0.0,0.0,1e-06,2e-06,0.999994,1e-06,1e-06,1e-06
+2932,RealWaste/Paper/Paper_419.jpg,2660,Paper,Paper,1,0.9999852,2e-06,0.0,0.0,1e-06,9e-06,0.999985,1e-06,2e-06,1e-06
+2935,RealWaste/Paper/Paper_421.jpg,2663,Paper,Paper,1,0.99999356,0.0,0.0,0.0,1e-06,2e-06,0.999994,2e-06,1e-06,1e-06
+2938,RealWaste/Paper/Paper_424.jpg,2666,Paper,Paper,1,0.9987783,0.000202,7e-05,2e-05,9.4e-05,0.000382,0.998778,0.000217,0.000183,5.3e-05
+2939,RealWaste/Paper/Paper_425.jpg,2667,Paper,Paper,1,0.99991584,3.3e-05,3e-06,1e-06,8e-06,1.5e-05,0.999916,1e-05,1e-05,4e-06
+2948,RealWaste/Paper/Paper_433.jpg,2675,Paper,Paper,1,0.9978301,2e-05,1e-04,7e-06,3.8e-05,0.000199,0.99783,0.001782,1.6e-05,9e-06
+2949,RealWaste/Paper/Paper_434.jpg,2676,Paper,Paper,1,0.99999213,0.0,0.0,0.0,1e-06,2e-06,0.999992,3e-06,1e-06,0.0
+2951,RealWaste/Paper/Paper_436.jpg,2678,Paper,Paper,1,0.99995077,4e-06,0.0,0.0,1e-06,4e-05,0.999951,0.0,2e-06,1e-06
+2956,RealWaste/Paper/Paper_440.jpg,2683,Paper,Paper,1,0.99998,1e-06,1e-06,0.0,3e-06,4e-06,0.99998,9e-06,1e-06,1e-06
+2957,RealWaste/Paper/Paper_441.jpg,2683,Paper,Paper,1,0.9999428,3e-06,2e-06,1e-06,6e-06,5e-06,0.999943,3.7e-05,1e-06,1e-06
+2958,RealWaste/Paper/Paper_442.jpg,2684,Paper,Paper,1,0.99994814,5e-06,3e-06,1e-06,2e-06,1.7e-05,0.999948,2.3e-05,1e-06,1e-06
+2960,RealWaste/Paper/Paper_444.jpg,2683,Paper,Paper,1,0.9997912,1.1e-05,1.1e-05,2e-06,1.1e-05,0.000101,0.999791,6.8e-05,3e-06,4e-06
+2962,RealWaste/Paper/Paper_446.jpg,2687,Paper,Paper,1,0.9998561,0.0,0.0,0.0,2e-06,0.000127,0.999856,6e-06,7e-06,0.0
+2971,RealWaste/Paper/Paper_454.jpg,2695,Paper,Paper,1,0.9999957,0.0,0.0,0.0,1e-06,1e-06,0.999996,1e-06,1e-06,0.0
+2973,RealWaste/Paper/Paper_456.jpg,2697,Paper,Paper,1,0.9999887,0.0,0.0,0.0,1e-06,4e-06,0.999989,5e-06,1e-06,0.0
+2978,RealWaste/Paper/Paper_460.jpg,2702,Paper,Paper,1,0.99999774,0.0,0.0,0.0,0.0,1e-06,0.999998,1e-06,1e-06,0.0
+2981,RealWaste/Paper/Paper_463.jpg,2705,Paper,Paper,1,0.99999595,0.0,0.0,0.0,1e-06,1e-06,0.999996,1e-06,1e-06,0.0
+2982,RealWaste/Paper/Paper_464.jpg,2706,Paper,Paper,1,0.99999714,0.0,0.0,0.0,1e-06,1e-06,0.999997,1e-06,0.0,0.0
+2985,RealWaste/Paper/Paper_467.jpg,2709,Paper,Paper,1,0.99999523,0.0,0.0,0.0,0.0,2e-06,0.999995,1e-06,1e-06,0.0
+2987,RealWaste/Paper/Paper_469.jpg,2711,Paper,Paper,1,0.999995,0.0,0.0,0.0,1e-06,1e-06,0.999995,2e-06,1e-06,0.0
+2989,RealWaste/Paper/Paper_470.jpg,2713,Paper,Paper,1,0.99999523,0.0,0.0,0.0,1e-06,2e-06,0.999995,1e-06,1e-06,0.0
+2990,RealWaste/Paper/Paper_471.jpg,2714,Paper,Paper,1,0.99999166,0.0,0.0,0.0,1e-06,3e-06,0.999992,3e-06,1e-06,0.0
+2996,RealWaste/Paper/Paper_477.jpg,2720,Paper,Paper,1,0.9999857,0.0,0.0,0.0,1e-06,3e-06,0.999986,7e-06,2e-06,0.0
+2997,RealWaste/Paper/Paper_478.jpg,2721,Paper,Paper,1,0.9999945,0.0,0.0,0.0,1e-06,2e-06,0.999994,2e-06,1e-06,0.0
+3004,RealWaste/Paper/Paper_484.jpg,2728,Paper,Paper,1,0.99998987,0.0,0.0,0.0,1e-06,3e-06,0.99999,5e-06,1e-06,0.0
+3006,RealWaste/Paper/Paper_486.jpg,2730,Paper,Paper,1,0.9999937,0.0,0.0,0.0,1e-06,2e-06,0.999994,3e-06,1e-06,0.0
+3020,RealWaste/Paper/Paper_499.jpg,2743,Paper,Paper,1,0.99999595,0.0,0.0,0.0,1e-06,1e-06,0.999996,1e-06,1e-06,0.0
+3024,RealWaste/Paper/Paper_51.jpg,2747,Paper,Paper,1,0.9999926,0.0,0.0,0.0,0.0,2e-06,0.999993,3e-06,1e-06,0.0
+3027,RealWaste/Paper/Paper_54.jpg,2676,Paper,Paper,1,0.99999094,0.0,0.0,0.0,2e-06,2e-06,0.999991,4e-06,1e-06,0.0
+3029,RealWaste/Paper/Paper_56.jpg,2751,Paper,Paper,1,0.99999225,0.0,0.0,0.0,1e-06,3e-06,0.999992,2e-06,1e-06,0.0
+3039,RealWaste/Paper/Paper_65.jpg,2761,Paper,Paper,1,0.9999937,0.0,0.0,0.0,1e-06,3e-06,0.999994,2e-06,1e-06,0.0
+3048,RealWaste/Paper/Paper_73.jpg,2769,Paper,Paper,1,0.99999726,0.0,0.0,0.0,0.0,1e-06,0.999997,1e-06,0.0,0.0
+3053,RealWaste/Paper/Paper_78.jpg,2711,Paper,Paper,1,0.99999535,0.0,0.0,0.0,0.0,2e-06,0.999995,1e-06,1e-06,0.0
+3056,RealWaste/Paper/Paper_80.jpg,2776,Paper,Paper,1,0.99998677,0.0,0.0,0.0,1e-06,5e-06,0.999987,5e-06,2e-06,0.0
+3063,RealWaste/Paper/Paper_87.jpg,2782,Paper,Paper,1,0.99885106,3e-05,7e-06,2e-06,1e-06,0.001065,0.998851,2.6e-05,1.1e-05,6e-06
+3068,RealWaste/Paper/Paper_91.jpg,2786,Paper,Paper,1,0.9999901,1e-06,0.0,0.0,1e-06,5e-06,0.99999,1e-06,1e-06,1e-06
+3081,RealWaste/Plastic/Plastic_102.jpg,2796,Plastic,Plastic,1,0.99999034,0.0,0.0,0.0,1e-06,9e-06,0.0,0.99999,0.0,0.0
+3083,RealWaste/Plastic/Plastic_104.jpg,2798,Plastic,Plastic,1,0.9999988,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3095,RealWaste/Plastic/Plastic_115.jpg,2810,Plastic,Plastic,1,0.9999974,0.0,0.0,0.0,0.0,2e-06,0.0,0.999997,0.0,0.0
+3097,RealWaste/Plastic/Plastic_117.jpg,2812,Plastic,Plastic,1,0.9999976,0.0,0.0,0.0,0.0,2e-06,0.0,0.999998,0.0,0.0
+3101,RealWaste/Plastic/Plastic_120.jpg,2816,Plastic,Plastic,1,0.99999297,0.0,0.0,6e-06,1e-06,0.0,0.0,0.999993,0.0,0.0
+3104,RealWaste/Plastic/Plastic_123.jpg,2819,Plastic,Plastic,1,0.9999932,0.0,0.0,1e-06,2e-06,4e-06,0.0,0.999993,0.0,0.0
+3110,RealWaste/Plastic/Plastic_129.jpg,2825,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3113,RealWaste/Plastic/Plastic_131.jpg,2828,Plastic,Plastic,1,0.9999988,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3122,RealWaste/Plastic/Plastic_14.jpg,2837,Plastic,Plastic,1,0.99998295,0.0,0.0,1.5e-05,1e-06,0.0,0.0,0.999983,0.0,0.0
+3123,RealWaste/Plastic/Plastic_140.jpg,2838,Plastic,Plastic,1,0.9999975,0.0,0.0,0.0,1e-06,2e-06,0.0,0.999998,0.0,0.0
+3139,RealWaste/Plastic/Plastic_155.jpg,2854,Plastic,Plastic,1,0.99999905,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3142,RealWaste/Plastic/Plastic_158.jpg,2856,Plastic,Plastic,1,0.99999857,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3147,RealWaste/Plastic/Plastic_162.jpg,2861,Plastic,Plastic,1,0.99998677,0.0,0.0,0.0,3e-06,9e-06,0.0,0.999987,0.0,0.0
+3148,RealWaste/Plastic/Plastic_163.jpg,2861,Plastic,Plastic,1,0.9999963,0.0,0.0,0.0,1e-06,2e-06,0.0,0.999996,0.0,0.0
+3152,RealWaste/Plastic/Plastic_167.jpg,2865,Plastic,Plastic,1,0.9999988,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3153,RealWaste/Plastic/Plastic_168.jpg,2866,Plastic,Plastic,1,0.9999982,0.0,0.0,1e-06,0.0,1e-06,0.0,0.999998,0.0,0.0
+3159,RealWaste/Plastic/Plastic_173.jpg,2872,Plastic,Plastic,1,0.9999881,0.0,0.0,0.0,0.0,1.1e-05,0.0,0.999988,0.0,0.0
+3161,RealWaste/Plastic/Plastic_175.jpg,2874,Plastic,Plastic,1,0.99966645,0.0,1e-06,2e-06,6.5e-05,0.000194,1.1e-05,0.999666,6e-05,1e-06
+3165,RealWaste/Plastic/Plastic_179.jpg,2878,Plastic,Glass,0,0.99997914,1e-06,2e-06,0.999979,4e-06,1e-06,0.0,1.2e-05,0.0,1e-06
+3168,RealWaste/Plastic/Plastic_181.jpg,2881,Plastic,Plastic,1,0.99999833,0.0,0.0,0.0,0.0,1e-06,0.0,0.999998,0.0,0.0
+3173,RealWaste/Plastic/Plastic_186.jpg,2861,Plastic,Plastic,1,0.9999845,0.0,0.0,0.0,7e-06,8e-06,0.0,0.999984,0.0,0.0
+3175,RealWaste/Plastic/Plastic_188.jpg,2887,Plastic,Plastic,1,0.99998844,0.0,0.0,0.0,1e-06,6e-06,4e-06,0.999988,0.0,0.0
+3176,RealWaste/Plastic/Plastic_189.jpg,2888,Plastic,Plastic,1,0.9999962,0.0,0.0,0.0,0.0,3e-06,0.0,0.999996,0.0,0.0
+3179,RealWaste/Plastic/Plastic_191.jpg,2887,Plastic,Plastic,1,0.9976332,0.0,2e-06,0.0,1.4e-05,0.001673,0.000666,0.997633,1.1e-05,0.0
+3181,RealWaste/Plastic/Plastic_193.jpg,2891,Plastic,Plastic,1,0.99999523,0.0,0.0,0.0,0.0,4e-06,0.0,0.999995,0.0,0.0
+3186,RealWaste/Plastic/Plastic_198.jpg,2896,Plastic,Plastic,1,0.99998116,0.0,0.0,0.0,4e-06,1.4e-05,0.0,0.999981,0.0,0.0
+3195,RealWaste/Plastic/Plastic_205.jpg,2861,Plastic,Plastic,1,0.99998724,0.0,0.0,0.0,2e-06,1e-05,0.0,0.999987,0.0,0.0
+3202,RealWaste/Plastic/Plastic_211.jpg,2907,Plastic,Plastic,1,0.99999905,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3216,RealWaste/Plastic/Plastic_224.jpg,2920,Plastic,Plastic,1,0.99751306,4e-06,7e-06,0.002323,0.000133,1.4e-05,1e-06,0.997513,3e-06,2e-06
+3222,RealWaste/Plastic/Plastic_23.jpg,2925,Plastic,Plastic,1,0.99999213,0.0,0.0,7e-06,0.0,0.0,0.0,0.999992,0.0,0.0
+3226,RealWaste/Plastic/Plastic_233.jpg,2929,Plastic,Plastic,1,0.99999917,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3234,RealWaste/Plastic/Plastic_240.jpg,2937,Plastic,Metal,0,0.5798779,6e-06,5.2e-05,0.000118,0.579878,0.021122,3.5e-05,0.398544,0.000195,5.1e-05
+3236,RealWaste/Plastic/Plastic_242.jpg,2939,Plastic,Miscellaneous Trash,0,0.95994794,1e-06,2.3e-05,1e-06,0.000289,0.959948,1.1e-05,0.039622,8.3e-05,2.3e-05
+3242,RealWaste/Plastic/Plastic_248.jpg,2945,Plastic,Plastic,1,0.99999094,0.0,0.0,0.0,4e-06,5e-06,0.0,0.999991,0.0,0.0
+3245,RealWaste/Plastic/Plastic_250.jpg,2948,Plastic,Plastic,1,0.9999974,0.0,0.0,0.0,1e-06,1e-06,0.0,0.999997,0.0,0.0
+3247,RealWaste/Plastic/Plastic_252.jpg,2950,Plastic,Metal,0,0.9984168,5e-06,4e-06,1e-05,0.998417,0.001115,0.000142,0.000284,1.7e-05,5e-06
+3248,RealWaste/Plastic/Plastic_253.jpg,2951,Plastic,Metal,0,0.9999906,0.0,0.0,1e-06,0.999991,1e-06,2e-06,4e-06,1e-06,1e-06
+3260,RealWaste/Plastic/Plastic_264.jpg,2961,Plastic,Plastic,1,0.99999607,0.0,0.0,0.0,1e-06,3e-06,0.0,0.999996,0.0,0.0
+3263,RealWaste/Plastic/Plastic_267.jpg,2964,Plastic,Plastic,1,0.999997,0.0,0.0,1e-06,1e-06,1e-06,0.0,0.999997,0.0,0.0
+3265,RealWaste/Plastic/Plastic_269.jpg,2966,Plastic,Plastic,1,0.9999851,0.0,0.0,3e-06,7e-06,4e-06,1e-06,0.999985,0.0,0.0
+3268,RealWaste/Plastic/Plastic_271.jpg,2969,Plastic,Miscellaneous Trash,0,0.66570956,0.0446,0.008122,0.086982,0.007811,0.66571,0.011277,0.15812,0.013602,0.003777
+3273,RealWaste/Plastic/Plastic_276.jpg,2974,Plastic,Plastic,1,0.9999987,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3282,RealWaste/Plastic/Plastic_284.jpg,2983,Plastic,Plastic,1,0.9999987,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3297,RealWaste/Plastic/Plastic_298.jpg,2998,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3313,RealWaste/Plastic/Plastic_311.jpg,3012,Plastic,Plastic,1,0.9999987,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3317,RealWaste/Plastic/Plastic_315.jpg,3016,Plastic,Plastic,1,0.9997322,4e-06,1e-06,9e-06,1.8e-05,0.000225,7e-06,0.999732,2e-06,2e-06
+3319,RealWaste/Plastic/Plastic_317.jpg,3016,Plastic,Plastic,1,0.99810815,1.1e-05,3e-06,1.1e-05,3e-05,0.00181,1.8e-05,0.998108,4e-06,5e-06
+3331,RealWaste/Plastic/Plastic_328.jpg,3012,Plastic,Plastic,1,0.99999523,0.0,0.0,2e-06,2e-06,0.0,0.0,0.999995,0.0,0.0
+3338,RealWaste/Plastic/Plastic_334.jpg,3031,Plastic,Plastic,1,0.99999726,0.0,0.0,1e-06,0.0,1e-06,0.0,0.999997,0.0,0.0
+3346,RealWaste/Plastic/Plastic_341.jpg,3039,Plastic,Plastic,1,0.8820748,0.000285,4.1e-05,0.000929,0.115703,0.000549,0.000261,0.882075,0.000109,4.9e-05
+3348,RealWaste/Plastic/Plastic_343.jpg,3041,Plastic,Metal,0,0.9993318,8e-06,2e-06,4.9e-05,0.999332,3e-06,1.9e-05,0.000579,4e-06,5e-06
+3351,RealWaste/Plastic/Plastic_346.jpg,3044,Plastic,Metal,0,0.6985003,0.000424,7.8e-05,0.000229,0.6985,9.2e-05,0.000199,0.300421,1.5e-05,4.1e-05
+3353,RealWaste/Plastic/Plastic_348.jpg,3046,Plastic,Plastic,1,0.99998474,0.0,0.0,1.3e-05,1e-06,1e-06,0.0,0.999985,0.0,0.0
+3355,RealWaste/Plastic/Plastic_35.jpg,3048,Plastic,Plastic,1,0.99998486,0.0,0.0,9e-06,4e-06,1e-06,0.0,0.999985,0.0,0.0
+3357,RealWaste/Plastic/Plastic_351.jpg,3050,Plastic,Metal,0,0.99058986,2.1e-05,0.000123,0.007682,0.99059,3.6e-05,4e-05,0.001399,5.7e-05,5.1e-05
+3358,RealWaste/Plastic/Plastic_352.jpg,3050,Plastic,Plastic,1,0.7847227,9.4e-05,9.2e-05,0.039684,0.175095,0.000126,4.6e-05,0.784723,0.000101,3.8e-05
+3359,RealWaste/Plastic/Plastic_353.jpg,3050,Plastic,Metal,0,0.98927665,2.7e-05,2.6e-05,0.009699,0.989277,2.2e-05,2.2e-05,0.000881,2.6e-05,2.1e-05
+3365,RealWaste/Plastic/Plastic_359.jpg,3056,Plastic,Plastic,1,0.99999213,0.0,0.0,3e-06,1e-06,3e-06,0.0,0.999992,0.0,0.0
+3366,RealWaste/Plastic/Plastic_36.jpg,3057,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3368,RealWaste/Plastic/Plastic_361.jpg,1338,Plastic,Plastic,1,0.70531243,3.5e-05,2.4e-05,0.000207,0.294018,0.000291,6.7e-05,0.705312,1.7e-05,2.8e-05
+3399,RealWaste/Plastic/Plastic_39.jpg,3081,Plastic,Plastic,1,0.9999994,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3408,RealWaste/Plastic/Plastic_398.jpg,3090,Plastic,Plastic,1,0.99999166,0.0,0.0,2e-06,4e-06,2e-06,0.0,0.999992,0.0,0.0
+3414,RealWaste/Plastic/Plastic_402.jpg,3096,Plastic,Plastic,1,0.9999957,2e-06,0.0,1e-06,1e-06,1e-06,0.0,0.999996,0.0,0.0
+3415,RealWaste/Plastic/Plastic_403.jpg,3097,Plastic,Plastic,1,0.9999943,0.0,0.0,1e-06,3e-06,1e-06,0.0,0.999994,0.0,0.0
+3416,RealWaste/Plastic/Plastic_404.jpg,3098,Plastic,Plastic,1,0.99999845,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3430,RealWaste/Plastic/Plastic_417.jpg,3112,Plastic,Plastic,1,0.9999877,0.0,0.0,4e-06,1e-06,6e-06,0.0,0.999988,0.0,0.0
+3438,RealWaste/Plastic/Plastic_424.jpg,3117,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3447,RealWaste/Plastic/Plastic_432.jpg,3126,Plastic,Plastic,1,0.99999964,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3449,RealWaste/Plastic/Plastic_434.jpg,3128,Plastic,Plastic,1,0.99999726,0.0,0.0,1e-06,0.0,1e-06,0.0,0.999997,0.0,0.0
+3450,RealWaste/Plastic/Plastic_435.jpg,3129,Plastic,Plastic,1,0.99999964,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3455,RealWaste/Plastic/Plastic_44.jpg,3134,Plastic,Plastic,1,0.99999714,0.0,0.0,2e-06,0.0,0.0,0.0,0.999997,0.0,0.0
+3456,RealWaste/Plastic/Plastic_440.jpg,3135,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3464,RealWaste/Plastic/Plastic_448.jpg,3143,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3466,RealWaste/Plastic/Plastic_45.jpg,3145,Plastic,Plastic,1,0.9999987,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3467,RealWaste/Plastic/Plastic_450.jpg,3146,Plastic,Plastic,1,0.9999982,0.0,0.0,0.0,1e-06,1e-06,0.0,0.999998,0.0,0.0
+3482,RealWaste/Plastic/Plastic_464.jpg,3161,Plastic,Plastic,1,0.99999833,0.0,0.0,0.0,0.0,1e-06,0.0,0.999998,0.0,0.0
+3486,RealWaste/Plastic/Plastic_468.jpg,3165,Plastic,Plastic,1,0.9991722,1.3e-05,0.000203,0.000322,5.6e-05,0.000214,4e-06,0.999172,1e-05,5e-06
+3489,RealWaste/Plastic/Plastic_470.jpg,3168,Plastic,Plastic,1,0.9999995,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3494,RealWaste/Plastic/Plastic_475.jpg,3173,Plastic,Plastic,1,0.99999976,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3503,RealWaste/Plastic/Plastic_483.jpg,3180,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3506,RealWaste/Plastic/Plastic_486.jpg,3183,Plastic,Plastic,1,0.999982,0.0,0.0,1e-06,7e-06,9e-06,0.0,0.999982,0.0,0.0
+3521,RealWaste/Plastic/Plastic_5.jpg,3198,Plastic,Plastic,1,0.99998033,1e-06,0.0,3e-06,1.4e-05,1e-06,0.0,0.99998,0.0,0.0
+3524,RealWaste/Plastic/Plastic_501.jpg,3201,Plastic,Plastic,1,0.9999975,0.0,0.0,1e-06,0.0,1e-06,0.0,0.999998,0.0,0.0
+3530,RealWaste/Plastic/Plastic_507.jpg,3207,Plastic,Plastic,1,0.9999995,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3531,RealWaste/Plastic/Plastic_508.jpg,3208,Plastic,Plastic,1,0.9999994,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3534,RealWaste/Plastic/Plastic_510.jpg,3211,Plastic,Plastic,1,0.9999943,0.0,0.0,4e-06,0.0,1e-06,0.0,0.999994,0.0,0.0
+3536,RealWaste/Plastic/Plastic_512.jpg,3213,Plastic,Plastic,1,0.9999958,0.0,0.0,1e-06,1e-06,1e-06,0.0,0.999996,0.0,0.0
+3551,RealWaste/Plastic/Plastic_526.jpg,3143,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3561,RealWaste/Plastic/Plastic_535.jpg,3235,Plastic,Plastic,1,0.9999987,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3569,RealWaste/Plastic/Plastic_542.jpg,3242,Plastic,Plastic,1,0.99906296,7e-06,2e-06,0.000869,4e-05,1.1e-05,4e-06,0.999063,3e-06,1e-06
+3579,RealWaste/Plastic/Plastic_551.jpg,3251,Plastic,Plastic,1,0.99999905,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3586,RealWaste/Plastic/Plastic_558.jpg,3256,Plastic,Plastic,1,0.99999845,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3587,RealWaste/Plastic/Plastic_559.jpg,3257,Plastic,Plastic,1,0.99999905,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3595,RealWaste/Plastic/Plastic_566.jpg,3265,Plastic,Plastic,1,0.92145336,4.2e-05,1.1e-05,0.078038,4.7e-05,0.000333,4.1e-05,0.921453,2e-05,1.5e-05
+3600,RealWaste/Plastic/Plastic_570.jpg,3270,Plastic,Plastic,1,0.99999905,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3601,RealWaste/Plastic/Plastic_571.jpg,3271,Plastic,Plastic,1,0.99999857,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3603,RealWaste/Plastic/Plastic_573.jpg,3271,Plastic,Plastic,1,0.9999987,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3605,RealWaste/Plastic/Plastic_575.jpg,3271,Plastic,Plastic,1,0.9999988,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3606,RealWaste/Plastic/Plastic_576.jpg,3273,Plastic,Plastic,1,0.99999833,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3607,RealWaste/Plastic/Plastic_577.jpg,3274,Plastic,Plastic,1,0.99999857,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3608,RealWaste/Plastic/Plastic_578.jpg,3275,Plastic,Plastic,1,0.99999917,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3613,RealWaste/Plastic/Plastic_582.jpg,3279,Plastic,Plastic,1,0.99999166,0.0,0.0,7e-06,0.0,0.0,0.0,0.999992,0.0,0.0
+3614,RealWaste/Plastic/Plastic_583.jpg,3280,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3615,RealWaste/Plastic/Plastic_584.jpg,3281,Plastic,Plastic,1,0.99999917,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3619,RealWaste/Plastic/Plastic_588.jpg,3285,Plastic,Plastic,1,0.9999988,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3620,RealWaste/Plastic/Plastic_589.jpg,3286,Plastic,Plastic,1,0.9999994,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3623,RealWaste/Plastic/Plastic_591.jpg,3289,Plastic,Plastic,1,0.9999994,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3627,RealWaste/Plastic/Plastic_595.jpg,3293,Plastic,Plastic,1,0.9999987,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3637,RealWaste/Plastic/Plastic_603.jpg,3302,Plastic,Plastic,1,0.99999845,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3654,RealWaste/Plastic/Plastic_619.jpg,3318,Plastic,Plastic,1,0.9999789,1e-06,1e-06,1.7e-05,0.0,1e-06,0.0,0.999979,0.0,0.0
+3656,RealWaste/Plastic/Plastic_620.jpg,3320,Plastic,Plastic,1,0.9999989,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3657,RealWaste/Plastic/Plastic_621.jpg,3321,Plastic,Plastic,1,0.9999974,0.0,0.0,2e-06,0.0,0.0,0.0,0.999997,0.0,0.0
+3659,RealWaste/Plastic/Plastic_623.jpg,3323,Plastic,Plastic,1,0.9999716,1e-06,0.0,2.5e-05,1e-06,0.0,0.0,0.999972,0.0,0.0
+3670,RealWaste/Plastic/Plastic_633.jpg,3333,Plastic,Plastic,1,0.9999982,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3672,RealWaste/Plastic/Plastic_635.jpg,3335,Plastic,Plastic,1,0.99999917,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3682,RealWaste/Plastic/Plastic_644.jpg,3345,Plastic,Plastic,1,0.99999774,0.0,0.0,2e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3684,RealWaste/Plastic/Plastic_646.jpg,3345,Plastic,Plastic,1,0.9999982,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3689,RealWaste/Plastic/Plastic_650.jpg,3350,Plastic,Plastic,1,0.9999975,0.0,0.0,2e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3693,RealWaste/Plastic/Plastic_654.jpg,3354,Plastic,Plastic,1,0.9999862,0.0,0.0,1.3e-05,0.0,0.0,0.0,0.999986,0.0,0.0
+3710,RealWaste/Plastic/Plastic_67.jpg,3368,Plastic,Plastic,1,0.9999938,0.0,0.0,0.0,1e-06,5e-06,0.0,0.999994,0.0,0.0
+3712,RealWaste/Plastic/Plastic_671.jpg,3370,Plastic,Plastic,1,0.99999905,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3714,RealWaste/Plastic/Plastic_673.jpg,3372,Plastic,Plastic,1,0.99999344,0.0,0.0,5e-06,0.0,0.0,0.0,0.999993,0.0,0.0
+3718,RealWaste/Plastic/Plastic_677.jpg,3376,Plastic,Plastic,1,0.99999845,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3719,RealWaste/Plastic/Plastic_678.jpg,3377,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3721,RealWaste/Plastic/Plastic_68.jpg,2998,Plastic,Plastic,1,0.9999994,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3728,RealWaste/Plastic/Plastic_686.jpg,3384,Plastic,Plastic,1,0.99999833,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3729,RealWaste/Plastic/Plastic_687.jpg,3385,Plastic,Plastic,1,0.9999994,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3737,RealWaste/Plastic/Plastic_694.jpg,3393,Plastic,Plastic,1,0.99999833,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3740,RealWaste/Plastic/Plastic_697.jpg,3394,Plastic,Plastic,1,0.99999774,0.0,0.0,1e-06,0.0,1e-06,0.0,0.999998,0.0,0.0
+3741,RealWaste/Plastic/Plastic_698.jpg,3395,Plastic,Plastic,1,0.9999975,0.0,0.0,1e-06,0.0,1e-06,0.0,0.999998,0.0,0.0
+3743,RealWaste/Plastic/Plastic_7.jpg,3397,Plastic,Plastic,1,0.9999981,0.0,0.0,1e-06,1e-06,0.0,0.0,0.999998,0.0,0.0
+3752,RealWaste/Plastic/Plastic_707.jpg,3405,Plastic,Plastic,1,0.99999726,0.0,0.0,2e-06,0.0,0.0,0.0,0.999997,0.0,0.0
+3756,RealWaste/Plastic/Plastic_710.jpg,3408,Plastic,Plastic,1,0.99999464,0.0,0.0,4e-06,0.0,1e-06,0.0,0.999995,0.0,0.0
+3758,RealWaste/Plastic/Plastic_712.jpg,3410,Plastic,Plastic,1,0.9999722,3e-06,2e-06,8e-06,3e-06,7e-06,2e-06,0.999972,3e-06,0.0
+3760,RealWaste/Plastic/Plastic_714.jpg,3412,Plastic,Plastic,1,0.9999982,0.0,0.0,1e-06,0.0,0.0,0.0,0.999998,0.0,0.0
+3761,RealWaste/Plastic/Plastic_715.jpg,3413,Plastic,Plastic,1,0.9999995,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3762,RealWaste/Plastic/Plastic_716.jpg,3413,Plastic,Plastic,1,0.9999994,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3763,RealWaste/Plastic/Plastic_717.jpg,3414,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3770,RealWaste/Plastic/Plastic_723.jpg,3418,Plastic,Plastic,1,0.99992573,1.5e-05,9e-06,1.8e-05,1.5e-05,7e-06,4e-06,0.999926,6e-06,0.0
+3772,RealWaste/Plastic/Plastic_725.jpg,3420,Plastic,Plastic,1,0.99999857,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3786,RealWaste/Plastic/Plastic_738.jpg,3433,Plastic,Plastic,1,0.9999957,0.0,0.0,3e-06,0.0,0.0,0.0,0.999996,0.0,0.0
+3790,RealWaste/Plastic/Plastic_741.jpg,3437,Plastic,Plastic,1,0.99999714,0.0,0.0,1e-06,0.0,1e-06,0.0,0.999997,0.0,0.0
+3795,RealWaste/Plastic/Plastic_746.jpg,3442,Plastic,Plastic,1,0.99999905,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3796,RealWaste/Plastic/Plastic_747.jpg,3443,Plastic,Plastic,1,0.99998665,1e-06,1e-06,9e-06,1e-06,1e-06,1e-06,0.999987,0.0,0.0
+3814,RealWaste/Plastic/Plastic_763.jpg,3460,Plastic,Plastic,1,0.99999416,0.0,0.0,0.0,2e-06,3e-06,0.0,0.999994,0.0,0.0
+3815,RealWaste/Plastic/Plastic_764.jpg,3461,Plastic,Plastic,1,0.9999957,0.0,0.0,0.0,0.0,4e-06,0.0,0.999996,0.0,0.0
+3816,RealWaste/Plastic/Plastic_765.jpg,3462,Plastic,Plastic,1,0.9999913,0.0,0.0,0.0,2e-06,6e-06,0.0,0.999991,0.0,0.0
+3818,RealWaste/Plastic/Plastic_767.jpg,3464,Plastic,Plastic,1,0.9999354,2e-06,2e-06,5.8e-05,2e-06,1e-06,0.0,0.999935,0.0,0.0
+3819,RealWaste/Plastic/Plastic_768.jpg,3465,Plastic,Plastic,1,0.99999654,0.0,0.0,0.0,2e-06,1e-06,0.0,0.999997,0.0,0.0
+3822,RealWaste/Plastic/Plastic_770.jpg,3468,Plastic,Plastic,1,0.99999654,0.0,0.0,0.0,0.0,3e-06,0.0,0.999997,0.0,0.0
+3823,RealWaste/Plastic/Plastic_771.jpg,3469,Plastic,Plastic,1,0.9999925,0.0,0.0,1e-06,4e-06,2e-06,0.0,0.999992,0.0,0.0
+3826,RealWaste/Plastic/Plastic_774.jpg,3472,Plastic,Metal,0,0.9826919,9e-06,8e-06,1.9e-05,0.982692,0.000684,1e-04,0.016388,8.9e-05,1e-05
+3827,RealWaste/Plastic/Plastic_775.jpg,3473,Plastic,Metal,0,0.99697804,5e-06,2e-06,5e-06,0.996978,0.000226,4.2e-05,0.002714,2.4e-05,4e-06
+3828,RealWaste/Plastic/Plastic_776.jpg,3474,Plastic,Plastic,1,0.999985,0.0,0.0,0.0,3e-06,1.1e-05,0.0,0.999985,0.0,0.0
+3831,RealWaste/Plastic/Plastic_779.jpg,3477,Plastic,Cardboard,0,0.75372076,0.753721,0.000372,0.000317,0.244697,1.3e-05,0.000245,0.000463,1.2e-05,0.000159
+3833,RealWaste/Plastic/Plastic_780.jpg,3479,Plastic,Plastic,1,0.99999523,0.0,0.0,0.0,1e-06,3e-06,0.0,0.999995,0.0,0.0
+3837,RealWaste/Plastic/Plastic_784.jpg,3483,Plastic,Plastic,1,0.999985,0.0,0.0,0.0,5e-06,9e-06,0.0,0.999985,0.0,0.0
+3839,RealWaste/Plastic/Plastic_786.jpg,3485,Plastic,Plastic,1,0.99999857,0.0,0.0,1e-06,0.0,0.0,0.0,0.999999,0.0,0.0
+3850,RealWaste/Plastic/Plastic_796.jpg,3494,Plastic,Plastic,1,0.9999989,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3852,RealWaste/Plastic/Plastic_798.jpg,3496,Plastic,Plastic,1,0.99999845,0.0,0.0,0.0,0.0,1e-06,0.0,0.999998,0.0,0.0
+3856,RealWaste/Plastic/Plastic_800.jpg,3500,Plastic,Plastic,1,0.9999974,0.0,0.0,0.0,1e-06,1e-06,0.0,0.999997,0.0,0.0
+3859,RealWaste/Plastic/Plastic_803.jpg,3503,Plastic,Plastic,1,0.9999964,0.0,0.0,0.0,0.0,3e-06,0.0,0.999996,0.0,0.0
+3864,RealWaste/Plastic/Plastic_808.jpg,3508,Plastic,Plastic,1,0.99999785,0.0,0.0,0.0,0.0,2e-06,0.0,0.999998,0.0,0.0
+3872,RealWaste/Plastic/Plastic_815.jpg,3514,Plastic,Plastic,1,0.9999989,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3874,RealWaste/Plastic/Plastic_817.jpg,3516,Plastic,Plastic,1,0.99999917,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3896,RealWaste/Plastic/Plastic_837.jpg,3536,Plastic,Plastic,1,0.99999857,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3898,RealWaste/Plastic/Plastic_839.jpg,3538,Plastic,Plastic,1,0.9999994,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3902,RealWaste/Plastic/Plastic_842.jpg,3542,Plastic,Plastic,1,0.99999917,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3909,RealWaste/Plastic/Plastic_849.jpg,3549,Plastic,Plastic,1,0.9999993,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3912,RealWaste/Plastic/Plastic_851.jpg,3552,Plastic,Plastic,1,0.99999976,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3917,RealWaste/Plastic/Plastic_856.jpg,3557,Plastic,Plastic,1,0.9999881,1e-06,1e-06,4e-06,3e-06,1e-06,0.0,0.999988,0.0,0.0
+3919,RealWaste/Plastic/Plastic_858.jpg,3559,Plastic,Plastic,1,0.99999976,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3923,RealWaste/Plastic/Plastic_861.jpg,3563,Plastic,Plastic,1,0.9999976,0.0,0.0,0.0,1e-06,1e-06,0.0,0.999998,0.0,0.0
+3935,RealWaste/Plastic/Plastic_872.jpg,3575,Plastic,Plastic,1,0.99999976,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3938,RealWaste/Plastic/Plastic_875.jpg,3578,Plastic,Plastic,1,0.9999974,0.0,0.0,0.0,1e-06,2e-06,0.0,0.999997,0.0,0.0
+3964,RealWaste/Plastic/Plastic_899.jpg,3601,Plastic,Plastic,1,0.9999995,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3965,RealWaste/Plastic/Plastic_9.jpg,3602,Plastic,Plastic,1,0.9999989,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3966,RealWaste/Plastic/Plastic_90.jpg,3603,Plastic,Plastic,1,0.9999988,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3971,RealWaste/Plastic/Plastic_904.jpg,3607,Plastic,Plastic,1,0.99999976,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0
+3976,RealWaste/Plastic/Plastic_909.jpg,3612,Plastic,Plastic,1,0.9999988,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3985,RealWaste/Plastic/Plastic_917.jpg,3621,Plastic,Plastic,1,0.9999856,0.0,0.0,4e-06,9e-06,1e-06,0.0,0.999986,0.0,0.0
+3994,RealWaste/Plastic/Plastic_96.jpg,3630,Plastic,Plastic,1,0.99999917,0.0,0.0,0.0,0.0,0.0,0.0,0.999999,0.0,0.0
+3996,RealWaste/Plastic/Plastic_98.jpg,3630,Plastic,Plastic,1,0.9999988,0.0,0.0,0.0,0.0,1e-06,0.0,0.999999,0.0,0.0
+3997,RealWaste/Plastic/Plastic_99.jpg,3632,Plastic,Plastic,1,0.99999523,0.0,0.0,0.0,2e-06,3e-06,0.0,0.999995,0.0,0.0
+4010,RealWaste/Textile Trash/Textile Trash_11.jpg,3645,Textile Trash,Textile Trash,1,0.99996436,0.0,2e-06,1e-06,1e-06,2.2e-05,5e-06,3e-06,0.999964,1e-06
+4015,RealWaste/Textile Trash/Textile Trash_114.jpg,3650,Textile Trash,Textile Trash,1,0.99994123,0.0,2e-06,2e-06,2e-06,3.4e-05,1.7e-05,1e-06,0.999941,1e-06
+4016,RealWaste/Textile Trash/Textile Trash_115.jpg,3651,Textile Trash,Textile Trash,1,0.99988544,0.0,4e-06,4e-06,3e-06,7.7e-05,2.1e-05,4e-06,0.999885,1e-06
+4017,RealWaste/Textile Trash/Textile Trash_116.jpg,3652,Textile Trash,Textile Trash,1,0.9996087,0.0,4e-06,2e-06,2e-06,0.000351,2.6e-05,4e-06,0.999609,1e-06
+4023,RealWaste/Textile Trash/Textile Trash_121.jpg,3658,Textile Trash,Textile Trash,1,0.5465174,2.1e-05,0.000249,2.7e-05,7e-06,0.453079,3.8e-05,6e-06,0.546517,5.7e-05
+4025,RealWaste/Textile Trash/Textile Trash_123.jpg,3660,Textile Trash,Textile Trash,1,0.9971142,1.4e-05,0.00011,2.1e-05,3e-06,0.002672,2.4e-05,2e-06,0.997114,3.8e-05
+4032,RealWaste/Textile Trash/Textile Trash_13.jpg,3645,Textile Trash,Textile Trash,1,0.9999645,0.0,2e-06,1e-06,1e-06,2.3e-05,4e-06,4e-06,0.999964,1e-06
+4038,RealWaste/Textile Trash/Textile Trash_135.jpg,3672,Textile Trash,Textile Trash,1,0.99972194,0.0,1e-06,1e-06,3e-06,0.00023,3.4e-05,7e-06,0.999722,1e-06
+4039,RealWaste/Textile Trash/Textile Trash_136.jpg,3673,Textile Trash,Textile Trash,1,0.99995947,0.0,1e-06,1e-06,1e-06,2.7e-05,5e-06,3e-06,0.99996,1e-06
+4048,RealWaste/Textile Trash/Textile Trash_144.jpg,3682,Textile Trash,Textile Trash,1,0.99844056,1e-06,4e-06,2e-06,8e-06,0.001432,9.4e-05,1.6e-05,0.998441,3e-06
+4050,RealWaste/Textile Trash/Textile Trash_146.jpg,3684,Textile Trash,Textile Trash,1,0.999882,1e-06,3e-06,1e-06,2e-06,8.8e-05,1.7e-05,6e-06,0.999882,1e-06
+4051,RealWaste/Textile Trash/Textile Trash_147.jpg,3685,Textile Trash,Textile Trash,1,0.99958843,1e-06,1.4e-05,5e-06,1.3e-05,0.000315,3.6e-05,2.1e-05,0.999588,7e-06
+4057,RealWaste/Textile Trash/Textile Trash_152.jpg,3691,Textile Trash,Textile Trash,1,0.99835324,1.2e-05,1.6e-05,3e-06,1.2e-05,0.001064,0.000483,4.9e-05,0.998353,6e-06
+4058,RealWaste/Textile Trash/Textile Trash_153.jpg,3692,Textile Trash,Vegetation,0,0.9901416,0.000337,0.002288,0.000154,0.000317,0.006219,0.00033,2.9e-05,0.000185,0.990142
+4062,RealWaste/Textile Trash/Textile Trash_157.jpg,3696,Textile Trash,Textile Trash,1,0.99995065,0.0,2e-06,1e-06,1e-06,3e-05,9e-06,4e-06,0.999951,2e-06
+4079,RealWaste/Textile Trash/Textile Trash_172.jpg,3713,Textile Trash,Textile Trash,1,0.9998142,1e-06,1.4e-05,1e-05,9e-06,6e-05,6.9e-05,1.2e-05,0.999814,1.1e-05
+4080,RealWaste/Textile Trash/Textile Trash_173.jpg,3714,Textile Trash,Textile Trash,1,0.99987555,0.0,8e-06,4e-06,5e-06,6.8e-05,2.9e-05,5e-06,0.999876,4e-06
+4082,RealWaste/Textile Trash/Textile Trash_175.jpg,3716,Textile Trash,Textile Trash,1,0.9999325,0.0,4e-06,1e-06,3e-06,3.3e-05,2.1e-05,3e-06,0.999932,2e-06
+4093,RealWaste/Textile Trash/Textile Trash_185.jpg,3727,Textile Trash,Textile Trash,1,0.9998964,0.0,1e-06,1e-06,2e-06,8e-05,1.3e-05,5e-06,0.999896,1e-06
+4099,RealWaste/Textile Trash/Textile Trash_190.jpg,3733,Textile Trash,Textile Trash,1,0.9999304,0.0,2e-06,0.0,1e-06,5.7e-05,7e-06,2e-06,0.99993,1e-06
+4102,RealWaste/Textile Trash/Textile Trash_193.jpg,3736,Textile Trash,Textile Trash,1,0.9999219,0.0,2e-06,1e-06,2e-06,4.9e-05,1.9e-05,5e-06,0.999922,1e-06
+4107,RealWaste/Textile Trash/Textile Trash_198.jpg,3741,Textile Trash,Textile Trash,1,0.99985886,0.0,4e-06,3e-06,5e-06,9.4e-05,3e-05,3e-06,0.999859,2e-06
+4109,RealWaste/Textile Trash/Textile Trash_2.jpg,3743,Textile Trash,Textile Trash,1,0.9999293,0.0,2e-06,1e-06,2e-06,4.6e-05,1.6e-05,2e-06,0.999929,1e-06
+4110,RealWaste/Textile Trash/Textile Trash_20.jpg,3744,Textile Trash,Textile Trash,1,0.999933,1e-06,4e-06,2e-06,1e-06,4.3e-05,7e-06,7e-06,0.999933,2e-06
+4111,RealWaste/Textile Trash/Textile Trash_200.jpg,3745,Textile Trash,Textile Trash,1,0.9998901,0.0,5e-06,2e-06,5e-06,7.3e-05,2.1e-05,3e-06,0.99989,1e-06
+4112,RealWaste/Textile Trash/Textile Trash_201.jpg,3746,Textile Trash,Textile Trash,1,0.9999362,0.0,5e-06,2e-06,3e-06,4.1e-05,8e-06,3e-06,0.999936,2e-06
+4115,RealWaste/Textile Trash/Textile Trash_204.jpg,3749,Textile Trash,Textile Trash,1,0.9999081,1e-06,6e-06,7e-06,1.1e-05,3.1e-05,3.2e-05,2e-06,0.999908,3e-06
+4117,RealWaste/Textile Trash/Textile Trash_206.jpg,3751,Textile Trash,Textile Trash,1,0.9999342,0.0,4e-06,1e-06,7e-06,3e-05,1.7e-05,4e-06,0.999934,2e-06
+4118,RealWaste/Textile Trash/Textile Trash_207.jpg,3752,Textile Trash,Textile Trash,1,0.9974413,3e-06,2.8e-05,1.7e-05,4.1e-05,0.001911,0.000129,0.000404,0.997441,2.6e-05
+4126,RealWaste/Textile Trash/Textile Trash_214.jpg,3760,Textile Trash,Textile Trash,1,0.9996942,1e-06,3e-06,1e-06,3e-06,0.000261,2.8e-05,8e-06,0.999694,2e-06
+4132,RealWaste/Textile Trash/Textile Trash_22.jpg,3744,Textile Trash,Textile Trash,1,0.9998617,2e-06,6e-06,4e-06,3e-06,9.6e-05,1.1e-05,1.5e-05,0.999862,2e-06
+4138,RealWaste/Textile Trash/Textile Trash_225.jpg,3771,Textile Trash,Textile Trash,1,0.9997044,1e-06,4e-06,2e-06,7e-06,0.000196,1.1e-05,7.1e-05,0.999704,3e-06
+4139,RealWaste/Textile Trash/Textile Trash_226.jpg,3772,Textile Trash,Textile Trash,1,0.9991928,1e-06,4e-06,2e-06,7e-06,0.000721,1.3e-05,5.5e-05,0.999193,4e-06
+4146,RealWaste/Textile Trash/Textile Trash_232.jpg,3779,Textile Trash,Textile Trash,1,0.9999471,0.0,3e-06,1e-06,2e-06,2.8e-05,1.3e-05,4e-06,0.999947,1e-06
+4147,RealWaste/Textile Trash/Textile Trash_233.jpg,3780,Textile Trash,Textile Trash,1,0.99985063,1e-06,6e-06,4e-06,5e-06,9.1e-05,3.7e-05,3e-06,0.999851,3e-06
+4148,RealWaste/Textile Trash/Textile Trash_234.jpg,3781,Textile Trash,Textile Trash,1,0.9994104,2e-06,2.1e-05,9e-06,1.7e-05,0.000444,6.4e-05,1.8e-05,0.99941,1.4e-05
+4151,RealWaste/Textile Trash/Textile Trash_237.jpg,3784,Textile Trash,Paper,0,0.99227726,3e-06,4e-06,1e-06,3.1e-05,0.004969,0.992277,5e-05,0.002659,5e-06
+4154,RealWaste/Textile Trash/Textile Trash_24.jpg,3787,Textile Trash,Textile Trash,1,0.99989104,1e-06,4e-06,6e-06,2e-06,8.5e-05,8e-06,1e-06,0.999891,3e-06
+4155,RealWaste/Textile Trash/Textile Trash_240.jpg,3788,Textile Trash,Textile Trash,1,0.9999305,2e-06,7e-06,3e-06,1e-06,4.1e-05,1.2e-05,2e-06,0.99993,3e-06
+4157,RealWaste/Textile Trash/Textile Trash_242.jpg,3790,Textile Trash,Textile Trash,1,0.9999063,0.0,2e-06,1e-06,1e-06,7.8e-05,4e-06,5e-06,0.999906,1e-06
+4166,RealWaste/Textile Trash/Textile Trash_250.jpg,3799,Textile Trash,Textile Trash,1,0.9998165,0.0,1e-06,0.0,1e-06,0.000177,3e-06,1e-06,0.999816,0.0
+4167,RealWaste/Textile Trash/Textile Trash_251.jpg,3800,Textile Trash,Textile Trash,1,0.9998908,0.0,1e-06,0.0,1e-06,0.000104,2e-06,1e-06,0.999891,0.0
+4172,RealWaste/Textile Trash/Textile Trash_256.jpg,3805,Textile Trash,Textile Trash,1,0.9999535,0.0,1e-06,1e-06,1e-06,3.5e-05,7e-06,1e-06,0.999954,1e-06
+4177,RealWaste/Textile Trash/Textile Trash_260.jpg,3810,Textile Trash,Textile Trash,1,0.9999082,0.0,1e-06,0.0,1e-06,8.6e-05,2e-06,1e-06,0.999908,0.0
+4191,RealWaste/Textile Trash/Textile Trash_273.jpg,3824,Textile Trash,Textile Trash,1,0.9998785,1e-06,3e-06,1e-06,4e-06,7e-05,9e-06,3.2e-05,0.999878,1e-06
+4192,RealWaste/Textile Trash/Textile Trash_274.jpg,3825,Textile Trash,Textile Trash,1,0.99994266,0.0,2e-06,1e-06,2e-06,4.3e-05,6e-06,2e-06,0.999943,1e-06
+4194,RealWaste/Textile Trash/Textile Trash_276.jpg,3827,Textile Trash,Textile Trash,1,0.99994683,0.0,2e-06,1e-06,3e-06,3.5e-05,8e-06,3e-06,0.999947,1e-06
+4195,RealWaste/Textile Trash/Textile Trash_277.jpg,3828,Textile Trash,Textile Trash,1,0.9999461,0.0,2e-06,1e-06,3e-06,3.7e-05,6e-06,3e-06,0.999946,1e-06
+4200,RealWaste/Textile Trash/Textile Trash_281.jpg,3833,Textile Trash,Textile Trash,1,0.9936014,3e-06,2.1e-05,1.2e-05,0.000463,0.005054,0.000728,9.7e-05,0.993601,2.1e-05
+4206,RealWaste/Textile Trash/Textile Trash_287.jpg,3839,Textile Trash,Textile Trash,1,0.99995756,1e-06,3e-06,3e-06,1e-06,2.5e-05,6e-06,1e-06,0.999958,2e-06
+4216,RealWaste/Textile Trash/Textile Trash_296.jpg,3848,Textile Trash,Textile Trash,1,0.9999647,0.0,1e-06,1e-06,1e-06,2.6e-05,4e-06,2e-06,0.999965,1e-06
+4220,RealWaste/Textile Trash/Textile Trash_3.jpg,3852,Textile Trash,Textile Trash,1,0.99991584,0.0,2e-06,2e-06,1e-06,6.9e-05,8e-06,1e-06,0.999916,1e-06
+4226,RealWaste/Textile Trash/Textile Trash_304.jpg,3855,Textile Trash,Textile Trash,1,0.99902475,1e-06,8e-06,6e-06,1.7e-05,0.000869,5.4e-05,1.8e-05,0.999025,3e-06
+4231,RealWaste/Textile Trash/Textile Trash_309.jpg,3860,Textile Trash,Textile Trash,1,0.99963593,0.0,1e-06,1e-06,1e-06,0.000357,3e-06,1e-06,0.999636,0.0
+4234,RealWaste/Textile Trash/Textile Trash_311.jpg,3863,Textile Trash,Textile Trash,1,0.9999809,0.0,1e-06,1e-06,1e-06,9e-06,5e-06,1e-06,0.999981,1e-06
+4236,RealWaste/Textile Trash/Textile Trash_313.jpg,3865,Textile Trash,Textile Trash,1,0.99948585,7.5e-05,5.1e-05,9.7e-05,7e-06,0.000212,3.8e-05,1.7e-05,0.999486,1.7e-05
+4237,RealWaste/Textile Trash/Textile Trash_314.jpg,3866,Textile Trash,Textile Trash,1,0.9999591,0.0,2e-06,2e-06,1e-06,3.1e-05,4e-06,0.0,0.999959,1e-06
+4244,RealWaste/Textile Trash/Textile Trash_34.jpg,3872,Textile Trash,Textile Trash,1,0.9999126,4e-06,1.1e-05,1.3e-05,3e-06,4.1e-05,8e-06,2e-06,0.999913,5e-06
+4245,RealWaste/Textile Trash/Textile Trash_35.jpg,3873,Textile Trash,Textile Trash,1,0.9976609,1e-06,6e-06,2e-06,3e-06,0.002287,1.1e-05,2.8e-05,0.997661,2e-06
+4270,RealWaste/Textile Trash/Textile Trash_58.jpg,3897,Textile Trash,Textile Trash,1,0.99992275,1e-06,3e-06,2e-06,2e-06,4.7e-05,1.7e-05,2e-06,0.999923,2e-06
+4287,RealWaste/Textile Trash/Textile Trash_73.jpg,3914,Textile Trash,Textile Trash,1,0.9999492,1e-06,3e-06,2e-06,2e-06,3.5e-05,5e-06,2e-06,0.999949,1e-06
+4299,RealWaste/Textile Trash/Textile Trash_84.jpg,3926,Textile Trash,Textile Trash,1,0.99991834,0.0,4e-06,2e-06,6e-06,4.1e-05,2.3e-05,3e-06,0.999918,2e-06
+4301,RealWaste/Textile Trash/Textile Trash_86.jpg,3927,Textile Trash,Textile Trash,1,0.99711144,8e-06,5.7e-05,7e-06,2e-06,0.002757,3.5e-05,2e-06,0.997111,2e-05
+4304,RealWaste/Textile Trash/Textile Trash_89.jpg,3929,Textile Trash,Textile Trash,1,0.99993455,1e-06,4e-06,4e-06,2e-06,3.9e-05,1.1e-05,2e-06,0.999935,3e-06
+4316,RealWaste/Vegetation/Vegetation_1.jpg,3941,Vegetation,Vegetation,1,0.9999968,1e-06,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999997
+4318,RealWaste/Vegetation/Vegetation_100.jpg,3943,Vegetation,Vegetation,1,0.9999956,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4320,RealWaste/Vegetation/Vegetation_102.jpg,3943,Vegetation,Vegetation,1,0.9999943,1e-06,2e-06,1e-06,0.0,2e-06,0.0,0.0,0.0,0.999994
+4322,RealWaste/Vegetation/Vegetation_104.jpg,3943,Vegetation,Vegetation,1,0.99999416,1e-06,1e-06,0.0,0.0,2e-06,1e-06,0.0,0.0,0.999994
+4337,RealWaste/Vegetation/Vegetation_118.jpg,3955,Vegetation,Vegetation,1,0.99999535,1e-06,2e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999995
+4339,RealWaste/Vegetation/Vegetation_12.jpg,3957,Vegetation,Vegetation,1,0.9999962,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4344,RealWaste/Vegetation/Vegetation_124.jpg,3960,Vegetation,Vegetation,1,0.99999607,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4356,RealWaste/Vegetation/Vegetation_135.jpg,3963,Vegetation,Vegetation,1,0.9999927,1e-06,2e-06,0.0,1e-06,1e-06,1e-06,0.0,0.0,0.999993
+4373,RealWaste/Vegetation/Vegetation_150.jpg,3943,Vegetation,Vegetation,1,0.99998176,1e-06,1.1e-05,1e-06,0.0,4e-06,0.0,0.0,0.0,0.999982
+4374,RealWaste/Vegetation/Vegetation_151.jpg,3943,Vegetation,Vegetation,1,0.9998833,2e-06,0.000106,1e-06,1e-06,6e-06,1e-06,0.0,0.0,0.999883
+4375,RealWaste/Vegetation/Vegetation_152.jpg,3943,Vegetation,Vegetation,1,0.9999939,1e-06,2e-06,0.0,0.0,2e-06,0.0,0.0,0.0,0.999994
+4376,RealWaste/Vegetation/Vegetation_153.jpg,3943,Vegetation,Vegetation,1,0.9999968,0.0,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4377,RealWaste/Vegetation/Vegetation_154.jpg,3973,Vegetation,Vegetation,1,0.9999832,1e-06,1.2e-05,0.0,0.0,2e-06,0.0,0.0,0.0,0.999983
+4382,RealWaste/Vegetation/Vegetation_159.jpg,3978,Vegetation,Vegetation,1,0.9999975,0.0,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999998
+4396,RealWaste/Vegetation/Vegetation_171.jpg,3992,Vegetation,Vegetation,1,0.99999464,1e-06,1e-06,0.0,1e-06,1e-06,1e-06,0.0,0.0,0.999995
+4406,RealWaste/Vegetation/Vegetation_180.jpg,4002,Vegetation,Vegetation,1,0.9999982,0.0,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999998
+4409,RealWaste/Vegetation/Vegetation_183.jpg,3943,Vegetation,Vegetation,1,0.99999535,1e-06,2e-06,0.0,0.0,2e-06,0.0,0.0,0.0,0.999995
+4420,RealWaste/Vegetation/Vegetation_193.jpg,4014,Vegetation,Vegetation,1,0.99999785,0.0,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999998
+4429,RealWaste/Vegetation/Vegetation_200.jpg,4023,Vegetation,Vegetation,1,0.999982,4e-06,7e-06,1e-06,2e-06,2e-06,2e-06,0.0,0.0,0.999982
+4443,RealWaste/Vegetation/Vegetation_213.jpg,4034,Vegetation,Vegetation,1,0.99999654,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4448,RealWaste/Vegetation/Vegetation_218.jpg,4039,Vegetation,Vegetation,1,0.99999607,1e-06,2e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4453,RealWaste/Vegetation/Vegetation_222.jpg,3943,Vegetation,Vegetation,1,0.9999963,0.0,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4454,RealWaste/Vegetation/Vegetation_223.jpg,4043,Vegetation,Vegetation,1,0.9999976,1e-06,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999998
+4457,RealWaste/Vegetation/Vegetation_226.jpg,4045,Vegetation,Vegetation,1,0.9999962,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4461,RealWaste/Vegetation/Vegetation_23.jpg,4049,Vegetation,Vegetation,1,0.99999714,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4469,RealWaste/Vegetation/Vegetation_237.jpg,3943,Vegetation,Vegetation,1,0.9999951,1e-06,2e-06,0.0,0.0,2e-06,0.0,0.0,0.0,0.999995
+4470,RealWaste/Vegetation/Vegetation_238.jpg,3943,Vegetation,Vegetation,1,0.99999666,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4471,RealWaste/Vegetation/Vegetation_239.jpg,3943,Vegetation,Vegetation,1,0.9999963,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4472,RealWaste/Vegetation/Vegetation_24.jpg,4055,Vegetation,Vegetation,1,0.9999944,1e-06,1e-06,0.0,1e-06,1e-06,1e-06,0.0,0.0,0.999994
+4473,RealWaste/Vegetation/Vegetation_240.jpg,3943,Vegetation,Vegetation,1,0.9999969,0.0,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4474,RealWaste/Vegetation/Vegetation_241.jpg,3943,Vegetation,Vegetation,1,0.99999666,0.0,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4475,RealWaste/Vegetation/Vegetation_242.jpg,3943,Vegetation,Vegetation,1,0.9999933,1e-06,3e-06,0.0,0.0,2e-06,0.0,0.0,0.0,0.999993
+4476,RealWaste/Vegetation/Vegetation_243.jpg,3943,Vegetation,Vegetation,1,0.9999591,2e-06,3e-05,1e-06,1e-06,7e-06,1e-06,0.0,0.0,0.999959
+4477,RealWaste/Vegetation/Vegetation_244.jpg,3943,Vegetation,Vegetation,1,0.9999927,1e-06,3e-06,0.0,0.0,3e-06,0.0,0.0,0.0,0.999993
+4478,RealWaste/Vegetation/Vegetation_245.jpg,3943,Vegetation,Vegetation,1,0.9998435,4e-06,0.000131,2e-06,1e-06,1.7e-05,1e-06,0.0,1e-06,0.999844
+4500,RealWaste/Vegetation/Vegetation_265.jpg,4077,Vegetation,Vegetation,1,0.9999871,3e-06,4e-06,0.0,2e-06,2e-06,1e-06,0.0,0.0,0.999987
+4501,RealWaste/Vegetation/Vegetation_266.jpg,4078,Vegetation,Vegetation,1,0.9999968,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4508,RealWaste/Vegetation/Vegetation_272.jpg,4085,Vegetation,Vegetation,1,0.9999964,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4513,RealWaste/Vegetation/Vegetation_277.jpg,4090,Vegetation,Vegetation,1,0.99999726,1e-06,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999997
+4517,RealWaste/Vegetation/Vegetation_280.jpg,4094,Vegetation,Vegetation,1,0.9999974,1e-06,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999997
+4523,RealWaste/Vegetation/Vegetation_286.jpg,4100,Vegetation,Vegetation,1,0.9999975,1e-06,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999998
+4525,RealWaste/Vegetation/Vegetation_288.jpg,4102,Vegetation,Vegetation,1,0.9999925,1e-06,4e-06,1e-06,0.0,1e-06,0.0,0.0,0.0,0.999992
+4538,RealWaste/Vegetation/Vegetation_3.jpg,4113,Vegetation,Vegetation,1,0.9999522,3e-06,3.9e-05,1e-06,1e-06,3e-06,1e-06,0.0,1e-06,0.999952
+4551,RealWaste/Vegetation/Vegetation_310.jpg,4126,Vegetation,Vegetation,1,0.9999964,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4553,RealWaste/Vegetation/Vegetation_312.jpg,4127,Vegetation,Vegetation,1,0.9999794,2e-06,9e-06,3e-06,1e-06,4e-06,1e-06,0.0,0.0,0.999979
+4555,RealWaste/Vegetation/Vegetation_314.jpg,4129,Vegetation,Vegetation,1,0.99999666,0.0,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4563,RealWaste/Vegetation/Vegetation_321.jpg,4137,Vegetation,Vegetation,1,0.9999969,1e-06,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999997
+4564,RealWaste/Vegetation/Vegetation_322.jpg,4138,Vegetation,Vegetation,1,0.9999969,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4566,RealWaste/Vegetation/Vegetation_324.jpg,4140,Vegetation,Vegetation,1,0.9999553,3e-06,3.7e-05,0.0,1e-06,3e-06,1e-06,0.0,0.0,0.999955
+4583,RealWaste/Vegetation/Vegetation_34.jpg,4156,Vegetation,Vegetation,1,0.99999714,1e-06,1e-06,0.0,1e-06,1e-06,0.0,0.0,0.0,0.999997
+4590,RealWaste/Vegetation/Vegetation_346.jpg,4163,Vegetation,Vegetation,1,0.99998534,3e-06,6e-06,1e-06,1e-06,2e-06,1e-06,0.0,0.0,0.999985
+4599,RealWaste/Vegetation/Vegetation_354.jpg,4172,Vegetation,Vegetation,1,0.9999951,1e-06,1e-06,1e-06,0.0,1e-06,1e-06,0.0,0.0,0.999995
+4607,RealWaste/Vegetation/Vegetation_361.jpg,4179,Vegetation,Vegetation,1,0.999998,0.0,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999998
+4609,RealWaste/Vegetation/Vegetation_363.jpg,4181,Vegetation,Vegetation,1,0.9999958,1e-06,1e-06,0.0,1e-06,1e-06,0.0,0.0,0.0,0.999996
+4610,RealWaste/Vegetation/Vegetation_364.jpg,4182,Vegetation,Vegetation,1,0.99999464,1e-06,2e-06,0.0,1e-06,1e-06,0.0,0.0,0.0,0.999995
+4611,RealWaste/Vegetation/Vegetation_365.jpg,4183,Vegetation,Vegetation,1,0.99998987,1e-06,4e-06,1e-06,1e-06,2e-06,1e-06,0.0,0.0,0.99999
+4617,RealWaste/Vegetation/Vegetation_370.jpg,4189,Vegetation,Vegetation,1,0.99999714,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999997
+4624,RealWaste/Vegetation/Vegetation_377.jpg,4194,Vegetation,Vegetation,1,0.9999962,1e-06,2e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4626,RealWaste/Vegetation/Vegetation_379.jpg,4196,Vegetation,Vegetation,1,0.99999595,1e-06,2e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4632,RealWaste/Vegetation/Vegetation_384.jpg,4202,Vegetation,Vegetation,1,0.99999166,1e-06,4e-06,0.0,1e-06,1e-06,0.0,0.0,0.0,0.999992
+4637,RealWaste/Vegetation/Vegetation_389.jpg,4207,Vegetation,Vegetation,1,0.9999974,1e-06,1e-06,0.0,1e-06,0.0,0.0,0.0,0.0,0.999997
+4642,RealWaste/Vegetation/Vegetation_393.jpg,4211,Vegetation,Vegetation,1,0.9999908,1e-06,4e-06,1e-06,1e-06,2e-06,1e-06,0.0,0.0,0.999991
+4644,RealWaste/Vegetation/Vegetation_395.jpg,4213,Vegetation,Vegetation,1,0.9999933,1e-06,2e-06,1e-06,0.0,2e-06,0.0,0.0,0.0,0.999993
+4648,RealWaste/Vegetation/Vegetation_399.jpg,4217,Vegetation,Vegetation,1,0.99999595,1e-06,2e-06,0.0,1e-06,1e-06,0.0,0.0,0.0,0.999996
+4654,RealWaste/Vegetation/Vegetation_403.jpg,4223,Vegetation,Vegetation,1,0.99999475,1e-06,2e-06,0.0,1e-06,1e-06,0.0,0.0,0.0,0.999995
+4656,RealWaste/Vegetation/Vegetation_405.jpg,4225,Vegetation,Vegetation,1,0.99999654,1e-06,1e-06,0.0,1e-06,0.0,0.0,0.0,0.0,0.999997
+4665,RealWaste/Vegetation/Vegetation_413.jpg,4234,Vegetation,Vegetation,1,0.99998605,3e-06,3e-06,1e-06,1e-06,3e-06,1e-06,0.0,1e-06,0.999986
+4676,RealWaste/Vegetation/Vegetation_423.jpg,4244,Vegetation,Vegetation,1,0.99997663,2e-06,1.8e-05,1e-06,1e-06,1e-06,0.0,0.0,0.0,0.999977
+4684,RealWaste/Vegetation/Vegetation_430.jpg,4252,Vegetation,Vegetation,1,0.999995,1e-06,2e-06,0.0,1e-06,1e-06,0.0,0.0,0.0,0.999995
+4702,RealWaste/Vegetation/Vegetation_54.jpg,4269,Vegetation,Vegetation,1,0.99937576,2e-05,0.000579,6e-06,3e-06,1.2e-05,3e-06,0.0,1e-06,0.999376
+4707,RealWaste/Vegetation/Vegetation_59.jpg,4273,Vegetation,Vegetation,1,0.99999595,1e-06,1e-06,0.0,1e-06,1e-06,0.0,0.0,0.0,0.999996
+4708,RealWaste/Vegetation/Vegetation_6.jpg,4274,Vegetation,Vegetation,1,0.9999949,1e-06,1e-06,0.0,1e-06,1e-06,0.0,0.0,0.0,0.999995
+4710,RealWaste/Vegetation/Vegetation_61.jpg,4276,Vegetation,Vegetation,1,0.9999391,2e-06,5.5e-05,0.0,1e-06,2e-06,1e-06,0.0,0.0,0.999939
+4716,RealWaste/Vegetation/Vegetation_67.jpg,3943,Vegetation,Vegetation,1,0.9999958,1e-06,1e-06,0.0,0.0,1e-06,0.0,0.0,0.0,0.999996
+4721,RealWaste/Vegetation/Vegetation_71.jpg,4284,Vegetation,Vegetation,1,0.91896135,0.000141,0.080298,4e-05,2.4e-05,0.000494,1.6e-05,2e-06,2.4e-05,0.918961
+4727,RealWaste/Vegetation/Vegetation_77.jpg,3943,Vegetation,Vegetation,1,0.9999473,2e-06,4.1e-05,1e-06,1e-06,7e-06,1e-06,0.0,0.0,0.999947
+4728,RealWaste/Vegetation/Vegetation_78.jpg,3943,Vegetation,Vegetation,1,0.9996811,5e-06,0.000282,4e-06,2e-06,2.3e-05,1e-06,0.0,1e-06,0.999681
+4731,RealWaste/Vegetation/Vegetation_80.jpg,3943,Vegetation,Vegetation,1,0.9999907,1e-06,3e-06,1e-06,0.0,4e-06,0.0,0.0,0.0,0.999991
+4733,RealWaste/Vegetation/Vegetation_82.jpg,3943,Vegetation,Vegetation,1,0.999995,1e-06,2e-06,0.0,0.0,2e-06,0.0,0.0,0.0,0.999995
+4739,RealWaste/Vegetation/Vegetation_88.jpg,4295,Vegetation,Vegetation,1,0.99998164,1e-06,1.5e-05,0.0,0.0,1e-06,0.0,0.0,0.0,0.999982
+4743,RealWaste/Vegetation/Vegetation_91.jpg,4298,Vegetation,Vegetation,1,0.9999981,0.0,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999998
+4744,RealWaste/Vegetation/Vegetation_92.jpg,4299,Vegetation,Vegetation,1,0.999998,0.0,1e-06,0.0,0.0,0.0,0.0,0.0,0.0,0.999998
+4747,RealWaste/Vegetation/Vegetation_95.jpg,3943,Vegetation,Vegetation,1,0.9999918,1e-06,3e-06,1e-06,0.0,2e-06,0.0,0.0,0.0,0.999992
+4748,RealWaste/Vegetation/Vegetation_96.jpg,3943,Vegetation,Vegetation,1,0.9999939,1e-06,3e-06,0.0,0.0,2e-06,0.0,0.0,0.0,0.999994
+4749,RealWaste/Vegetation/Vegetation_97.jpg,3943,Vegetation,Vegetation,1,0.99999404,1e-06,2e-06,1e-06,0.0,2e-06,0.0,0.0,0.0,0.999994
+4750,RealWaste/Vegetation/Vegetation_98.jpg,3943,Vegetation,Vegetation,1,0.99999344,1e-06,3e-06,0.0,0.0,2e-06,0.0,0.0,0.0,0.999993
+4751,RealWaste/Vegetation/Vegetation_99.jpg,3943,Vegetation,Vegetation,1,0.9999889,1e-06,3e-06,1e-06,0.0,4e-06,1e-06,0.0,0.0,0.999989
