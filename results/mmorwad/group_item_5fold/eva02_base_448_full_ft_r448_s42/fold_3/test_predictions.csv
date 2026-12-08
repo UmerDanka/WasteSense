@@ -1,0 +1,660 @@
+sample_idx,path,group_id,true_label,pred_label,correct,confidence,item_name,prob_composite,prob_glass,prob_metal,prob_paper_cardboard,prob_plastic
+57,MMoRWaD/color_img/color_img/58ic_M02H02T1L1C0D0.png,10,plastic,plastic,1,0.9989097,essex touch 2.25l,0.000245,0.000188,0.000357,0.0003,0.99891
+58,MMoRWaD/color_img/color_img/59ic_M02H02T0L1C0D0.png,10,plastic,plastic,1,0.99901044,essex touch 2.25l,0.000305,0.000241,0.000282,0.000161,0.99901
+59,MMoRWaD/color_img/color_img/60ic_M02H02T1L1C1D0.png,10,plastic,plastic,1,0.9991252,essex touch 2.25l,0.000194,0.000188,0.000296,0.000197,0.999125
+60,MMoRWaD/color_img/color_img/61ic_M02H02T1L1C1D1.png,10,plastic,plastic,1,0.9988483,essex touch 2.25l,0.000346,0.000179,0.000374,0.000253,0.998848
+61,MMoRWaD/color_img/color_img/62ic_M02H02T1L1C0D1.png,10,plastic,plastic,1,0.9989071,essex touch 2.25l,0.00038,0.000315,0.000238,0.000161,0.998907
+62,MMoRWaD/color_img/color_img/63ic_M02H02T0L1C0D1.png,10,plastic,plastic,1,0.99824286,essex touch 2.25l,0.000755,0.000182,0.00031,0.000511,0.998243
+70,MMoRWaD/color_img/color_img/71ic_M01H00T1L1C0D0.png,13,plastic,plastic,1,0.9992694,zagori water bottle 1.5l,0.000216,0.000182,0.000257,7.5e-05,0.999269
+71,MMoRWaD/color_img/color_img/72ic_M01H00T0L1C0D0.png,13,plastic,plastic,1,0.99933773,zagori water bottle 1.5l,0.000241,0.000153,0.000203,6.4e-05,0.999338
+72,MMoRWaD/color_img/color_img/73ic_M01H00T0L0C0D0.png,13,plastic,plastic,1,0.999448,zagori water bottle 1.5l,0.000185,0.000135,0.000177,5.5e-05,0.999448
+73,MMoRWaD/color_img/color_img/74ic_M01H00T1L0C0D0.png,13,plastic,plastic,1,0.9994535,zagori water bottle 1.5l,0.000179,0.000127,0.000185,5.5e-05,0.999454
+74,MMoRWaD/color_img/color_img/75ic_M01H00T1L0C1D0.png,13,plastic,plastic,1,0.99949384,zagori water bottle 1.5l,0.000158,0.000116,0.000185,4.7e-05,0.999494
+75,MMoRWaD/color_img/color_img/76ic_M01H00T1L1C1D0.png,13,plastic,plastic,1,0.9994431,zagori water bottle 1.5l,0.000161,0.000144,0.000197,5.5e-05,0.999443
+76,MMoRWaD/color_img/color_img/77ic_M01H00T1L1C1D1.png,13,plastic,plastic,1,0.99943703,zagori water bottle 1.5l,0.000153,0.000102,0.000207,0.000101,0.999437
+77,MMoRWaD/color_img/color_img/78ic_M01H00T1L0C1D1.png,13,plastic,plastic,1,0.99945253,zagori water bottle 1.5l,0.000171,0.000133,0.000188,5.5e-05,0.999453
+78,MMoRWaD/color_img/color_img/79ic_M01H00T1L0C0D1.png,13,plastic,plastic,1,0.99958485,zagori water bottle 1.5l,0.000125,9.6e-05,0.000151,4.3e-05,0.999585
+79,MMoRWaD/color_img/color_img/80ic_M01H00T0L0C0D1.png,13,plastic,plastic,1,0.9994842,zagori water bottle 1.5l,0.000149,0.000127,0.000197,4.3e-05,0.999484
+80,MMoRWaD/color_img/color_img/81ic_M01H00T0L1C0D1.png,13,plastic,plastic,1,0.99954176,zagori water bottle 1.5l,0.000144,9.5e-05,0.000171,4.8e-05,0.999542
+81,MMoRWaD/color_img/color_img/82ic_M01H00T1L1C0D1.png,13,plastic,plastic,1,0.9993979,zagori water bottle 1.5l,0.000227,0.000111,0.000223,4.1e-05,0.999398
+82,MMoRWaD/color_img/color_img/83ic_M07H99T1L0C0D0.png,14,plastic,plastic,1,0.9957082,palmolive handwash 0.9l,0.000559,0.00019,0.000634,0.002908,0.995708
+83,MMoRWaD/color_img/color_img/84ic_M07H99T0L0C0D0.png,14,plastic,plastic,1,0.9846132,palmolive handwash 0.9l,0.000512,0.000188,0.000688,0.013999,0.984613
+84,MMoRWaD/color_img/color_img/85ic_M07H99T0L0C0D1.png,14,plastic,plastic,1,0.5695007,palmolive handwash 0.9l,0.173688,0.001841,0.002256,0.252714,0.569501
+85,MMoRWaD/color_img/color_img/86ic_M07H99T1L0C0D1.png,14,plastic,plastic,1,0.9676705,palmolive handwash 0.9l,0.030445,0.000552,0.000687,0.000646,0.96767
+86,MMoRWaD/color_img/color_img/87ic_M07H99T1L0C1D0.png,14,plastic,plastic,1,0.9985672,palmolive handwash 0.9l,0.000282,0.000119,0.000544,0.000487,0.998567
+107,MMoRWaD/color_img/color_img/108ic_M41H99T0L0C0D0.png,20,metal,metal,1,0.9974376,vergina lemon radler 0.33l,0.000426,0.000851,0.997438,0.000365,0.00092
+108,MMoRWaD/color_img/color_img/109ic_M41H99T0L0C0D1.png,20,metal,metal,1,0.99675155,vergina lemon radler 0.33l,0.000385,0.000713,0.996752,0.000314,0.001836
+109,MMoRWaD/color_img/color_img/110ic_M41H99T0L0C0D1.png,20,metal,metal,1,0.9971609,vergina lemon radler 0.33l,0.000447,0.000825,0.997161,0.000245,0.001323
+126,MMoRWaD/color_img/color_img/127ic_M05H99T0L0C0D0.png,29,plastic,plastic,1,0.99900275,glikanthi pasteli 70g,0.000163,0.000111,0.00057,0.000153,0.999003
+127,MMoRWaD/color_img/color_img/128ic_M05H99T0L0C0D1.png,29,plastic,plastic,1,0.9972938,glikanthi pasteli 70g,0.002098,0.000139,0.00034,0.000129,0.997294
+131,MMoRWaD/color_img/color_img/132ic_M04H00T0L0C0D1.png,31,plastic,plastic,1,0.9992654,wrapper,0.000169,0.000105,0.000287,0.000174,0.999265
+222,MMoRWaD/color_img/color_img/223ic_M07H99T1L0C0D0.png,47,plastic,plastic,1,0.99946004,aim toothpaste 0.075l,0.0002,9.5e-05,0.000185,6e-05,0.99946
+223,MMoRWaD/color_img/color_img/224ic_M07H99T0L0C0D0.png,47,plastic,plastic,1,0.9982114,aim toothpaste 0.075l,0.000698,0.000227,0.000519,0.000345,0.998211
+224,MMoRWaD/color_img/color_img/225ic_M07H99T0L0C0D1.png,47,plastic,plastic,1,0.999161,aim toothpaste 0.075l,0.0003,0.000133,0.000315,9e-05,0.999161
+225,MMoRWaD/color_img/color_img/226ic_M07H99T1L0C0D1.png,47,plastic,plastic,1,0.9992143,aim toothpaste 0.075l,0.00033,0.000171,0.00021,7.5e-05,0.999214
+226,MMoRWaD/color_img/color_img/227ic_M07H99T1L0C1D0.png,47,plastic,plastic,1,0.99906546,aim toothpaste 0.075l,0.000444,0.000116,0.000216,0.000158,0.999065
+227,MMoRWaD/color_img/color_img/228ic_M07H99T1L0C1D1.png,47,plastic,plastic,1,0.9954781,aim toothpaste 0.075l,0.000966,0.000264,0.001148,0.002144,0.995478
+234,MMoRWaD/color_img/color_img/235ic_M05H99T0L0C0D0.png,50,plastic,plastic,1,0.99421763,lidl jelly candies 400g,0.000717,0.000163,0.000775,0.004127,0.994218
+235,MMoRWaD/color_img/color_img/236ic_M05H99T0L0C0D0.png,50,plastic,plastic,1,0.9985216,lidl jelly candies 400g,0.000291,0.00021,0.000451,0.000527,0.998522
+236,MMoRWaD/color_img/color_img/237ic_M05H99T0L0C1D0.png,50,plastic,plastic,1,0.997015,lidl jelly candies 400g,0.000345,0.000291,0.000754,0.001596,0.997015
+237,MMoRWaD/color_img/color_img/238ic_M05H99T0L0C1D1.png,50,plastic,plastic,1,0.9973424,lidl jelly candies 400g,0.000329,0.000109,0.000854,0.001365,0.997342
+238,MMoRWaD/color_img/color_img/239ic_M05H99T0L0C0D1.png,50,plastic,paper_cardboard,0,0.59501946,lidl jelly candies 400g,0.002249,0.000753,0.00561,0.595019,0.396368
+248,MMoRWaD/color_img/color_img/249ic_M05H99T0L0C1D1.png,54,plastic,plastic,1,0.65900904,masoutis salt chips 300g,0.00191,0.000725,0.006986,0.331371,0.659009
+249,MMoRWaD/color_img/color_img/250ic_M05H99T0L0C0D0.png,54,plastic,plastic,1,0.72339785,masoutis salt chips 300g,0.002339,0.000945,0.005108,0.26821,0.723398
+250,MMoRWaD/color_img/color_img/251ic_M05H99T0L0C0D1.png,54,plastic,paper_cardboard,0,0.985927,masoutis salt chips 300g,0.001318,0.00027,0.003756,0.985927,0.008729
+274,MMoRWaD/color_img/color_img/275ic_M06H00T0L0C0D0.png,58,plastic,plastic,1,0.99958247,plastic bowl,0.000109,8.3e-05,0.000166,5.9e-05,0.999582
+363,MMoRWaD/color_img/color_img/364ic_M04H00T0L0C0D0.png,68,plastic,plastic,1,0.9989994,plastic packaging,0.000171,0.000135,0.000437,0.000257,0.998999
+364,MMoRWaD/color_img/color_img/365ic_M04H00T0L0C0D0.png,68,plastic,plastic,1,0.99930584,plastic packaging,0.00012,0.000112,0.000357,0.000105,0.999306
+365,MMoRWaD/color_img/color_img/366ic_M04H00T0L0C1D1.png,68,plastic,plastic,1,0.9995012,plastic packaging,0.000149,7.5e-05,0.000171,0.000104,0.999501
+410,MMoRWaD/color_img/color_img/411ic_M01H30T1L1C0D0.png,75,plastic,plastic,1,0.9994424,vikos water bottle 0.5l,0.000163,0.00012,0.00022,5.5e-05,0.999442
+411,MMoRWaD/color_img/color_img/412ic_M01H30T0L1C0D0.png,75,plastic,plastic,1,0.9992926,vikos water bottle 0.5l,0.000257,0.000131,0.000253,6.6e-05,0.999293
+412,MMoRWaD/color_img/color_img/413ic_M01H30T0L0C0D0.png,75,plastic,plastic,1,0.999181,vikos water bottle 0.5l,0.000315,0.000191,0.000253,6e-05,0.999181
+413,MMoRWaD/color_img/color_img/414ic_M01H30T1L0C0D0.png,75,plastic,plastic,1,0.99941134,vikos water bottle 0.5l,0.000203,0.000127,0.000207,5.1e-05,0.999411
+414,MMoRWaD/color_img/color_img/415ic_M01H30T1L0C1D0.png,75,plastic,plastic,1,0.99935395,vikos water bottle 0.5l,0.000234,0.000123,0.00023,5.8e-05,0.999354
+415,MMoRWaD/color_img/color_img/416ic_M01H30T1L1C1D0.png,75,plastic,plastic,1,0.99947006,vikos water bottle 0.5l,0.000171,9.9e-05,0.000207,5.3e-05,0.99947
+416,MMoRWaD/color_img/color_img/417ic_M01H30T1L1C1D1.png,75,plastic,plastic,1,0.9995059,vikos water bottle 0.5l,0.000182,8.5e-05,0.000174,5.3e-05,0.999506
+417,MMoRWaD/color_img/color_img/418ic_M01H30T1L0C1D1.png,75,plastic,plastic,1,0.9994136,vikos water bottle 0.5l,0.000142,0.000111,0.000282,5.1e-05,0.999414
+418,MMoRWaD/color_img/color_img/419ic_M01H30T0L0C0D1.png,75,plastic,plastic,1,0.9995121,vikos water bottle 0.5l,0.000149,0.000106,0.000191,4.3e-05,0.999512
+419,MMoRWaD/color_img/color_img/420ic_M01H30T1L0C0D1.png,75,plastic,plastic,1,0.999519,vikos water bottle 0.5l,0.000138,9.2e-05,0.000203,4.8e-05,0.999519
+420,MMoRWaD/color_img/color_img/421ic_M01H30T1L1C0D1.png,75,plastic,plastic,1,0.999537,vikos water bottle 0.5l,0.000127,9e-05,0.0002,4.5e-05,0.999537
+421,MMoRWaD/color_img/color_img/422ic_M01H30T0L1C0D1.png,75,plastic,plastic,1,0.99942327,vikos water bottle 0.5l,0.00021,0.000109,0.00021,4.8e-05,0.999423
+442,MMoRWaD/color_img/color_img/443ic_M01H00T1L1C0D0.png,81,plastic,plastic,1,0.99680424,soupline complete care 1.25l,0.000953,0.001499,0.000596,0.000148,0.996804
+443,MMoRWaD/color_img/color_img/444ic_M01H00T0L1C0D0.png,81,plastic,plastic,1,0.9975979,soupline complete care 1.25l,0.001243,0.000291,0.000645,0.000223,0.997598
+444,MMoRWaD/color_img/color_img/445ic_M01H00T1L1C1D0.png,81,plastic,plastic,1,0.9992673,soupline complete care 1.25l,0.00032,0.000111,0.0002,0.000102,0.999267
+445,MMoRWaD/color_img/color_img/446ic_M01H00T1L1C1D1.png,81,plastic,plastic,1,0.99932814,soupline complete care 1.25l,0.000241,0.000111,0.000227,9.3e-05,0.999328
+446,MMoRWaD/color_img/color_img/447ic_M01H00T0L1C0D1.png,81,plastic,plastic,1,0.99924755,soupline complete care 1.25l,0.00033,0.000127,0.000174,0.000121,0.999248
+447,MMoRWaD/color_img/color_img/448ic_M01H00T1L1C0D1.png,81,plastic,plastic,1,0.9990821,soupline complete care 1.25l,0.000287,0.000169,0.000374,8.9e-05,0.999082
+448,MMoRWaD/color_img/color_img/449ic_M01H00T1L0C0D0.png,81,plastic,plastic,1,0.999226,soupline complete care 1.25l,0.000253,0.000223,0.000238,6e-05,0.999226
+449,MMoRWaD/color_img/color_img/450ic_M01H00T1L0C1D0.png,81,plastic,plastic,1,0.9993111,soupline complete care 1.25l,0.000325,0.000138,0.000177,5e-05,0.999311
+450,MMoRWaD/color_img/color_img/451ic_M01H00T1L0C1D1.png,81,plastic,plastic,1,0.9994444,soupline complete care 1.25l,0.000174,0.000116,0.000207,5.9e-05,0.999444
+451,MMoRWaD/color_img/color_img/452ic_M01H00T0L0C0D0.png,81,plastic,plastic,1,0.999438,soupline complete care 1.25l,0.000166,0.00012,0.000223,5.3e-05,0.999438
+452,MMoRWaD/color_img/color_img/453ic_M01H00T0L0C0D1.png,81,plastic,plastic,1,0.9992587,soupline complete care 1.25l,0.000238,0.000156,0.000269,7.8e-05,0.999259
+453,MMoRWaD/color_img/color_img/454ic_M01H00T1L0C0D1.png,81,plastic,plastic,1,0.9991654,soupline complete care 1.25l,0.0002,0.000121,0.000404,0.000109,0.999165
+467,MMoRWaD/color_img/color_img/468ic_M01H00T1L1C0D0.png,84,plastic,plastic,1,0.999423,Sprite 0.5l,0.000185,0.000156,0.000179,5.6e-05,0.999423
+468,MMoRWaD/color_img/color_img/469ic_M01H00T1L1C0D0.png,84,plastic,plastic,1,0.99921215,Sprite 0.5l,0.00023,0.000265,0.000234,5.8e-05,0.999212
+469,MMoRWaD/color_img/color_img/470ic_M01H00T1L0C0D0.png,84,plastic,plastic,1,0.9995765,Sprite 0.5l,0.000123,0.000111,0.000144,4.5e-05,0.999576
+470,MMoRWaD/color_img/color_img/471ic_M01H00T1L0C0D0.png,84,plastic,plastic,1,0.99950194,Sprite 0.5l,0.000169,0.000154,0.000133,4.3e-05,0.999502
+471,MMoRWaD/color_img/color_img/472ic_M01H00T0L1C0D0.png,84,plastic,plastic,1,0.99896467,Sprite 0.5l,0.000269,0.000398,0.000296,7.2e-05,0.998965
+472,MMoRWaD/color_img/color_img/473ic_M01H00T1L1C1D0.png,84,plastic,plastic,1,0.99950814,Sprite 0.5l,0.000169,0.000129,0.000144,5e-05,0.999508
+473,MMoRWaD/color_img/color_img/474ic_M01H00T1L0C1D0.png,84,plastic,plastic,1,0.99956864,Sprite 0.5l,0.000166,9.6e-05,0.000125,4.4e-05,0.999569
+474,MMoRWaD/color_img/color_img/475ic_M01H00T0L0C0D0.png,84,plastic,plastic,1,0.99960285,Sprite 0.5l,0.000109,8.9e-05,0.000151,4.8e-05,0.999603
+475,MMoRWaD/color_img/color_img/476ic_M01H00T1L0C1D1.png,84,plastic,plastic,1,0.9994541,Sprite 0.5l,0.000188,0.000149,0.000156,5.3e-05,0.999454
+476,MMoRWaD/color_img/color_img/477ic_M01H00T1L1C1D1.png,84,plastic,plastic,1,0.9992914,Sprite 0.5l,0.000346,0.000133,0.000171,5.8e-05,0.999291
+477,MMoRWaD/color_img/color_img/478ic_M01H00T0L1C0D1.png,84,plastic,plastic,1,0.9990239,Sprite 0.5l,0.00057,0.000185,0.000161,6e-05,0.999024
+478,MMoRWaD/color_img/color_img/479ic_M01H00T1L1C0D1.png,84,plastic,plastic,1,0.9982141,Sprite 0.5l,0.001294,0.000216,0.000194,8.2e-05,0.998214
+479,MMoRWaD/color_img/color_img/480ic_M01H00T1L0C0D1.png,84,plastic,plastic,1,0.999451,Sprite 0.5l,0.000234,0.000135,0.000135,4.4e-05,0.999451
+480,MMoRWaD/color_img/color_img/481ic_M01H00T0L0C0D1.png,84,plastic,plastic,1,0.9995627,Sprite 0.5l,0.000131,0.000116,0.000149,4.1e-05,0.999563
+481,MMoRWaD/color_img/color_img/482ic_M01H30T1L1C0D0.png,85,plastic,plastic,1,0.9993967,mitsikeli sparkling lemon 0.5l,0.000216,0.000121,0.000203,6.2e-05,0.999397
+482,MMoRWaD/color_img/color_img/483ic_M01H30T1L1C0D0.png,85,plastic,plastic,1,0.9993407,mitsikeli sparkling lemon 0.5l,0.000238,0.000151,0.000207,6.4e-05,0.999341
+483,MMoRWaD/color_img/color_img/484ic_M01H30T1L0C0D0.png,85,plastic,plastic,1,0.99945575,mitsikeli sparkling lemon 0.5l,0.000179,0.000125,0.000188,5.1e-05,0.999456
+484,MMoRWaD/color_img/color_img/485ic_M01H30T1L0C0D0.png,85,plastic,plastic,1,0.99946064,mitsikeli sparkling lemon 0.5l,0.000194,0.000125,0.000169,5.1e-05,0.999461
+485,MMoRWaD/color_img/color_img/486ic_M01H30T0L0C0D0.png,85,plastic,plastic,1,0.9995146,mitsikeli sparkling lemon 0.5l,0.000158,0.000116,0.000169,4.3e-05,0.999515
+486,MMoRWaD/color_img/color_img/487ic_M01H30T0L1C0D0.png,85,plastic,plastic,1,0.99924743,mitsikeli sparkling lemon 0.5l,0.000234,0.000234,0.000216,6.8e-05,0.999247
+487,MMoRWaD/color_img/color_img/488ic_M01H30T1L1C1D0.png,85,plastic,plastic,1,0.99954575,mitsikeli sparkling lemon 0.5l,0.000133,9.5e-05,0.000179,4.7e-05,0.999546
+488,MMoRWaD/color_img/color_img/489ic_M01H30T1L0C1D0.png,85,plastic,plastic,1,0.9994992,mitsikeli sparkling lemon 0.5l,0.000156,0.000106,0.000191,4.8e-05,0.999499
+489,MMoRWaD/color_img/color_img/490ic_M01H30T1L0C1D1.png,85,plastic,plastic,1,0.9994336,mitsikeli sparkling lemon 0.5l,0.00022,0.000111,0.000179,5.6e-05,0.999434
+490,MMoRWaD/color_img/color_img/491ic_M01H30T1L1C1D1.png,85,plastic,plastic,1,0.9995055,mitsikeli sparkling lemon 0.5l,0.000171,0.000101,0.000171,5.1e-05,0.999506
+491,MMoRWaD/color_img/color_img/492ic_M01H30T1L1C0D1.png,85,plastic,plastic,1,0.99952626,mitsikeli sparkling lemon 0.5l,0.000142,0.000106,0.000179,4.7e-05,0.999526
+492,MMoRWaD/color_img/color_img/493ic_M01H30T0L1C0D1.png,85,plastic,plastic,1,0.99947435,mitsikeli sparkling lemon 0.5l,0.000191,0.000133,0.000156,4.5e-05,0.999474
+493,MMoRWaD/color_img/color_img/494ic_M01H30T0L0C0D1.png,85,plastic,plastic,1,0.99925405,mitsikeli sparkling lemon 0.5l,0.000335,0.000151,0.000207,5.3e-05,0.999254
+494,MMoRWaD/color_img/color_img/495ic_M01H30T1L0C0D1.png,85,plastic,plastic,1,0.9993349,mitsikeli sparkling lemon 0.5l,0.000301,0.000129,0.000182,5.3e-05,0.999335
+539,MMoRWaD/color_img/color_img/540ic_M05H04T0L0C0D0.png,91,plastic,plastic,1,0.9983423,axe dark temptation cap 0.4l,0.000939,0.000179,0.00033,0.00021,0.998342
+550,MMoRWaD/color_img/color_img/551ic_M05H30T0L0C0D0.png,93,plastic,plastic,1,0.9994161,ultrex cool sport menthol cap 0.36l,0.000135,0.000104,0.000261,8.3e-05,0.999416
+551,MMoRWaD/color_img/color_img/552ic_M02H40T1L1C0D0.png,94,plastic,plastic,1,0.9993666,klinex ultra lemon 1.25l,0.000278,0.000121,0.000174,6e-05,0.999367
+552,MMoRWaD/color_img/color_img/553ic_M02H40T0L1C0D0.png,94,plastic,plastic,1,0.99949956,klinex ultra lemon 1.25l,0.000161,9.9e-05,0.000179,6.1e-05,0.9995
+553,MMoRWaD/color_img/color_img/554ic_M02H40T0L1C0D1.png,94,plastic,plastic,1,0.99931574,klinex ultra lemon 1.25l,0.000278,0.000144,0.0002,6.2e-05,0.999316
+554,MMoRWaD/color_img/color_img/555ic_M02H40T1L1C0D1.png,94,plastic,plastic,1,0.9991511,klinex ultra lemon 1.25l,0.000265,0.000144,0.000362,7.7e-05,0.999151
+555,MMoRWaD/color_img/color_img/556ic_M02H40T0L0C0D1.png,94,plastic,plastic,1,0.9995003,klinex ultra lemon 1.25l,0.000188,9.2e-05,0.000156,6.4e-05,0.9995
+556,MMoRWaD/color_img/color_img/557ic_M02H40T1L0C0D1.png,94,plastic,plastic,1,0.999342,klinex ultra lemon 1.25l,0.000315,0.000131,0.000153,5.8e-05,0.999342
+559,MMoRWaD/color_img/color_img/560ic_M41H99T0L0C0D0.png,96,metal,metal,1,0.9776068,rio mare insalatissime 160g,0.000632,0.001154,0.977607,0.000318,0.02029
+560,MMoRWaD/color_img/color_img/561ic_M41H99T0L0C0D0.png,96,metal,plastic,0,0.9978567,rio mare insalatissime 160g,0.000209,0.000265,0.001548,0.000121,0.997857
+561,MMoRWaD/color_img/color_img/562ic_M41H99T0L0C0D1.png,96,metal,plastic,0,0.97615117,rio mare insalatissime 160g,0.002829,0.000715,0.019144,0.001161,0.976151
+581,MMoRWaD/color_img/color_img/582ic_M40H99T0L0C0D0.png,103,metal,metal,1,0.9909009,trata tuna 80g,0.000523,0.00109,0.990901,0.000267,0.007219
+582,MMoRWaD/color_img/color_img/583ic_M21H99T0L0C0D0.png,104,paper_cardboard,paper_cardboard,1,0.9982942,nespresso pods india 55g,0.000693,0.000166,0.00048,0.998294,0.000368
+583,MMoRWaD/color_img/color_img/584ic_M21H99T0L0C1D0.png,104,paper_cardboard,paper_cardboard,1,0.99790716,nespresso pods india 55g,0.000778,0.000223,0.000597,0.997907,0.000495
+584,MMoRWaD/color_img/color_img/585ic_M21H99T0L0C1D1.png,104,paper_cardboard,paper_cardboard,1,0.997614,nespresso pods india 55g,0.000583,0.000286,0.000906,0.997614,0.000611
+585,MMoRWaD/color_img/color_img/586ic_M21H99T0L0C0D1.png,104,paper_cardboard,paper_cardboard,1,0.9959629,nespresso pods india 55g,0.001306,0.000373,0.001582,0.995963,0.000777
+590,MMoRWaD/color_img/color_img/591ic_M21H99T0L0C0D0.png,106,paper_cardboard,paper_cardboard,1,0.9967217,coffee island pods serenity 52g,0.001038,0.000151,0.000556,0.996722,0.001534
+591,MMoRWaD/color_img/color_img/592ic_M21H99T0L0C1D0.png,106,paper_cardboard,paper_cardboard,1,0.996463,coffee island pods serenity 52g,0.000783,0.000314,0.001054,0.996463,0.001386
+592,MMoRWaD/color_img/color_img/593ic_M21H99T0L0C1D1.png,106,paper_cardboard,paper_cardboard,1,0.9941263,coffee island pods serenity 52g,0.001319,0.000344,0.002261,0.994126,0.001949
+593,MMoRWaD/color_img/color_img/594ic_M21H99T0L0C0D1.png,106,paper_cardboard,paper_cardboard,1,0.99461234,coffee island pods serenity 52g,0.001701,0.000409,0.001289,0.994612,0.001989
+598,MMoRWaD/color_img/color_img/599ic_M21H99T0L0C0D0.png,108,paper_cardboard,paper_cardboard,1,0.998285,starbucks pods breakfast blend 56g,0.000611,0.000144,0.000465,0.998285,0.000495
+599,MMoRWaD/color_img/color_img/600ic_M21H99T0L0C1D0.png,108,paper_cardboard,paper_cardboard,1,0.99856997,starbucks pods breakfast blend 56g,0.000444,0.000161,0.000437,0.99857,0.000389
+600,MMoRWaD/color_img/color_img/601ic_M21H99T0L0C1D1.png,108,paper_cardboard,paper_cardboard,1,0.9966557,starbucks pods breakfast blend 56g,0.001018,0.000248,0.001359,0.996656,0.000719
+601,MMoRWaD/color_img/color_img/602ic_M21H99T0L0C0D1.png,108,paper_cardboard,paper_cardboard,1,0.9787385,starbucks pods breakfast blend 56g,0.015697,0.000173,0.001707,0.978738,0.003685
+611,MMoRWaD/color_img/color_img/612ic_M21H99T0L0C0D0.png,111,paper_cardboard,paper_cardboard,1,0.99845576,nespresso pods vienna lungo 55g,0.00043,0.00021,0.000507,0.998456,0.000398
+612,MMoRWaD/color_img/color_img/613ic_M21H99T0L0C1D0.png,111,paper_cardboard,plastic,0,0.7313183,nespresso pods vienna lungo 55g,0.005852,0.002439,0.005672,0.254719,0.731318
+613,MMoRWaD/color_img/color_img/614ic_M21H99T0L0C1D1.png,111,paper_cardboard,paper_cardboard,1,0.9982021,nespresso pods vienna lungo 55g,0.000674,0.000163,0.000579,0.998202,0.000382
+614,MMoRWaD/color_img/color_img/615ic_M21H99T0L0C0D1.png,111,paper_cardboard,paper_cardboard,1,0.904177,nespresso pods vienna lungo 55g,0.007067,0.003016,0.047873,0.904177,0.037867
+633,MMoRWaD/color_img/color_img/634ic_M21H99T0L0C0D0.png,117,paper_cardboard,plastic,0,0.98479825,qconnect heavy duty cutter,0.000831,0.00038,0.003552,0.010439,0.984798
+634,MMoRWaD/color_img/color_img/635ic_M21H99T0L0C0D1.png,117,paper_cardboard,paper_cardboard,1,0.9959996,qconnect heavy duty cutter,0.002226,0.000179,0.00068,0.996,0.000915
+643,MMoRWaD/color_img/color_img/644ic_M20H41T0L0C0D0.png,121,paper_cardboard,plastic,0,0.9295928,kitchen paper roll,0.001022,0.000681,0.01417,0.054533,0.929593
+644,MMoRWaD/color_img/color_img/645ic_M20H41T0L0C0D1.png,121,paper_cardboard,paper_cardboard,1,0.9974765,kitchen paper roll,0.000854,0.000234,0.000999,0.997476,0.000436
+658,MMoRWaD/color_img/color_img/659ic_M84H99T1L0C0D0.png,127,composite,plastic,0,0.9963779,amita motion 0.33l,0.00208,0.000116,0.00056,0.000867,0.996378
+659,MMoRWaD/color_img/color_img/660ic_M84H99T1L0C0D0.png,127,composite,plastic,0,0.98229563,amita motion 0.33l,0.01393,0.0002,0.000816,0.002759,0.982296
+660,MMoRWaD/color_img/color_img/661ic_M84H99T1L0C1D0.png,127,composite,composite,1,0.85626256,amita motion 0.33l,0.856263,0.0026,0.001679,0.001844,0.137614
+661,MMoRWaD/color_img/color_img/662ic_M84H99T1L0C1D1.png,127,composite,composite,1,0.5226719,amita motion 0.33l,0.522672,0.003808,0.003577,0.001423,0.46852
+662,MMoRWaD/color_img/color_img/663ic_M84H99T0L0C0D0.png,127,composite,plastic,0,0.7795394,amita motion 0.33l,0.21647,0.001759,0.001553,0.000678,0.779539
+663,MMoRWaD/color_img/color_img/664ic_M84H99T0L0C0D1.png,127,composite,plastic,0,0.56631553,amita motion 0.33l,0.427477,0.002836,0.002011,0.001361,0.566316
+664,MMoRWaD/color_img/color_img/665ic_M84H99T1L0C0D1.png,127,composite,composite,1,0.9092746,amita motion 0.33l,0.909275,0.003894,0.001389,0.001525,0.083918
+665,MMoRWaD/color_img/color_img/666ic_M84H99T1L0C0D0.png,128,composite,composite,1,0.88401365,amita motion 1l,0.884014,0.002191,0.004461,0.002091,0.107243
+666,MMoRWaD/color_img/color_img/667ic_M84H99T0L0C0D0.png,128,composite,plastic,0,0.99575543,amita motion 1l,0.003308,0.000182,0.000542,0.000212,0.995755
+667,MMoRWaD/color_img/color_img/668ic_M84H99T1L0C1D0.png,128,composite,composite,1,0.80104417,amita motion 1l,0.801044,0.001595,0.001986,0.00511,0.190265
+668,MMoRWaD/color_img/color_img/669ic_M84H99T1L0C1D1.png,128,composite,composite,1,0.9764761,amita motion 1l,0.976476,0.002022,0.001316,0.001296,0.01889
+669,MMoRWaD/color_img/color_img/670ic_M84H99T0L0C0D1.png,128,composite,composite,1,0.9717059,amita motion 1l,0.971706,0.002951,0.00125,0.001507,0.022586
+670,MMoRWaD/color_img/color_img/671ic_M84H99T1L0C0D1.png,128,composite,composite,1,0.7879735,amita motion 1l,0.787974,0.004071,0.002047,0.001953,0.203956
+706,MMoRWaD/color_img/color_img/707ic_M81H99T1L0C0D0.png,135,composite,composite,1,0.990243,sergal milk 1.5% 1l,0.990243,0.001225,0.00044,0.007061,0.001031
+707,MMoRWaD/color_img/color_img/708ic_M81H99T0L0C0D0.png,135,composite,composite,1,0.983001,sergal milk 1.5% 1l,0.983001,0.003178,0.001098,0.001728,0.010995
+708,MMoRWaD/color_img/color_img/709ic_M81H99T1L0C0D0.png,135,composite,composite,1,0.9884631,sergal milk 1.5% 1l,0.988463,0.002629,0.000808,0.001645,0.006455
+709,MMoRWaD/color_img/color_img/710ic_M81H99T1L0C1D1.png,135,composite,composite,1,0.9890047,sergal milk 1.5% 1l,0.989005,0.001546,0.00063,0.00368,0.005139
+710,MMoRWaD/color_img/color_img/711ic_M81H99T0L0C0D1.png,135,composite,composite,1,0.9881947,sergal milk 1.5% 1l,0.988195,0.002179,0.000724,0.001999,0.006903
+711,MMoRWaD/color_img/color_img/712ic_M81H99T1L0C0D1.png,135,composite,composite,1,0.67399055,sergal milk 1.5% 1l,0.673991,0.003482,0.001569,0.002588,0.318371
+712,MMoRWaD/color_img/color_img/713ic_M41H99T0L0C0D0.png,136,metal,metal,1,0.9955641,schweppes pink grapefruit 0.33l,0.000669,0.001104,0.995564,0.000649,0.002014
+713,MMoRWaD/color_img/color_img/714ic_M41H99T0L0C0D1.png,136,metal,metal,1,0.995535,schweppes pink grapefruit 0.33l,0.000634,0.000471,0.995535,0.000538,0.002822
+721,MMoRWaD/color_img/color_img/722ic_M01H00T1L1C0D0.png,141,plastic,plastic,1,0.99927574,ori pellas water bottle 0.5l,0.000249,0.000194,0.000213,6.8e-05,0.999276
+722,MMoRWaD/color_img/color_img/723ic_M01H00T1L1C0D0.png,141,plastic,plastic,1,0.9994172,ori pellas water bottle 0.5l,0.000227,0.000153,0.000151,5.1e-05,0.999417
+723,MMoRWaD/color_img/color_img/724ic_M01H00T1L0C0D0.png,141,plastic,plastic,1,0.9995765,ori pellas water bottle 0.5l,0.000133,9.3e-05,0.000146,5.1e-05,0.999576
+724,MMoRWaD/color_img/color_img/725ic_M01H00T1L0C0D0.png,141,plastic,plastic,1,0.9995098,ori pellas water bottle 0.5l,0.000182,0.000118,0.000135,5.5e-05,0.99951
+725,MMoRWaD/color_img/color_img/726ic_M01H00T0L0C0D0.png,141,plastic,plastic,1,0.9995958,ori pellas water bottle 0.5l,0.000118,9.2e-05,0.000146,4.8e-05,0.999596
+726,MMoRWaD/color_img/color_img/727ic_M01H00T0L1C0D0.png,141,plastic,plastic,1,0.9995034,ori pellas water bottle 0.5l,0.000154,0.000129,0.000161,5.3e-05,0.999503
+727,MMoRWaD/color_img/color_img/728ic_M01H00T1L1C1D0.png,141,plastic,plastic,1,0.99953127,ori pellas water bottle 0.5l,0.000154,0.000106,0.000158,5.1e-05,0.999531
+728,MMoRWaD/color_img/color_img/729ic_M01H00T1L0C1D0.png,141,plastic,plastic,1,0.99950147,ori pellas water bottle 0.5l,0.000166,0.000114,0.000169,5e-05,0.999501
+729,MMoRWaD/color_img/color_img/730ic_M01H00T1L0C1D1.png,141,plastic,plastic,1,0.9994098,ori pellas water bottle 0.5l,0.000194,0.00014,0.000203,5.3e-05,0.99941
+730,MMoRWaD/color_img/color_img/731ic_M01H00T1L1C1D1.png,141,plastic,plastic,1,0.9995351,ori pellas water bottle 0.5l,0.000154,0.000106,0.000163,4.3e-05,0.999535
+731,MMoRWaD/color_img/color_img/732ic_M01H00T0L1C0D1.png,141,plastic,plastic,1,0.99956614,ori pellas water bottle 0.5l,0.000144,8.7e-05,0.000161,4.1e-05,0.999566
+732,MMoRWaD/color_img/color_img/733ic_M01H00T1L1C0D1.png,141,plastic,plastic,1,0.99948466,ori pellas water bottle 0.5l,0.000154,0.00014,0.000177,4.5e-05,0.999485
+733,MMoRWaD/color_img/color_img/734ic_M01H00T1L0C0D1.png,141,plastic,plastic,1,0.9995388,ori pellas water bottle 0.5l,0.000151,0.000114,0.000154,4.3e-05,0.999539
+734,MMoRWaD/color_img/color_img/735ic_M01H00T0L0C0D1.png,141,plastic,plastic,1,0.9995752,ori pellas water bottle 0.5l,0.000112,9.3e-05,0.000177,4.3e-05,0.999575
+737,MMoRWaD/color_img/color_img/738ic_M05H99T0L0C0D0.png,143,plastic,plastic,1,0.9984869,lidl sondey neo 154g,0.000335,8.5e-05,0.000458,0.000636,0.998487
+738,MMoRWaD/color_img/color_img/739ic_M05H99T0L0C0D1.png,143,plastic,plastic,1,0.9992692,lidl sondey neo 154g,0.000234,9.8e-05,0.00033,6.9e-05,0.999269
+792,MMoRWaD/color_img/color_img/793ic_M05H99T0L0C0D0.png,157,plastic,plastic,1,0.89387983,balconi mixmax cacao 35g,0.0892,0.000881,0.001925,0.014114,0.89388
+793,MMoRWaD/color_img/color_img/794ic_M05H99T0L0C0D1.png,157,plastic,plastic,1,0.8784655,balconi mixmax cacao 35g,0.023965,0.000542,0.014997,0.08203,0.878466
+794,MMoRWaD/color_img/color_img/795ic_M01H00T1L0C0D0.png,158,plastic,plastic,1,0.99928135,papoutsanis skin essentials body lotion 0.033l,0.000156,0.000241,0.000194,0.000127,0.999281
+795,MMoRWaD/color_img/color_img/796ic_M01H00T0L0C0D0.png,158,plastic,plastic,1,0.9993918,papoutsanis skin essentials body lotion 0.033l,0.000153,0.000169,0.000207,8e-05,0.999392
+796,MMoRWaD/color_img/color_img/797ic_M01H00T1L1C0D0.png,158,plastic,plastic,1,0.99914896,papoutsanis skin essentials body lotion 0.033l,0.000146,0.00033,0.000325,5e-05,0.999149
+797,MMoRWaD/color_img/color_img/798ic_M01H00T0L1C0D0.png,158,plastic,plastic,1,0.9990639,papoutsanis skin essentials body lotion 0.033l,0.000158,0.000171,0.000561,4.5e-05,0.999064
+798,MMoRWaD/color_img/color_img/799ic_M01H00T1L0C1D0.png,158,plastic,plastic,1,0.9990753,papoutsanis skin essentials body lotion 0.033l,0.000287,0.000357,0.000206,7.5e-05,0.999075
+799,MMoRWaD/color_img/color_img/800ic_M01H00T1L1C1D0.png,158,plastic,plastic,1,0.99943036,papoutsanis skin essentials body lotion 0.033l,0.000203,0.000142,0.000171,5.3e-05,0.99943
+800,MMoRWaD/color_img/color_img/801ic_M01H00T0L1C0D1.png,158,plastic,plastic,1,0.99943155,papoutsanis skin essentials body lotion 0.033l,0.000241,0.000111,0.000163,5.3e-05,0.999432
+801,MMoRWaD/color_img/color_img/802ic_M01H00T1L1C0D1.png,158,plastic,plastic,1,0.9994936,papoutsanis skin essentials body lotion 0.033l,0.000191,0.000121,0.000144,5e-05,0.999494
+802,MMoRWaD/color_img/color_img/803ic_M01H00T0L0C0D1.png,158,plastic,plastic,1,0.9995296,papoutsanis skin essentials body lotion 0.033l,0.000158,0.000104,0.000158,5e-05,0.99953
+803,MMoRWaD/color_img/color_img/804ic_M01H00T1L0C0D1.png,158,plastic,plastic,1,0.9992955,papoutsanis skin essentials body lotion 0.033l,0.000179,0.000296,0.000179,5e-05,0.999296
+846,MMoRWaD/color_img/color_img/847ic_M05H02T1L0C0D0.png,171,plastic,plastic,1,0.9994703,one use container 100g,0.000123,0.000118,0.000207,8.2e-05,0.99947
+847,MMoRWaD/color_img/color_img/848ic_M05H02T0L0C0D0.png,171,plastic,plastic,1,0.9994765,one use container 100g,0.000123,0.000123,0.00021,6.7e-05,0.999476
+848,MMoRWaD/color_img/color_img/849ic_M05H02T0L0C0D1.png,171,plastic,plastic,1,0.99950254,one use container 100g,0.000114,9.6e-05,0.000185,0.000102,0.999503
+849,MMoRWaD/color_img/color_img/850ic_M05H99T1L0C0D0.png,172,plastic,plastic,1,0.98382103,mpekas family burrata 150g,0.000636,0.000392,0.014909,0.000241,0.983821
+850,MMoRWaD/color_img/color_img/851ic_M05H99T1L0C1D0.png,172,plastic,plastic,1,0.9975425,mpekas family burrata 150g,0.000423,0.000223,0.001713,9.9e-05,0.997542
+851,MMoRWaD/color_img/color_img/852ic_M05H99T0L0C0D0.png,172,plastic,plastic,1,0.9994205,mpekas family burrata 150g,0.000135,0.000123,0.00023,9e-05,0.99942
+852,MMoRWaD/color_img/color_img/853ic_M05H99T0L0C0D1.png,172,plastic,plastic,1,0.9992194,mpekas family burrata 150g,0.000227,8.6e-05,0.00034,0.000127,0.999219
+853,MMoRWaD/color_img/color_img/854ic_M05H99T0L0C0D0.png,173,plastic,plastic,1,0.9985983,mpekas family burrata lid 150g,0.000174,0.000137,0.000932,0.000158,0.998598
+854,MMoRWaD/color_img/color_img/855ic_M05H99T0L0C0D0.png,173,plastic,plastic,1,0.99880826,mpekas family burrata lid 150g,0.000163,8.7e-05,0.000511,0.00043,0.998808
+888,MMoRWaD/color_img/color_img/889ic_M02H21T0L0C0D0.png,177,plastic,plastic,1,0.99947137,sergal ayran 1.5% cap 0.5l,0.000144,0.000146,0.000188,5e-05,0.999471
+912,MMoRWaD/color_img/color_img/913ic_M02H40T0L0C0D0.png,185,plastic,plastic,1,0.99954695,zagori sparkling lemon can cap 0.33l,0.000121,0.000121,0.000163,4.7e-05,0.999547
+918,MMoRWaD/color_img/color_img/919ic_M02H10T0L0C0D0.png,190,plastic,plastic,1,0.9994449,masoutis dish soap cap 4l,0.000161,0.000144,0.0002,5e-05,0.999445
+921,MMoRWaD/color_img/color_img/922ic_M02H03T0L0C0D0.png,193,plastic,plastic,1,0.83549774,olympos ice tea cap 0.5l,0.007342,0.005288,0.141272,0.0106,0.835498
+922,MMoRWaD/color_img/color_img/923ic_M02H31T0L0C0D0.png,194,plastic,plastic,1,0.99954164,koukaki milk cap 1l,0.000125,0.000109,0.000169,5.6e-05,0.999542
+951,MMoRWaD/color_img/color_img/952ic_M05H01T0L0C0D0.png,202,plastic,plastic,1,0.99944085,primavera fabric softener jasmine cap 1.5l,0.000249,0.000118,0.000138,5.5e-05,0.999441
+965,MMoRWaD/color_img/color_img/966ic_M01H00T1L1C0D0.png,204,plastic,plastic,1,0.999496,olympos ice tea strawberry 0.5l,0.000203,0.000114,0.000146,4e-05,0.999496
+966,MMoRWaD/color_img/color_img/967ic_M01H00T0L1C0D0.png,204,plastic,plastic,1,0.9990097,olympos ice tea strawberry 0.5l,0.00033,0.000261,0.00032,8e-05,0.99901
+967,MMoRWaD/color_img/color_img/968ic_M01H00T1L1C1D0.png,204,plastic,plastic,1,0.9994136,olympos ice tea strawberry 0.5l,0.000203,0.000174,0.000161,4.8e-05,0.999414
+968,MMoRWaD/color_img/color_img/969ic_M01H00T1L1C1D1.png,204,plastic,plastic,1,0.99915075,olympos ice tea strawberry 0.5l,0.000511,0.000114,0.000166,5.8e-05,0.999151
+969,MMoRWaD/color_img/color_img/970ic_M01H00T0L1C0D1.png,204,plastic,plastic,1,0.9989374,olympos ice tea strawberry 0.5l,0.000561,0.000174,0.000269,5.8e-05,0.998937
+970,MMoRWaD/color_img/color_img/971ic_M01H00T1L1C0D1.png,204,plastic,plastic,1,0.99864525,olympos ice tea strawberry 0.5l,0.000869,0.000168,0.000261,5.6e-05,0.998645
+986,MMoRWaD/color_img/color_img/987ic_M05H99T0L0C0D0.png,207,plastic,plastic,1,0.9992449,fini candy 90g,0.000261,0.000144,0.000203,0.000146,0.999245
+987,MMoRWaD/color_img/color_img/988ic_M05H99T0L0C0D0.png,207,plastic,plastic,1,0.99925417,fini candy 90g,0.000238,0.000135,0.000274,9.9e-05,0.999254
+988,MMoRWaD/color_img/color_img/989ic_M05H99T0L0C1D0.png,207,plastic,plastic,1,0.9991534,fini candy 90g,0.00034,0.00014,0.000213,0.000153,0.999153
+989,MMoRWaD/color_img/color_img/990ic_M05H99T0L0C0D1.png,207,plastic,plastic,1,0.99707055,fini candy 90g,0.001725,0.000153,0.000249,0.000802,0.997071
+1010,MMoRWaD/color_img/color_img/1011ic_M05H01T1L1C0D0.png,212,plastic,plastic,1,0.9991424,mentos pure fresh bubble 60g,0.000386,0.000142,0.000249,8.1e-05,0.999142
+1011,MMoRWaD/color_img/color_img/1012ic_M05H01T1L1C0D0.png,212,plastic,plastic,1,0.99938357,mentos pure fresh bubble 60g,0.000245,0.000149,0.000158,6.4e-05,0.999384
+1012,MMoRWaD/color_img/color_img/1013ic_M05H01T1L1C1D0.png,212,plastic,plastic,1,0.9993734,mentos pure fresh bubble 60g,0.000253,0.000144,0.000171,5.8e-05,0.999373
+1013,MMoRWaD/color_img/color_img/1014ic_M05H01T0L1C0D0.png,212,plastic,plastic,1,0.9993703,mentos pure fresh bubble 60g,0.000245,0.000127,0.000197,6e-05,0.99937
+1014,MMoRWaD/color_img/color_img/1015ic_M05H01T0L1C0D1.png,212,plastic,plastic,1,0.9987563,mentos pure fresh bubble 60g,0.000797,0.000138,0.0002,0.000109,0.998756
+1017,MMoRWaD/color_img/color_img/1018ic_M05H99T0L0C0D0.png,215,plastic,plastic,1,0.9991353,masoutis sunflower seed bread sticks 400g,0.0003,0.000144,0.000287,0.000133,0.999135
+1018,MMoRWaD/color_img/color_img/1019ic_M05H99T0L0C1D0.png,215,plastic,plastic,1,0.9989304,masoutis sunflower seed bread sticks 400g,0.00034,0.000158,0.000351,0.00022,0.99893
+1019,MMoRWaD/color_img/color_img/1020ic_M05H99T0L0C1D1.png,215,plastic,plastic,1,0.99897254,masoutis sunflower seed bread sticks 400g,0.000392,9.6e-05,0.00021,0.00033,0.998973
+1020,MMoRWaD/color_img/color_img/1021ic_M05H99T0L0C0D1.png,215,plastic,plastic,1,0.9990214,masoutis sunflower seed bread sticks 400g,0.000386,0.000194,0.000287,0.000112,0.999021
+1025,MMoRWaD/color_img/color_img/1026ic_M01H30T1L1C0D0.png,217,plastic,plastic,1,0.99940836,vikos water bottle 1l,0.000149,0.000166,0.00021,6.7e-05,0.999408
+1026,MMoRWaD/color_img/color_img/1027ic_M01H30T0L1C0D0.png,217,plastic,plastic,1,0.9992549,vikos water bottle 1l,0.000188,0.000253,0.00023,7.4e-05,0.999255
+1027,MMoRWaD/color_img/color_img/1028ic_M01H30T0L0C0D0.png,217,plastic,plastic,1,0.99938095,vikos water bottle 1l,0.000234,0.000153,0.000163,6.8e-05,0.999381
+1028,MMoRWaD/color_img/color_img/1029ic_M01H30T1L0C0D0.png,217,plastic,plastic,1,0.9985482,vikos water bottle 1l,0.000374,0.000616,0.000357,0.000105,0.998548
+1029,MMoRWaD/color_img/color_img/1030ic_M01H30T1L0C1D0.png,217,plastic,plastic,1,0.99941766,vikos water bottle 1l,0.000174,0.000153,0.000191,6.4e-05,0.999418
+1030,MMoRWaD/color_img/color_img/1031ic_M01H30T1L1C1D0.png,217,plastic,plastic,1,0.9992083,vikos water bottle 1l,0.000278,0.000223,0.00021,8.1e-05,0.999208
+1031,MMoRWaD/color_img/color_img/1032ic_M01H30T1L1C1D1.png,217,plastic,plastic,1,0.9994941,vikos water bottle 1l,0.000174,0.000116,0.000156,6e-05,0.999494
+1032,MMoRWaD/color_img/color_img/1033ic_M01H30T1L0C1D1.png,217,plastic,plastic,1,0.9990761,vikos water bottle 1l,0.000261,0.0003,0.000274,8.9e-05,0.999076
+1033,MMoRWaD/color_img/color_img/1034ic_M01H30T0L0C0D1.png,217,plastic,plastic,1,0.99860966,vikos water bottle 1l,0.000261,0.000626,0.00041,9.3e-05,0.99861
+1034,MMoRWaD/color_img/color_img/1035ic_M01H30T1L0C0D1.png,217,plastic,plastic,1,0.99946636,vikos water bottle 1l,0.000156,0.000121,0.000197,5.9e-05,0.999466
+1035,MMoRWaD/color_img/color_img/1036ic_M01H30T1L1C0D1.png,217,plastic,plastic,1,0.99949956,vikos water bottle 1l,0.000171,9e-05,0.000174,6.5e-05,0.9995
+1036,MMoRWaD/color_img/color_img/1037ic_M01H30T0L1C0D1.png,217,plastic,plastic,1,0.99915826,vikos water bottle 1l,0.000296,0.0002,0.000261,8.5e-05,0.999158
+1050,MMoRWaD/color_img/color_img/1051ic_M02H21T0L0C0D0.png,220,plastic,plastic,1,0.99925655,theoni water bottle cap 1.5l,0.000257,0.000146,0.000278,6.2e-05,0.999257
+1064,MMoRWaD/color_img/color_img/1065ic_M01H00T1L1C0D0.png,223,plastic,plastic,1,0.9992157,avra water bottle 1l,0.000305,0.00021,0.000203,6.6e-05,0.999216
+1065,MMoRWaD/color_img/color_img/1066ic_M01H00T1L1C0D0.png,223,plastic,plastic,1,0.99935776,avra water bottle 1l,0.000216,0.000138,0.00021,7.8e-05,0.999358
+1066,MMoRWaD/color_img/color_img/1067ic_M01H00T1L0C0D0.png,223,plastic,plastic,1,0.9993469,avra water bottle 1l,0.000261,0.000125,0.000207,6e-05,0.999347
+1067,MMoRWaD/color_img/color_img/1068ic_M01H00T1L0C0D0.png,223,plastic,plastic,1,0.99949956,avra water bottle 1l,0.000188,0.000101,0.000163,4.8e-05,0.9995
+1068,MMoRWaD/color_img/color_img/1069ic_M01H00T0L1C0D0.png,223,plastic,plastic,1,0.99951696,avra water bottle 1l,0.000179,0.000107,0.000151,4.5e-05,0.999517
+1069,MMoRWaD/color_img/color_img/1070ic_M01H00T0L0C0D0.png,223,plastic,plastic,1,0.9994349,avra water bottle 1l,0.00022,0.000133,0.000149,6.3e-05,0.999435
+1070,MMoRWaD/color_img/color_img/1071ic_M01H00T1L0C1D0.png,223,plastic,plastic,1,0.99952674,avra water bottle 1l,0.000151,0.000111,0.000163,4.8e-05,0.999527
+1071,MMoRWaD/color_img/color_img/1072ic_M01H00T1L1C1D0.png,223,plastic,plastic,1,0.99947125,avra water bottle 1l,0.000156,0.000127,0.000194,5.1e-05,0.999471
+1072,MMoRWaD/color_img/color_img/1073ic_M01H00T1L1C1D1.png,223,plastic,plastic,1,0.9993861,avra water bottle 1l,0.000194,0.000163,0.000203,5.3e-05,0.999386
+1073,MMoRWaD/color_img/color_img/1074ic_M01H00T1L0C1D1.png,223,plastic,plastic,1,0.99944216,avra water bottle 1l,0.000191,0.000121,0.000197,4.8e-05,0.999442
+1074,MMoRWaD/color_img/color_img/1075ic_M01H00T0L0C0D1.png,223,plastic,plastic,1,0.9994253,avra water bottle 1l,0.000153,0.000107,0.000253,6.1e-05,0.999425
+1075,MMoRWaD/color_img/color_img/1076ic_M01H00T1L0C0D1.png,223,plastic,plastic,1,0.99924845,avra water bottle 1l,0.000357,0.000153,0.000188,5.3e-05,0.999248
+1076,MMoRWaD/color_img/color_img/1077ic_M01H00T1L1C0D1.png,223,plastic,plastic,1,0.99939656,avra water bottle 1l,0.000241,0.000105,0.000207,5e-05,0.999397
+1077,MMoRWaD/color_img/color_img/1078ic_M01H00T0L1C0D1.png,223,plastic,plastic,1,0.99941254,avra water bottle 1l,0.00023,0.000116,0.000188,5.3e-05,0.999413
+1098,MMoRWaD/color_img/color_img/1099ic_M02H40T0L0C0D0.png,228,plastic,plastic,1,0.99944013,lidl solevita orange juice cap 1l,0.000216,0.000114,0.000179,5e-05,0.99944
+1109,MMoRWaD/color_img/color_img/1110ic_M02H21T0L0C0D0.png,230,plastic,plastic,1,0.99944896,ariston goat ayran 1.5% cap 0.33l,0.000182,0.000123,0.000197,4.8e-05,0.999449
+1122,MMoRWaD/color_img/color_img/1123ic_M05H02T0L0C0D0.png,232,plastic,plastic,1,0.998755,nivea rinfrescante cap 0.2l,0.000588,0.000191,0.000362,0.000104,0.998755
+1141,MMoRWaD/color_img/color_img/1142ic_M02H30T1L1C0D0.png,237,plastic,plastic,1,0.99880695,klinex ultra blue 1.25l,0.000404,0.000296,0.000368,0.000125,0.998807
+1142,MMoRWaD/color_img/color_img/1143ic_M02H30T0L1C0D0.png,237,plastic,plastic,1,0.99888057,klinex ultra blue 1.25l,0.000305,0.000253,0.00043,0.000131,0.998881
+1143,MMoRWaD/color_img/color_img/1144ic_M02H30T0L1C0D1.png,237,plastic,plastic,1,0.99867755,klinex ultra blue 1.25l,0.000296,0.000362,0.000552,0.000112,0.998678
+1144,MMoRWaD/color_img/color_img/1145ic_M02H30T1L1C0D1.png,237,plastic,plastic,1,0.9990251,klinex ultra blue 1.25l,0.000305,0.00021,0.000351,0.000109,0.999025
+1145,MMoRWaD/color_img/color_img/1146ic_M02H30T1L1C1D0.png,237,plastic,plastic,1,0.9976215,klinex ultra blue 1.25l,0.000655,0.000687,0.000803,0.000234,0.997622
+1146,MMoRWaD/color_img/color_img/1147ic_M02H30T1L1C1D1.png,237,plastic,plastic,1,0.9993273,klinex ultra blue 1.25l,0.000223,0.000144,0.000227,7.8e-05,0.999327
+1147,MMoRWaD/color_img/color_img/1148ic_M02H30T1L0C1D1.png,237,plastic,plastic,1,0.9991716,klinex ultra blue 1.25l,0.000253,0.000197,0.000282,9.6e-05,0.999172
+1148,MMoRWaD/color_img/color_img/1149ic_M02H30T1L0C1D0.png,237,plastic,plastic,1,0.99924576,klinex ultra blue 1.25l,0.000234,0.000182,0.000249,8.9e-05,0.999246
+1149,MMoRWaD/color_img/color_img/1150ic_M02H30T0L0C0D0.png,237,plastic,plastic,1,0.99926215,klinex ultra blue 1.25l,0.000249,0.000194,0.000223,7.1e-05,0.999262
+1150,MMoRWaD/color_img/color_img/1151ic_M02H30T1L0C0D0.png,237,plastic,plastic,1,0.9994141,klinex ultra blue 1.25l,0.000188,0.00014,0.000203,5.5e-05,0.999414
+1151,MMoRWaD/color_img/color_img/1152ic_M02H30T1L0C0D1.png,237,plastic,plastic,1,0.999413,klinex ultra blue 1.25l,0.0002,0.000123,0.000203,6e-05,0.999413
+1152,MMoRWaD/color_img/color_img/1153ic_M02H30T0L0C0D1.png,237,plastic,plastic,1,0.99891627,klinex ultra blue 1.25l,0.000374,0.000282,0.000346,8.2e-05,0.998916
+1192,MMoRWaD/color_img/color_img/1193ic_M02H40T1L1C0D0.png,244,plastic,plastic,1,0.9994918,sym ultra chloro lemon 1.25l,0.000174,0.000106,0.000169,6e-05,0.999492
+1193,MMoRWaD/color_img/color_img/1194ic_M02H40T0L1C0D0.png,244,plastic,plastic,1,0.9985619,sym ultra chloro lemon 1.25l,0.000458,0.000398,0.000495,8.7e-05,0.998562
+1194,MMoRWaD/color_img/color_img/1195ic_M02H40T0L1C0D1.png,244,plastic,plastic,1,0.9991829,sym ultra chloro lemon 1.25l,0.00043,0.000125,0.000179,8.2e-05,0.999183
+1195,MMoRWaD/color_img/color_img/1196ic_M02H40T1L1C0D1.png,244,plastic,plastic,1,0.99896634,sym ultra chloro lemon 1.25l,0.000392,0.000203,0.000351,8.7e-05,0.998966
+1196,MMoRWaD/color_img/color_img/1197ic_M02H40T1L1C1D1.png,244,plastic,plastic,1,0.9988212,sym ultra chloro lemon 1.25l,0.00043,0.000437,0.000241,7e-05,0.998821
+1197,MMoRWaD/color_img/color_img/1198ic_M02H40T1L1C1D0.png,244,plastic,plastic,1,0.99874026,sym ultra chloro lemon 1.25l,0.000588,0.000261,0.000315,9.6e-05,0.99874
+1198,MMoRWaD/color_img/color_img/1199ic_M02H40T1L0C1D0.png,244,plastic,plastic,1,0.999335,sym ultra chloro lemon 1.25l,0.000238,0.000118,0.000241,6.8e-05,0.999335
+1199,MMoRWaD/color_img/color_img/1200ic_M02H40T1L0C1D1.png,244,plastic,plastic,1,0.9993789,sym ultra chloro lemon 1.25l,0.000216,0.000131,0.000213,6e-05,0.999379
+1200,MMoRWaD/color_img/color_img/1201ic_M02H40T1L0C0D0.png,244,plastic,plastic,1,0.9993375,sym ultra chloro lemon 1.25l,0.000265,0.000142,0.000197,5.8e-05,0.999338
+1201,MMoRWaD/color_img/color_img/1202ic_M02H40T0L0C0D0.png,244,plastic,plastic,1,0.9990983,sym ultra chloro lemon 1.25l,0.000351,0.000223,0.000257,7e-05,0.999098
+1202,MMoRWaD/color_img/color_img/1203ic_M02H40T0L0C0D1.png,244,plastic,plastic,1,0.9992125,sym ultra chloro lemon 1.25l,0.00033,0.000179,0.000223,5.5e-05,0.999212
+1203,MMoRWaD/color_img/color_img/1204ic_M02H40T1L0C0D1.png,244,plastic,plastic,1,0.9994392,sym ultra chloro lemon 1.25l,0.000261,9.3e-05,0.000153,5.3e-05,0.999439
+1213,MMoRWaD/color_img/color_img/1214ic_M01H00T1L1C0D0.png,247,plastic,plastic,1,0.9991999,endless ultra 2l,0.000305,0.000197,0.000213,8.5e-05,0.9992
+1214,MMoRWaD/color_img/color_img/1215ic_M01H00T0L1C0D0.png,247,plastic,plastic,1,0.99904996,endless ultra 2l,0.000261,0.000315,0.000287,8.7e-05,0.99905
+1215,MMoRWaD/color_img/color_img/1216ic_M01H00T0L1C0D1.png,247,plastic,plastic,1,0.9995314,endless ultra 2l,0.000111,8.7e-05,0.000191,8e-05,0.999531
+1216,MMoRWaD/color_img/color_img/1217ic_M01H00T1L1C0D1.png,247,plastic,plastic,1,0.99936825,endless ultra 2l,0.000245,0.000125,0.000191,7e-05,0.999368
+1217,MMoRWaD/color_img/color_img/1218ic_M01H00T1L1C1D1.png,247,plastic,plastic,1,0.9994455,endless ultra 2l,0.0002,0.000112,0.000174,6.8e-05,0.999446
+1260,MMoRWaD/color_img/color_img/1261ic_M05H99T0L0C0D0.png,257,plastic,plastic,1,0.9993375,misko risoni large 500g,0.000177,0.000101,0.000227,0.000158,0.999338
+1261,MMoRWaD/color_img/color_img/1262ic_M05H99T0L0C0D1.png,257,plastic,plastic,1,0.9983779,misko risoni large 500g,0.000417,8.5e-05,0.000245,0.000876,0.998378
+1264,MMoRWaD/color_img/color_img/1265ic_M05H99T0L0C0D0.png,259,plastic,plastic,1,0.99938726,mevgal strained yogurt 2% 200g,0.000188,8e-05,0.000278,6.7e-05,0.999387
+1265,MMoRWaD/color_img/color_img/1266ic_M05H99T0L0C0D1.png,259,plastic,plastic,1,0.99941313,mevgal strained yogurt 2% 200g,0.000149,9e-05,0.000287,6.1e-05,0.999413
+1269,MMoRWaD/color_img/color_img/1270ic_M01H00T0L0C0D0.png,261,plastic,plastic,1,0.9994456,biscuit holder,0.000144,0.000151,0.000194,6.5e-05,0.999446
+1270,MMoRWaD/color_img/color_img/1271ic_M01H00T0L0C0D1.png,261,plastic,plastic,1,0.9995241,biscuit holder,0.000114,0.000104,0.000207,5.1e-05,0.999524
+1282,MMoRWaD/color_img/color_img/1283ic_M07H99T0L0C0D0.png,265,plastic,plastic,1,0.99939847,lidl potato gnocchi 500g,0.000151,9.3e-05,0.000213,0.000144,0.999398
+1283,MMoRWaD/color_img/color_img/1284ic_M07H99T0L0C1D0.png,265,plastic,plastic,1,0.9992149,lidl potato gnocchi 500g,0.000174,0.000116,0.000282,0.000213,0.999215
+1284,MMoRWaD/color_img/color_img/1285ic_M07H99T0L0C1D1.png,265,plastic,plastic,1,0.9991779,lidl potato gnocchi 500g,0.000179,9.5e-05,0.000335,0.000213,0.999178
+1285,MMoRWaD/color_img/color_img/1286ic_M07H99T0L0C0D1.png,265,plastic,plastic,1,0.9991567,lidl potato gnocchi 500g,0.000197,0.000105,0.00043,0.000111,0.999157
+1307,MMoRWaD/color_img/color_img/1308ic_M41H99T0L0C0D0.png,273,metal,metal,1,0.9959163,schweppes orangeade 0.33l,0.000416,0.000534,0.995916,0.000629,0.002505
+1308,MMoRWaD/color_img/color_img/1309ic_M41H99T0L0C0D1.png,273,metal,metal,1,0.99697256,schweppes orangeade 0.33l,0.000526,0.00061,0.996973,0.000407,0.001484
+1341,MMoRWaD/color_img/color_img/1342ic_M41H99T0L0C0D0.png,285,metal,metal,1,0.6113749,trata anchovies in olive lid 100g,0.019962,0.002171,0.611375,0.001424,0.365069
+1348,MMoRWaD/color_img/color_img/1349ic_M41H99T0L0C0D0.png,288,metal,plastic,0,0.99924624,activia yogurt lid,0.00043,7.1e-05,0.000188,6.4e-05,0.999246
+1349,MMoRWaD/color_img/color_img/1350ic_M41H99T0L0C0D1.png,288,metal,plastic,0,0.99765366,activia yogurt lid,0.000676,0.000121,0.001477,7.2e-05,0.997654
+1350,MMoRWaD/color_img/color_img/1351ic_M41H99T0L0C0D1.png,285,metal,plastic,0,0.6327074,trata anchovies in olive lid 100g,0.003704,0.000654,0.360506,0.002429,0.632707
+1353,MMoRWaD/color_img/color_img/1354ic_M40H99T1L0C0D0.png,290,metal,plastic,0,0.99630105,nescafe classic 50g,0.000416,0.000719,0.002394,0.000171,0.996301
+1354,MMoRWaD/color_img/color_img/1355ic_M40H99T0L0C0D0.png,290,metal,metal,1,0.9944772,nescafe classic 50g,0.000752,0.000609,0.994477,0.000595,0.003567
+1355,MMoRWaD/color_img/color_img/1356ic_M40H99T1L0C1D0.png,290,metal,metal,1,0.98459953,nescafe classic 50g,0.001171,0.000792,0.9846,0.000699,0.012738
+1356,MMoRWaD/color_img/color_img/1357ic_M40H99T0L0C0D1.png,290,metal,metal,1,0.99703634,nescafe classic 50g,0.000645,0.000697,0.997036,0.000241,0.001381
+1368,MMoRWaD/color_img/color_img/1369ic_M40H99T1L0C0D0.png,294,metal,plastic,0,0.90374744,garden chickpeas 280g,0.002922,0.043139,0.049417,0.000774,0.903747
+1369,MMoRWaD/color_img/color_img/1370ic_M40H99T0L0C0D0.png,294,metal,metal,1,0.99696285,garden chickpeas 280g,0.000582,0.000635,0.996963,0.00063,0.00119
+1370,MMoRWaD/color_img/color_img/1371ic_M40H99T0L0C0D0.png,294,metal,metal,1,0.9241403,garden chickpeas 280g,0.005804,0.002255,0.92414,0.000856,0.066944
+1371,MMoRWaD/color_img/color_img/1372ic_M40H99T0L0C0D1.png,294,metal,metal,1,0.9959269,garden chickpeas 280g,0.000873,0.0011,0.995927,0.00029,0.00181
+1372,MMoRWaD/color_img/color_img/1373ic_M40H99T0L0C0D1.png,294,metal,metal,1,0.9906922,garden chickpeas 280g,0.001432,0.000548,0.990692,0.004049,0.003279
+1378,MMoRWaD/color_img/color_img/1379ic_M20H99T0L0C0D0.png,296,paper_cardboard,paper_cardboard,1,0.99577725,omo lavender 2.25kg,0.00182,0.000216,0.00084,0.995777,0.001347
+1379,MMoRWaD/color_img/color_img/1380ic_M20H99T0L0C0D0.png,296,paper_cardboard,paper_cardboard,1,0.85320807,omo lavender 2.25kg,0.004692,0.000597,0.007557,0.853208,0.133947
+1380,MMoRWaD/color_img/color_img/1381ic_M20H99T0L0C0D0.png,296,paper_cardboard,paper_cardboard,1,0.90640813,omo lavender 2.25kg,0.004132,0.001184,0.005919,0.906408,0.082356
+1381,MMoRWaD/color_img/color_img/1382ic_M20H99T0L0C0D1.png,296,paper_cardboard,paper_cardboard,1,0.995471,omo lavender 2.25kg,0.001078,0.000237,0.000959,0.995471,0.002256
+1382,MMoRWaD/color_img/color_img/1383ic_M20H99T0L0C0D1.png,296,paper_cardboard,plastic,0,0.9978415,omo lavender 2.25kg,0.000552,0.0002,0.000552,0.000855,0.997842
+1387,MMoRWaD/color_img/color_img/1388ic_M21H99T0L0C0D0.png,298,paper_cardboard,paper_cardboard,1,0.99766624,coffee island pods peru 52g,0.000797,0.000149,0.000592,0.997666,0.000797
+1388,MMoRWaD/color_img/color_img/1389ic_M21H99T0L0C1D0.png,298,paper_cardboard,paper_cardboard,1,0.9983045,coffee island pods peru 52g,0.00057,0.000158,0.000503,0.998304,0.000465
+1389,MMoRWaD/color_img/color_img/1390ic_M21H99T0L0C1D1.png,298,paper_cardboard,paper_cardboard,1,0.99552095,coffee island pods peru 52g,0.001037,0.000295,0.001241,0.995521,0.001907
+1390,MMoRWaD/color_img/color_img/1391ic_M21H99T0L0C0D1.png,298,paper_cardboard,paper_cardboard,1,0.99711704,coffee island pods peru 52g,0.000725,0.000256,0.001067,0.997117,0.000834
+1415,MMoRWaD/color_img/color_img/1416ic_M21H99T0L0C0D0.png,305,paper_cardboard,paper_cardboard,1,0.98598623,adidas shocks label,0.000972,0.000258,0.00135,0.985986,0.011434
+1416,MMoRWaD/color_img/color_img/1417ic_M21H99T0L0C0D0.png,305,paper_cardboard,paper_cardboard,1,0.91991323,adidas shocks label,0.000936,0.000361,0.002687,0.919913,0.076103
+1417,MMoRWaD/color_img/color_img/1418ic_M21H99T0L0C0D1.png,305,paper_cardboard,paper_cardboard,1,0.99745256,adidas shocks label,0.001043,0.000139,0.000531,0.997453,0.000835
+1444,MMoRWaD/color_img/color_img/1445ic_M20H99T0L0C0D0.png,313,paper_cardboard,paper_cardboard,1,0.99815035,softcare disposable syringes 100pcs,0.000362,0.000188,0.000839,0.99815,0.000461
+1445,MMoRWaD/color_img/color_img/1446ic_M20H99T0L0C1D0.png,313,paper_cardboard,paper_cardboard,1,0.9979602,softcare disposable syringes 100pcs,0.000385,0.000174,0.000655,0.99796,0.000825
+1446,MMoRWaD/color_img/color_img/1447ic_M20H99T0L0C1D1.png,313,paper_cardboard,paper_cardboard,1,0.99703,softcare disposable syringes 100pcs,0.000645,0.0003,0.001042,0.99703,0.000983
+1447,MMoRWaD/color_img/color_img/1448ic_M20H99T0L0C0D1.png,313,paper_cardboard,paper_cardboard,1,0.9973425,softcare disposable syringes 100pcs,0.00065,0.000216,0.000737,0.997342,0.001055
+1476,MMoRWaD/color_img/color_img/1477ic_M21H99T0L0C0D0.png,321,paper_cardboard,paper_cardboard,1,0.8449684,mpaxari loxandra 45g,0.004101,0.000591,0.005783,0.844968,0.144557
+1477,MMoRWaD/color_img/color_img/1478ic_M21H99T0L0C0D1.png,321,paper_cardboard,plastic,0,0.5517148,mpaxari loxandra 45g,0.004925,0.000709,0.012975,0.429676,0.551715
+1493,MMoRWaD/color_img/color_img/1494ic_M21H99T0L0C0D0.png,328,paper_cardboard,paper_cardboard,1,0.99123436,betadine 240ml,0.00398,0.000338,0.000575,0.991234,0.003873
+1494,MMoRWaD/color_img/color_img/1495ic_M21H99T0L0C1D0.png,328,paper_cardboard,paper_cardboard,1,0.9980307,betadine 240ml,0.000781,0.000144,0.000423,0.998031,0.000621
+1495,MMoRWaD/color_img/color_img/1496ic_M21H99T0L0C1D1.png,328,paper_cardboard,paper_cardboard,1,0.9979208,betadine 240ml,0.000671,0.000151,0.000661,0.997921,0.000597
+1496,MMoRWaD/color_img/color_img/1497ic_M21H99T0L0C0D1.png,328,paper_cardboard,paper_cardboard,1,0.9976943,betadine 240ml,0.000666,0.000194,0.000754,0.997694,0.000692
+1511,MMoRWaD/color_img/color_img/1512ic_M21H99T0L0C0D0.png,333,paper_cardboard,paper_cardboard,1,0.997738,viofer 300mg,0.000681,0.000179,0.000676,0.997738,0.000725
+1512,MMoRWaD/color_img/color_img/1513ic_M21H99T0L0C1D0.png,333,paper_cardboard,paper_cardboard,1,0.99756444,viofer 300mg,0.000666,0.000104,0.000822,0.997564,0.000845
+1513,MMoRWaD/color_img/color_img/1514ic_M21H99T0L0C1D1.png,333,paper_cardboard,paper_cardboard,1,0.99323505,viofer 300mg,0.000787,0.000252,0.001815,0.993235,0.003911
+1514,MMoRWaD/color_img/color_img/1515ic_M21H99T0L0C0D1.png,333,paper_cardboard,paper_cardboard,1,0.9968618,viofer 300mg,0.001708,0.000151,0.00063,0.996862,0.00065
+1524,MMoRWaD/color_img/color_img/1525ic_M21H99T0L0C0D0.png,337,paper_cardboard,paper_cardboard,1,0.9758741,sanitas membrane,0.003926,0.000395,0.004245,0.975874,0.015559
+1525,MMoRWaD/color_img/color_img/1526ic_M21H99T0L0C0D1.png,337,paper_cardboard,paper_cardboard,1,0.9965599,sanitas membrane,0.000691,0.000146,0.00061,0.99656,0.001993
+1534,MMoRWaD/color_img/color_img/1535ic_M22H99T0L0C0D0.png,342,paper_cardboard,paper_cardboard,1,0.98201305,vicko flyer,0.000953,0.000351,0.003053,0.982013,0.01363
+1535,MMoRWaD/color_img/color_img/1536ic_M22H99T0L0C0D1.png,342,paper_cardboard,composite,0,0.7696961,vicko flyer,0.769696,0.000639,0.001396,0.227522,0.000747
+1585,MMoRWaD/color_img/color_img/1586ic_M84H99T1L0C0D0.png,353,composite,composite,1,0.9913248,lidl eviva apple orange peach 1l,0.991325,0.002907,0.000704,0.002345,0.00272
+1586,MMoRWaD/color_img/color_img/1587ic_M84H99T1L0C0D0.png,353,composite,composite,1,0.9954442,lidl eviva apple orange peach 1l,0.995444,0.001434,0.000873,0.001363,0.000887
+1587,MMoRWaD/color_img/color_img/1588ic_M84H99T0L0C0D0.png,353,composite,composite,1,0.99284333,lidl eviva apple orange peach 1l,0.992843,0.00147,0.000878,0.003875,0.000934
+1588,MMoRWaD/color_img/color_img/1589ic_M84H99T1L0C1D0.png,353,composite,composite,1,0.9816487,lidl eviva apple orange peach 1l,0.981649,0.000854,0.000397,0.016628,0.000472
+1589,MMoRWaD/color_img/color_img/1590ic_M84H99T1L0C1D1.png,353,composite,composite,1,0.99245644,lidl eviva apple orange peach 1l,0.992456,0.001402,0.00083,0.004567,0.000744
+1590,MMoRWaD/color_img/color_img/1591ic_M84H99T0L0C0D1.png,353,composite,composite,1,0.9736685,lidl eviva apple orange peach 1l,0.973668,0.000874,0.00067,0.023997,0.00079
+1591,MMoRWaD/color_img/color_img/1592ic_M84H99T1L0C0D1.png,353,composite,composite,1,0.9915883,lidl eviva apple orange peach 1l,0.991588,0.001207,0.000704,0.001899,0.004601
+1599,MMoRWaD/color_img/color_img/1600ic_M05H01T0L0C0D0.png,355,plastic,plastic,1,0.9992243,sangria don simon cap 1l,0.00038,0.00014,0.000174,8.2e-05,0.999224
+1620,MMoRWaD/color_img/color_img/1621ic_M02H02T0L0C0D0.png,360,plastic,plastic,1,0.9988475,lidl eviva orange juice cap 1l,0.000597,0.000203,0.000241,0.00011,0.998848
+1642,MMoRWaD/color_img/color_img/1643ic_M41H99T0L0C0D0.png,367,metal,metal,1,0.9947173,tuborg pineapple lime 0.33l,0.000442,0.000782,0.994717,0.000202,0.003856
+1643,MMoRWaD/color_img/color_img/1644ic_M41H99T0L0C0D1.png,367,metal,metal,1,0.9973218,tuborg pineapple lime 0.33l,0.000365,0.000719,0.997322,0.000284,0.00131
+1644,MMoRWaD/color_img/color_img/1645ic_M41H99T0L0C0D1.png,367,metal,metal,1,0.99442613,tuborg pineapple lime 0.33l,0.000497,0.000669,0.994426,0.000215,0.004193
+1663,MMoRWaD/color_img/color_img/1664ic_M02H04T0L0C0D0.png,372,plastic,plastic,1,0.9992286,sprite zero sugar lemon-lime cap 0.5l,0.000182,0.000197,0.000315,7.7e-05,0.999229
+1845,MMoRWaD/color_img/color_img/1846ic_M02H02T1L1C0D0.png,408,plastic,plastic,1,0.998412,nivea orange and bamboo milk body wash 0.75l,0.000495,0.00021,0.000588,0.000296,0.998412
+1846,MMoRWaD/color_img/color_img/1847ic_M02H02T0L1C0D0.png,408,plastic,plastic,1,0.99940825,nivea orange and bamboo milk body wash 0.75l,0.00023,0.000101,0.000188,7.3e-05,0.999408
+1847,MMoRWaD/color_img/color_img/1848ic_M02H02T1L1C1D0.png,408,plastic,plastic,1,0.9993716,nivea orange and bamboo milk body wash 0.75l,0.00021,0.000129,0.00021,8e-05,0.999372
+1848,MMoRWaD/color_img/color_img/1849ic_M02H02T1L1C1D1.png,408,plastic,plastic,1,0.99945325,nivea orange and bamboo milk body wash 0.75l,0.00021,0.000101,0.000166,7e-05,0.999453
+1849,MMoRWaD/color_img/color_img/1850ic_M02H02T1L1C0D1.png,408,plastic,plastic,1,0.99945587,nivea orange and bamboo milk body wash 0.75l,0.000191,0.000133,0.000163,5.6e-05,0.999456
+1850,MMoRWaD/color_img/color_img/1851ic_M02H02T0L1C0D1.png,408,plastic,plastic,1,0.99956924,nivea orange and bamboo milk body wash 0.75l,0.000154,8.2e-05,0.000142,5.3e-05,0.999569
+1851,MMoRWaD/color_img/color_img/1852ic_M02H02T0L0C0D0.png,408,plastic,plastic,1,0.9994025,nivea orange and bamboo milk body wash 0.75l,0.000207,0.00014,0.000174,7.7e-05,0.999402
+1852,MMoRWaD/color_img/color_img/1853ic_M02H02T1L0C0D0.png,408,plastic,plastic,1,0.99951494,nivea orange and bamboo milk body wash 0.75l,0.000188,0.000101,0.00014,5.6e-05,0.999515
+1853,MMoRWaD/color_img/color_img/1854ic_M02H02T1L0C1D0.png,408,plastic,plastic,1,0.9995665,nivea orange and bamboo milk body wash 0.75l,0.000133,9.2e-05,0.000146,6.2e-05,0.999566
+1854,MMoRWaD/color_img/color_img/1855ic_M02H02T1L0C1D1.png,408,plastic,plastic,1,0.9994717,nivea orange and bamboo milk body wash 0.75l,0.000158,0.000107,0.000177,8.6e-05,0.999472
+1855,MMoRWaD/color_img/color_img/1856ic_M02H02T0L0C0D1.png,408,plastic,plastic,1,0.9994873,nivea orange and bamboo milk body wash 0.75l,0.000213,0.000121,0.000123,5.5e-05,0.999487
+1856,MMoRWaD/color_img/color_img/1857ic_M02H02T1L0C0D1.png,408,plastic,plastic,1,0.99961734,nivea orange and bamboo milk body wash 0.75l,0.000121,7.3e-05,0.000131,5.7e-05,0.999617
+1886,MMoRWaD/color_img/color_img/1887ic_M01H00T1L1C0D0.png,413,plastic,plastic,1,0.9993274,olympos ice tea lemon zero sugar 0.5l,0.000171,0.000305,0.00014,5.6e-05,0.999327
+1887,MMoRWaD/color_img/color_img/1888ic_M01H00T1L1C0D0.png,413,plastic,plastic,1,0.9993088,olympos ice tea lemon zero sugar 0.5l,0.000341,0.000144,0.000153,5.3e-05,0.999309
+1888,MMoRWaD/color_img/color_img/1889ic_M01H00T1L0C0D0.png,413,plastic,plastic,1,0.99927944,olympos ice tea lemon zero sugar 0.5l,0.000278,0.000144,0.00023,6.8e-05,0.999279
+1889,MMoRWaD/color_img/color_img/1890ic_M01H00T1L0C0D0.png,413,plastic,plastic,1,0.99929214,olympos ice tea lemon zero sugar 0.5l,0.00033,0.000135,0.000182,6e-05,0.999292
+1890,MMoRWaD/color_img/color_img/1891ic_M01H00T0L0C0D0.png,413,plastic,plastic,1,0.9994723,olympos ice tea lemon zero sugar 0.5l,0.00021,0.000107,0.000156,5.5e-05,0.999472
+1891,MMoRWaD/color_img/color_img/1892ic_M01H00T0L1C0D0.png,413,plastic,plastic,1,0.99955803,olympos ice tea lemon zero sugar 0.5l,0.000185,8.3e-05,0.000129,4.4e-05,0.999558
+1892,MMoRWaD/color_img/color_img/1893ic_M01H00T1L1C1D0.png,413,plastic,plastic,1,0.9995053,olympos ice tea lemon zero sugar 0.5l,0.000163,0.000127,0.000151,5.3e-05,0.999505
+1893,MMoRWaD/color_img/color_img/1894ic_M01H00T1L0C1D0.png,413,plastic,plastic,1,0.99942505,olympos ice tea lemon zero sugar 0.5l,0.000185,0.000138,0.000185,6.7e-05,0.999425
+1894,MMoRWaD/color_img/color_img/1895ic_M01H00T1L0C1D1.png,413,plastic,plastic,1,0.99958545,olympos ice tea lemon zero sugar 0.5l,0.000125,8.5e-05,0.000149,5.6e-05,0.999585
+1895,MMoRWaD/color_img/color_img/1896ic_M01H00T1L1C1D1.png,413,plastic,plastic,1,0.9995158,olympos ice tea lemon zero sugar 0.5l,0.000151,9.6e-05,0.000182,5.5e-05,0.999516
+1896,MMoRWaD/color_img/color_img/1897ic_M01H00T0L1C0D1.png,413,plastic,plastic,1,0.99938214,olympos ice tea lemon zero sugar 0.5l,0.000253,0.000118,0.000185,6.2e-05,0.999382
+1897,MMoRWaD/color_img/color_img/1898ic_M01H00T1L1C0D1.png,413,plastic,plastic,1,0.99959785,olympos ice tea lemon zero sugar 0.5l,0.000114,8.5e-05,0.000151,5.2e-05,0.999598
+1898,MMoRWaD/color_img/color_img/1899ic_M01H00T1L0C0D1.png,413,plastic,plastic,1,0.99960274,olympos ice tea lemon zero sugar 0.5l,0.000118,0.000106,0.000127,4.7e-05,0.999603
+1899,MMoRWaD/color_img/color_img/1900ic_M01H00T0L0C0D1.png,413,plastic,plastic,1,0.9995732,olympos ice tea lemon zero sugar 0.5l,0.000151,8.6e-05,0.000131,5.8e-05,0.999573
+1900,MMoRWaD/color_img/color_img/1901ic_M02H04T0L0C0D0.png,414,plastic,plastic,1,0.9993587,olympos ice tea lemon zero sugar cap 0.5l,0.000188,0.000112,0.000227,0.000114,0.999359
+2006,MMoRWaD/color_img/color_img/2007ic_M05H01T0L0C0D0.png,430,plastic,plastic,1,0.9992204,omo levanter liquid laundry detergent cap 2.25l,0.000417,0.000135,0.000153,7.4e-05,0.99922
+2021,MMoRWaD/color_img/color_img/2022ic_M05H99T0L0C0D0.png,434,plastic,plastic,1,0.9994221,lidl noma small lentils 500g,0.000129,7.1e-05,0.000216,0.000161,0.999422
+2022,MMoRWaD/color_img/color_img/2023ic_M05H99T0L0C1D0.png,434,plastic,plastic,1,0.99613756,lidl noma small lentils 500g,0.000586,0.000135,0.000429,0.002712,0.996138
+2023,MMoRWaD/color_img/color_img/2024ic_M05H99T0L0C1D1.png,434,plastic,paper_cardboard,0,0.5161947,lidl noma small lentils 500g,0.003118,0.000577,0.002709,0.516195,0.477402
+2024,MMoRWaD/color_img/color_img/2025ic_M05H99T0L0C0D1.png,434,plastic,plastic,1,0.9981742,lidl noma small lentils 500g,0.000261,8.7e-05,0.00043,0.001048,0.998174
+2033,MMoRWaD/color_img/color_img/2034ic_M04H99T0L0C0D0.png,437,plastic,plastic,1,0.9975044,gama chamomile handkercheifs 10pcs,0.001726,0.000131,0.000397,0.000241,0.997504
+2034,MMoRWaD/color_img/color_img/2035ic_M04H99T0L0C0D1.png,437,plastic,plastic,1,0.9994448,gama chamomile handkercheifs 10pcs,0.000249,8e-05,0.000185,4.1e-05,0.999445
+2045,MMoRWaD/color_img/color_img/2046ic_M07H99T1L0C0D0.png,441,plastic,plastic,1,0.9994893,forever aloe moisturizing lotion 0.118l,0.000144,7.6e-05,0.00023,6e-05,0.999489
+2046,MMoRWaD/color_img/color_img/2047ic_M07H99T1L0C0D0.png,441,plastic,plastic,1,0.99896276,forever aloe moisturizing lotion 0.118l,0.000362,0.000138,0.00043,0.000107,0.998963
+2047,MMoRWaD/color_img/color_img/2048ic_M07H99T0L0C0D0.png,441,plastic,plastic,1,0.9988335,forever aloe moisturizing lotion 0.118l,0.000535,0.000158,0.000374,9.9e-05,0.998834
+2048,MMoRWaD/color_img/color_img/2049ic_M07H99T1L0C1D0.png,441,plastic,plastic,1,0.9981822,forever aloe moisturizing lotion 0.118l,0.000731,0.000216,0.000597,0.000273,0.998182
+2049,MMoRWaD/color_img/color_img/2050ic_M07H99T1L0C1D1.png,441,plastic,plastic,1,0.9994747,forever aloe moisturizing lotion 0.118l,0.000171,9.9e-05,0.000191,6.4e-05,0.999475
+2050,MMoRWaD/color_img/color_img/2051ic_M07H99T1L0C0D1.png,441,plastic,plastic,1,0.984213,forever aloe moisturizing lotion 0.118l,0.012487,0.000278,0.000544,0.002478,0.984213
+2051,MMoRWaD/color_img/color_img/2052ic_M07H99T0L0C0D1.png,441,plastic,plastic,1,0.99108726,forever aloe moisturizing lotion 0.118l,0.008,0.000359,0.000427,0.000126,0.991087
+2052,MMoRWaD/color_img/color_img/2053ic_M05H02T0L0C0D0.png,442,plastic,plastic,1,0.99933124,forever aloe moisturizing lotion cap 0.118l,0.000346,0.000123,0.000138,6.2e-05,0.999331
+2053,MMoRWaD/color_img/color_img/2054ic_M05H02T0L0C0D0.png,442,plastic,plastic,1,0.99883956,forever aloe moisturizing lotion cap 0.118l,0.000636,0.000182,0.000227,0.000116,0.99884
+2054,MMoRWaD/color_img/color_img/2055ic_M01H00T1L1C0D0.png,443,plastic,plastic,1,0.99937797,olympos 9 fruit juice 0.5l,0.000257,0.000135,0.000171,5.8e-05,0.999378
+2055,MMoRWaD/color_img/color_img/2056ic_M01H00T1L1C0D0.png,443,plastic,plastic,1,0.9992231,olympos 9 fruit juice 0.5l,0.000257,0.000287,0.000177,5.6e-05,0.999223
+2056,MMoRWaD/color_img/color_img/2057ic_M01H00T1L0C0D0.png,443,plastic,plastic,1,0.9993507,olympos 9 fruit juice 0.5l,0.000257,0.000185,0.000149,5.8e-05,0.999351
+2057,MMoRWaD/color_img/color_img/2058ic_M01H00T1L0C0D0.png,443,plastic,plastic,1,0.9988238,olympos 9 fruit juice 0.5l,0.000278,0.000597,0.000216,8.5e-05,0.998824
+2058,MMoRWaD/color_img/color_img/2059ic_M01H00T0L0C0D0.png,443,plastic,plastic,1,0.9995709,olympos 9 fruit juice 0.5l,0.000129,9.3e-05,0.000158,4.8e-05,0.999571
+2059,MMoRWaD/color_img/color_img/2060ic_M01H00T0L1C0D0.png,443,plastic,plastic,1,0.99916744,olympos 9 fruit juice 0.5l,0.0003,0.000179,0.000287,6.6e-05,0.999167
+2060,MMoRWaD/color_img/color_img/2061ic_M01H00T1L1C1D0.png,443,plastic,plastic,1,0.9987778,olympos 9 fruit juice 0.5l,0.000335,0.000519,0.000291,7.7e-05,0.998778
+2061,MMoRWaD/color_img/color_img/2062ic_M01H00T1L0C1D0.png,443,plastic,plastic,1,0.9994912,olympos 9 fruit juice 0.5l,0.000144,0.000149,0.000166,5e-05,0.999491
+2062,MMoRWaD/color_img/color_img/2063ic_M01H00T1L0C1D1.png,443,plastic,plastic,1,0.9993955,olympos 9 fruit juice 0.5l,0.000216,0.000169,0.000153,6.6e-05,0.999396
+2063,MMoRWaD/color_img/color_img/2064ic_M01H00T1L1C1D1.png,443,plastic,plastic,1,0.99949074,olympos 9 fruit juice 0.5l,0.000149,0.000123,0.000197,4e-05,0.999491
+2064,MMoRWaD/color_img/color_img/2065ic_M01H00T0L1C0D1.png,443,plastic,plastic,1,0.9580786,olympos 9 fruit juice 0.5l,0.039084,0.000874,0.001632,0.000332,0.958079
+2065,MMoRWaD/color_img/color_img/2066ic_M01H00T1L1C0D1.png,443,plastic,plastic,1,0.99889165,olympos 9 fruit juice 0.5l,0.000626,0.0002,0.000216,6.6e-05,0.998892
+2066,MMoRWaD/color_img/color_img/2067ic_M01H00T1L0C0D1.png,443,plastic,plastic,1,0.99914026,olympos 9 fruit juice 0.5l,0.000437,0.000188,0.000169,6.6e-05,0.99914
+2067,MMoRWaD/color_img/color_img/2068ic_M01H00T0L0C0D1.png,443,plastic,plastic,1,0.9994205,olympos 9 fruit juice 0.5l,0.000257,0.000135,0.000135,5.1e-05,0.99942
+2069,MMoRWaD/color_img/color_img/2070ic_M07H99T0L0C0D0.png,445,plastic,plastic,1,0.9991277,elviart pitas with corn flour 8pcs,0.000125,0.00012,0.000404,0.000223,0.999128
+2070,MMoRWaD/color_img/color_img/2071ic_M07H99T0L0C1D0.png,445,plastic,plastic,1,0.9993279,elviart pitas with corn flour 8pcs,0.000146,0.000149,0.000241,0.000135,0.999328
+2071,MMoRWaD/color_img/color_img/2072ic_M07H99T0L0C0D0.png,445,plastic,plastic,1,0.9978715,elviart pitas with corn flour 8pcs,0.000197,0.000203,0.000569,0.001159,0.997872
+2072,MMoRWaD/color_img/color_img/2073ic_M07H99T0L0C1D1.png,445,plastic,plastic,1,0.9994567,elviart pitas with corn flour 8pcs,0.000169,8.6e-05,0.000191,9.8e-05,0.999457
+2073,MMoRWaD/color_img/color_img/2074ic_M07H99T0L0C0D1.png,445,plastic,plastic,1,0.99888116,elviart pitas with corn flour 8pcs,0.000206,9.9e-05,0.000616,0.000197,0.998881
+2085,MMoRWaD/color_img/color_img/2086ic_M05H99T0L0C0D0.png,449,plastic,plastic,1,0.9994646,melissa rigatone 500g,0.000149,0.000114,0.000182,9e-05,0.999465
+2086,MMoRWaD/color_img/color_img/2087ic_M05H99T0L0C1D0.png,449,plastic,plastic,1,0.9989342,melissa rigatone 500g,0.000213,9.6e-05,0.00032,0.000437,0.998934
+2087,MMoRWaD/color_img/color_img/2088ic_M05H99T0L0C1D1.png,449,plastic,plastic,1,0.9575792,melissa rigatone 500g,0.000846,0.000217,0.003347,0.03801,0.957579
+2088,MMoRWaD/color_img/color_img/2089ic_M05H99T0L0C0D1.png,449,plastic,plastic,1,0.99932027,melissa rigatone 500g,0.000163,8.6e-05,0.000325,0.000105,0.99932
+2126,MMoRWaD/color_img/color_img/2127ic_M05H99T0L0C0D0.png,460,plastic,plastic,1,0.9983724,krikri master red velvet and blueberries 78g,0.00033,0.000123,0.00032,0.000855,0.998372
+2127,MMoRWaD/color_img/color_img/2128ic_M05H99T0L0C0D1.png,460,plastic,plastic,1,0.9990239,krikri master red velvet and blueberries 78g,0.000593,8.1e-05,0.000203,9.9e-05,0.999024
+2128,MMoRWaD/color_img/color_img/2129ic_M05H99T0L0C0D0.png,461,plastic,plastic,1,0.99918896,lidl jean pierre croissants 5pcs,0.000177,0.000114,0.0003,0.00022,0.999189
+2129,MMoRWaD/color_img/color_img/2130ic_M05H99T0L0C1D0.png,461,plastic,plastic,1,0.99898475,lidl jean pierre croissants 5pcs,0.000163,0.000109,0.000278,0.000465,0.998985
+2130,MMoRWaD/color_img/color_img/2131ic_M05H99T0L0C0D1.png,461,plastic,plastic,1,0.8298188,lidl jean pierre croissants 5pcs,0.003725,0.000418,0.005171,0.160868,0.829819
+2157,MMoRWaD/color_img/color_img/2158ic_M04H99T0L0C0D0.png,471,plastic,plastic,1,0.9916421,katselis sandwich bread 6pcs,0.00036,0.000354,0.00177,0.005874,0.991642
+2158,MMoRWaD/color_img/color_img/2159ic_M04H99T0L0C0D1.png,471,plastic,plastic,1,0.9990256,katselis sandwich bread 6pcs,0.000135,7.2e-05,0.000404,0.000362,0.999026
+2162,MMoRWaD/color_img/color_img/2163ic_M05H99T0L0C0D0.png,473,plastic,plastic,1,0.9984295,agrino basmati rise 1kg,0.000213,0.000137,0.000404,0.000816,0.99843
+2163,MMoRWaD/color_img/color_img/2164ic_M05H99T0L0C1D0.png,473,plastic,plastic,1,0.99904484,agrino basmati rise 1kg,0.000278,9e-05,0.00023,0.000357,0.999045
+2164,MMoRWaD/color_img/color_img/2165ic_M05H99T0L0C1D1.png,473,plastic,plastic,1,0.9648424,agrino basmati rise 1kg,0.000664,0.000241,0.00175,0.032503,0.964842
+2165,MMoRWaD/color_img/color_img/2166ic_M05H99T0L0C0D1.png,473,plastic,plastic,1,0.9974956,agrino basmati rise 1kg,0.00041,0.000105,0.000655,0.001334,0.997496
+2202,MMoRWaD/color_img/color_img/2203ic_M01H00T1L1C0D0.png,480,plastic,plastic,1,0.9994325,life tsai uplift 0.5l,0.000129,0.000129,0.000234,7.5e-05,0.999432
+2203,MMoRWaD/color_img/color_img/2204ic_M01H00T0L1C0D0.png,480,plastic,plastic,1,0.9935988,life tsai uplift 0.5l,0.000576,0.004803,0.00092,0.000102,0.993599
+2204,MMoRWaD/color_img/color_img/2205ic_M01H00T1L1C1D0.png,480,plastic,plastic,1,0.9994294,life tsai uplift 0.5l,0.000125,0.000149,0.00023,6.6e-05,0.999429
+2205,MMoRWaD/color_img/color_img/2206ic_M01H00T1L1C1D1.png,480,plastic,plastic,1,0.9976501,life tsai uplift 0.5l,0.000286,0.000223,0.001132,0.000709,0.99765
+2206,MMoRWaD/color_img/color_img/2207ic_M01H00T0L1C0D1.png,480,plastic,plastic,1,0.99881566,life tsai uplift 0.5l,0.000465,0.000273,0.00038,6.6e-05,0.998816
+2207,MMoRWaD/color_img/color_img/2208ic_M01H00T1L1C0D1.png,480,plastic,plastic,1,0.9980221,life tsai uplift 0.5l,0.000588,0.001031,0.000282,7.7e-05,0.998022
+2208,MMoRWaD/color_img/color_img/2209ic_M01H00T0L0C0D0.png,480,plastic,plastic,1,0.9994848,life tsai uplift 0.5l,0.000182,0.00012,0.000156,5.7e-05,0.999485
+2209,MMoRWaD/color_img/color_img/2210ic_M01H00T1L0C0D0.png,480,plastic,plastic,1,0.99927396,life tsai uplift 0.5l,0.000241,0.000179,0.000227,7.8e-05,0.999274
+2210,MMoRWaD/color_img/color_img/2211ic_M01H00T1L0C1D0.png,480,plastic,plastic,1,0.99891853,life tsai uplift 0.5l,0.000291,0.000552,0.000161,7.7e-05,0.998919
+2211,MMoRWaD/color_img/color_img/2212ic_M01H00T1L0C1D1.png,480,plastic,plastic,1,0.99938774,life tsai uplift 0.5l,0.000151,0.000238,0.000163,6e-05,0.999388
+2212,MMoRWaD/color_img/color_img/2213ic_M01H00T0L0C0D1.png,480,plastic,plastic,1,0.999433,life tsai uplift 0.5l,0.000253,0.000118,0.000146,5e-05,0.999433
+2213,MMoRWaD/color_img/color_img/2214ic_M01H00T1L0C0D1.png,480,plastic,plastic,1,0.9995158,life tsai uplift 0.5l,0.000154,0.000144,0.00014,4.7e-05,0.999516
+2229,MMoRWaD/color_img/color_img/2230ic_M07H99T0L0C0D0.png,483,plastic,plastic,1,0.97401685,lidl alesto apricots dried and pitted 200g,0.023404,0.00053,0.000514,0.001535,0.974017
+2230,MMoRWaD/color_img/color_img/2231ic_M07H99T0L0C1D0.png,483,plastic,plastic,1,0.997391,lidl alesto apricots dried and pitted 200g,0.001511,0.000273,0.000314,0.00051,0.997391
+2231,MMoRWaD/color_img/color_img/2232ic_M07H99T0L0C1D1.png,483,plastic,plastic,1,0.9925964,lidl alesto apricots dried and pitted 200g,0.004931,0.000333,0.000448,0.001691,0.992596
+2232,MMoRWaD/color_img/color_img/2233ic_M07H99T0L0C0D1.png,483,plastic,plastic,1,0.9917476,lidl alesto apricots dried and pitted 200g,0.006302,0.000294,0.000566,0.001091,0.991748
+2298,MMoRWaD/color_img/color_img/2299ic_M06H02T0L0C0D0.png,495,plastic,plastic,1,0.99855,expanded polystyrene piece,0.000197,0.000102,0.000282,0.000869,0.99855
+2307,MMoRWaD/color_img/color_img/2308ic_M06H02T0L0C0D0.png,495,plastic,plastic,1,0.9994702,expanded polystyrene piece,0.000154,6.2e-05,0.000161,0.000154,0.99947
+2308,MMoRWaD/color_img/color_img/2309ic_M07H99T0L0C0D0.png,498,plastic,plastic,1,0.99924314,plastic padding bag small,0.000158,0.00012,0.000269,0.00021,0.999243
+2309,MMoRWaD/color_img/color_img/2310ic_M07H99T0L0C1D0.png,498,plastic,plastic,1,0.99945074,plastic padding bag small,0.000154,7.8e-05,0.000149,0.000169,0.999451
+2310,MMoRWaD/color_img/color_img/2311ic_M07H99T0L0C1D1.png,498,plastic,plastic,1,0.99717414,plastic padding bag small,0.000273,9.6e-05,0.000309,0.002147,0.997174
+2311,MMoRWaD/color_img/color_img/2312ic_M07H99T0L0C0D1.png,498,plastic,plastic,1,0.99700516,plastic padding bag small,0.000223,0.000112,0.00041,0.00225,0.997005
+2315,MMoRWaD/color_img/color_img/2316ic_M01H00T1L1C0D0.png,501,plastic,plastic,1,0.9982352,lidl eviva apple orange carrot 1l,0.000495,0.000932,0.000261,7.7e-05,0.998235
+2316,MMoRWaD/color_img/color_img/2317ic_M01H00T1L1C0D0.png,501,plastic,plastic,1,0.9994905,lidl eviva apple orange carrot 1l,0.000227,0.000106,0.000127,5e-05,0.99949
+2317,MMoRWaD/color_img/color_img/2318ic_M01H00T0L1C0D0.png,501,plastic,plastic,1,0.9995664,lidl eviva apple orange carrot 1l,0.000146,0.000116,0.000127,4.4e-05,0.999566
+2318,MMoRWaD/color_img/color_img/2319ic_M01H00T1L1C1D0.png,501,plastic,plastic,1,0.9991974,lidl eviva apple orange carrot 1l,0.00033,0.000265,0.000151,5.6e-05,0.999197
+2319,MMoRWaD/color_img/color_img/2320ic_M01H00T1L1C1D1.png,501,plastic,plastic,1,0.99953914,lidl eviva apple orange carrot 1l,0.000177,9.5e-05,0.000144,4.5e-05,0.999539
+2320,MMoRWaD/color_img/color_img/2321ic_M01H00T0L1C0D1.png,501,plastic,plastic,1,0.9994623,lidl eviva apple orange carrot 1l,0.000191,0.000154,0.000146,4.7e-05,0.999462
+2321,MMoRWaD/color_img/color_img/2322ic_M01H00T0L0C0D1.png,501,plastic,plastic,1,0.99945706,lidl eviva apple orange carrot 1l,0.000129,0.000109,0.000274,3.1e-05,0.999457
+2322,MMoRWaD/color_img/color_img/2323ic_M01H00T1L0C0D1.png,501,plastic,plastic,1,0.99955827,lidl eviva apple orange carrot 1l,0.000171,9.9e-05,0.000131,4e-05,0.999558
+2323,MMoRWaD/color_img/color_img/2324ic_M01H00T1L0C1D1.png,501,plastic,plastic,1,0.9995209,lidl eviva apple orange carrot 1l,0.000149,0.000118,0.000169,4.4e-05,0.999521
+2346,MMoRWaD/color_img/color_img/2347ic_M05H02T0L0C0D0.png,504,plastic,plastic,1,0.9995666,dove awakening ritual body lotion cap 0.25l,0.000144,9e-05,0.000144,5.5e-05,0.999567
+2347,MMoRWaD/color_img/color_img/2348ic_M05H02T0L0C0D0.png,504,plastic,plastic,1,0.99920183,dove awakening ritual body lotion cap 0.25l,0.000234,0.000116,0.000392,5.6e-05,0.999202
+2360,MMoRWaD/color_img/color_img/2361ic_M02H02T0L1C0D0.png,506,plastic,plastic,1,0.9995708,w5 grout cleaner 0.75l,0.000144,9.3e-05,0.000135,5.6e-05,0.999571
+2361,MMoRWaD/color_img/color_img/2362ic_M02H02T1L1C0D0.png,506,plastic,plastic,1,0.99926466,w5 grout cleaner 0.75l,0.000163,0.000138,0.000274,0.000161,0.999265
+2362,MMoRWaD/color_img/color_img/2363ic_M02H02T1L1C1D0.png,506,plastic,plastic,1,0.99962497,w5 grout cleaner 0.75l,0.000112,8.5e-05,0.000127,5.1e-05,0.999625
+2363,MMoRWaD/color_img/color_img/2364ic_M02H02T1L1C1D0.png,506,plastic,plastic,1,0.9993412,w5 grout cleaner 0.75l,0.000169,0.000151,0.000227,0.000112,0.999341
+2364,MMoRWaD/color_img/color_img/2365ic_M02H02T1L1C1D1.png,506,plastic,plastic,1,0.9995895,w5 grout cleaner 0.75l,0.000118,8.7e-05,0.000144,6.1e-05,0.99959
+2365,MMoRWaD/color_img/color_img/2366ic_M02H02T0L1C0D1.png,506,plastic,plastic,1,0.99951017,w5 grout cleaner 0.75l,0.00014,0.000151,0.000144,5.5e-05,0.99951
+2366,MMoRWaD/color_img/color_img/2367ic_M02H02T1L1C0D1.png,506,plastic,plastic,1,0.9992219,w5 grout cleaner 0.75l,0.000179,0.000156,0.000305,0.000138,0.999222
+2367,MMoRWaD/color_img/color_img/2368ic_M02H02T0L0C0D0.png,506,plastic,plastic,1,0.9994832,w5 grout cleaner 0.75l,0.000169,0.000163,0.000133,5.1e-05,0.999483
+2368,MMoRWaD/color_img/color_img/2369ic_M02H02T1L0C0D0.png,506,plastic,plastic,1,0.9991441,w5 grout cleaner 0.75l,0.000169,0.000163,0.000368,0.000156,0.999144
+2369,MMoRWaD/color_img/color_img/2370ic_M02H02T1L0C1D0.png,506,plastic,plastic,1,0.99925417,w5 grout cleaner 0.75l,0.000197,0.000227,0.000216,0.000105,0.999254
+2370,MMoRWaD/color_img/color_img/2371ic_M02H02T1L0C1D1.png,506,plastic,plastic,1,0.99943274,w5 grout cleaner 0.75l,0.000179,0.00012,0.000166,0.000102,0.999433
+2371,MMoRWaD/color_img/color_img/2372ic_M02H02T0L0C0D1.png,506,plastic,plastic,1,0.9994506,w5 grout cleaner 0.75l,0.000191,0.000121,0.000154,8.3e-05,0.999451
+2372,MMoRWaD/color_img/color_img/2373ic_M02H02T1L0C0D1.png,506,plastic,plastic,1,0.9994405,w5 grout cleaner 0.75l,0.000223,8.7e-05,0.00014,0.000109,0.99944
+2389,MMoRWaD/color_img/color_img/2390ic_M02H01T0L1C0D0.png,509,plastic,plastic,1,0.99931693,soupline iris and violet fabric softener 1.1l,0.000261,0.000121,0.000213,8.7e-05,0.999317
+2390,MMoRWaD/color_img/color_img/2391ic_M02H01T1L1C0D0.png,509,plastic,plastic,1,0.99904543,soupline iris and violet fabric softener 1.1l,0.000325,0.000161,0.0003,0.000169,0.999045
+2391,MMoRWaD/color_img/color_img/2392ic_M02H01T1L1C1D0.png,509,plastic,plastic,1,0.9991467,soupline iris and violet fabric softener 1.1l,0.000305,0.000182,0.000257,0.000109,0.999147
+2392,MMoRWaD/color_img/color_img/2393ic_M02H01T1L1C1D1.png,509,plastic,plastic,1,0.99939966,soupline iris and violet fabric softener 1.1l,0.00022,9.5e-05,0.00021,7.6e-05,0.9994
+2393,MMoRWaD/color_img/color_img/2394ic_M02H01T0L1C0D1.png,509,plastic,plastic,1,0.9994017,soupline iris and violet fabric softener 1.1l,0.000257,9.3e-05,0.000177,7.1e-05,0.999402
+2394,MMoRWaD/color_img/color_img/2395ic_M02H01T1L1C0D1.png,509,plastic,plastic,1,0.9993395,soupline iris and violet fabric softener 1.1l,0.000346,9.3e-05,0.000163,5.8e-05,0.99934
+2395,MMoRWaD/color_img/color_img/2396ic_M02H01T0L0C0D0.png,509,plastic,plastic,1,0.9995696,soupline iris and violet fabric softener 1.1l,0.000144,9.2e-05,0.00014,5.5e-05,0.99957
+2396,MMoRWaD/color_img/color_img/2397ic_M02H01T1L0C0D0.png,509,plastic,plastic,1,0.99952996,soupline iris and violet fabric softener 1.1l,0.000174,0.000112,0.000135,4.8e-05,0.99953
+2397,MMoRWaD/color_img/color_img/2398ic_M02H01T1L0C1D0.png,509,plastic,plastic,1,0.9995142,soupline iris and violet fabric softener 1.1l,0.0002,0.000106,0.000133,4.7e-05,0.999514
+2398,MMoRWaD/color_img/color_img/2399ic_M02H01T1L0C1D1.png,509,plastic,plastic,1,0.9995528,soupline iris and violet fabric softener 1.1l,0.000171,0.000102,0.000125,4.8e-05,0.999553
+2399,MMoRWaD/color_img/color_img/2400ic_M02H01T0L0C0D1.png,509,plastic,plastic,1,0.9994948,soupline iris and violet fabric softener 1.1l,0.000203,0.000106,0.000131,6.5e-05,0.999495
+2400,MMoRWaD/color_img/color_img/2401ic_M02H01T1L0C0D1.png,509,plastic,plastic,1,0.9994198,soupline iris and violet fabric softener 1.1l,0.000274,0.000123,0.000133,5e-05,0.99942
+2414,MMoRWaD/color_img/color_img/2415ic_M02H02T1L1C0D0.png,512,plastic,plastic,1,0.99922097,duck gel pine 0.75l,0.000374,0.000135,0.000177,9.3e-05,0.999221
+2415,MMoRWaD/color_img/color_img/2416ic_M02H02T0L1C0D0.png,512,plastic,plastic,1,0.99940276,duck gel pine 0.75l,0.000174,0.000131,0.000188,0.000104,0.999403
+2416,MMoRWaD/color_img/color_img/2417ic_M02H02T1L1C1D0.png,512,plastic,plastic,1,0.9993734,duck gel pine 0.75l,0.000301,0.00012,0.000146,6e-05,0.999373
+2417,MMoRWaD/color_img/color_img/2418ic_M02H02T1L1C1D1.png,512,plastic,plastic,1,0.9992292,duck gel pine 0.75l,0.000392,0.000118,0.000191,7e-05,0.999229
+2418,MMoRWaD/color_img/color_img/2419ic_M02H02T0L1C0D1.png,512,plastic,plastic,1,0.99915266,duck gel pine 0.75l,0.000458,0.000133,0.000169,8.7e-05,0.999153
+2419,MMoRWaD/color_img/color_img/2420ic_M02H02T1L1C0D1.png,512,plastic,plastic,1,0.99905294,duck gel pine 0.75l,0.000553,0.00014,0.000174,8.1e-05,0.999053
+2420,MMoRWaD/color_img/color_img/2421ic_M02H02T0L0C0D0.png,512,plastic,plastic,1,0.9990626,duck gel pine 0.75l,0.000458,0.000253,0.000158,6.8e-05,0.999063
+2421,MMoRWaD/color_img/color_img/2422ic_M02H02T1L0C0D0.png,512,plastic,plastic,1,0.99929917,duck gel pine 0.75l,0.00031,0.000163,0.000163,6.4e-05,0.999299
+2422,MMoRWaD/color_img/color_img/2423ic_M02H02T1L0C1D0.png,512,plastic,plastic,1,0.99933606,duck gel pine 0.75l,0.00032,0.000142,0.000142,6e-05,0.999336
+2423,MMoRWaD/color_img/color_img/2424ic_M02H02T1L0C1D1.png,512,plastic,plastic,1,0.9993742,duck gel pine 0.75l,0.000291,0.000123,0.000138,7.4e-05,0.999374
+2424,MMoRWaD/color_img/color_img/2425ic_M02H02T1L0C0D1.png,512,plastic,plastic,1,0.99944204,duck gel pine 0.75l,0.000245,0.000109,0.000131,7.3e-05,0.999442
+2425,MMoRWaD/color_img/color_img/2426ic_M02H02T0L0C0D1.png,512,plastic,plastic,1,0.9983553,duck gel pine 0.75l,0.00116,0.000179,0.000188,0.000118,0.998355
+2524,MMoRWaD/color_img/color_img/2525ic_M02H31T1L1C0D0.png,524,plastic,plastic,1,0.999238,rico wc gel 0.75l,0.000305,0.000241,0.000153,6.2e-05,0.999238
+2525,MMoRWaD/color_img/color_img/2526ic_M02H31T1L1C0D1.png,524,plastic,plastic,1,0.99954647,rico wc gel 0.75l,0.000154,9.8e-05,0.000144,5.8e-05,0.999546
+2526,MMoRWaD/color_img/color_img/2527ic_M02H31T1L1C1D0.png,524,plastic,plastic,1,0.99904054,rico wc gel 0.75l,0.000417,0.000257,0.000191,9.5e-05,0.999041
+2527,MMoRWaD/color_img/color_img/2528ic_M02H31T1L1C1D1.png,524,plastic,plastic,1,0.99933285,rico wc gel 0.75l,0.00033,0.000112,0.000161,6.4e-05,0.999333
+2528,MMoRWaD/color_img/color_img/2529ic_M02H31T1L0C1D1.png,524,plastic,plastic,1,0.99944395,rico wc gel 0.75l,0.000245,0.000107,0.000149,5.5e-05,0.999444
+2529,MMoRWaD/color_img/color_img/2530ic_M02H31T1L0C0D0.png,524,plastic,plastic,1,0.99936813,rico wc gel 0.75l,0.000261,0.000171,0.000146,5.3e-05,0.999368
+2530,MMoRWaD/color_img/color_img/2531ic_M02H31T1L0C1D0.png,524,plastic,plastic,1,0.9993142,rico wc gel 0.75l,0.000282,0.000188,0.000153,6.2e-05,0.999314
+2531,MMoRWaD/color_img/color_img/2532ic_M02H31T1L0C0D1.png,524,plastic,plastic,1,0.99945456,rico wc gel 0.75l,0.000234,9.9e-05,0.000161,5.1e-05,0.999455
+2532,MMoRWaD/color_img/color_img/2533ic_M02H00T0L0C0D0.png,525,plastic,plastic,1,0.9994647,rico wc gel cap 0.75l,0.000144,0.000106,0.000216,6.9e-05,0.999465
+2533,MMoRWaD/color_img/color_img/2534ic_M02H01T1L1C0D0.png,526,plastic,plastic,1,0.99930406,meditrast hand disinfectant 0.5l,0.000203,0.000163,0.000261,6.8e-05,0.999304
+2534,MMoRWaD/color_img/color_img/2535ic_M02H01T0L1C0D0.png,526,plastic,plastic,1,0.9992887,meditrast hand disinfectant 0.5l,0.000197,0.000129,0.000335,5e-05,0.999289
+2535,MMoRWaD/color_img/color_img/2536ic_M02H01T0L1C0D1.png,526,plastic,plastic,1,0.99925596,meditrast hand disinfectant 0.5l,0.000451,8e-05,0.000144,6.9e-05,0.999256
+2536,MMoRWaD/color_img/color_img/2537ic_M02H01T1L1C0D1.png,526,plastic,plastic,1,0.9993149,meditrast hand disinfectant 0.5l,0.000357,0.00012,0.000163,4.5e-05,0.999315
+2537,MMoRWaD/color_img/color_img/2538ic_M02H01T1L1C1D0.png,526,plastic,plastic,1,0.99943036,meditrast hand disinfectant 0.5l,0.000207,0.000121,0.000185,5.6e-05,0.99943
+2538,MMoRWaD/color_img/color_img/2539ic_M02H01T1L1C1D1.png,526,plastic,plastic,1,0.9994128,meditrast hand disinfectant 0.5l,0.000185,0.000142,0.000194,6.6e-05,0.999413
+2539,MMoRWaD/color_img/color_img/2540ic_M02H01T1L0C1D0.png,526,plastic,plastic,1,0.9992549,meditrast hand disinfectant 0.5l,0.00014,0.000129,0.000374,0.000102,0.999255
+2540,MMoRWaD/color_img/color_img/2541ic_M02H01T1L0C1D1.png,526,plastic,plastic,1,0.9994024,meditrast hand disinfectant 0.5l,0.000223,0.000138,0.000142,9.5e-05,0.999402
+2541,MMoRWaD/color_img/color_img/2542ic_M02H01T1L0C0D0.png,526,plastic,plastic,1,0.9994641,meditrast hand disinfectant 0.5l,0.0002,0.000135,0.000142,5.8e-05,0.999464
+2542,MMoRWaD/color_img/color_img/2543ic_M02H01T0L0C0D0.png,526,plastic,plastic,1,0.9995499,meditrast hand disinfectant 0.5l,0.000166,0.000109,0.000125,5e-05,0.99955
+2543,MMoRWaD/color_img/color_img/2544ic_M02H01T0L0C0D1.png,526,plastic,plastic,1,0.9995065,meditrast hand disinfectant 0.5l,0.000213,0.000102,0.000123,5.5e-05,0.999506
+2544,MMoRWaD/color_img/color_img/2545ic_M02H01T1L0C0D1.png,526,plastic,plastic,1,0.9993297,meditrast hand disinfectant 0.5l,0.000315,0.00014,0.000142,7.4e-05,0.99933
+2557,MMoRWaD/color_img/color_img/2558ic_M02H41T1L1C0D0.png,528,plastic,plastic,1,0.9994935,vidal almond body wash 0.75l,0.000131,7.8e-05,0.000207,9e-05,0.999494
+2558,MMoRWaD/color_img/color_img/2559ic_M02H41T0L1C0D0.png,528,plastic,plastic,1,0.99933475,vidal almond body wash 0.75l,0.000238,0.000105,0.000257,6.5e-05,0.999335
+2559,MMoRWaD/color_img/color_img/2560ic_M02H41T0L1C0D1.png,528,plastic,plastic,1,0.9987727,vidal almond body wash 0.75l,0.000535,0.000114,0.00034,0.000238,0.998773
+2560,MMoRWaD/color_img/color_img/2561ic_M02H41T1L1C0D1.png,528,plastic,plastic,1,0.9991258,vidal almond body wash 0.75l,0.000368,0.000135,0.000253,0.000118,0.999126
+2561,MMoRWaD/color_img/color_img/2562ic_M02H41T1L1C1D0.png,528,plastic,plastic,1,0.9989466,vidal almond body wash 0.75l,0.000315,0.000161,0.000417,0.000161,0.998947
+2562,MMoRWaD/color_img/color_img/2563ic_M02H41T1L1C1D1.png,528,plastic,plastic,1,0.9991196,vidal almond body wash 0.75l,0.000278,0.000121,0.00031,0.000171,0.99912
+2563,MMoRWaD/color_img/color_img/2564ic_M02H41T1L0C1D1.png,528,plastic,plastic,1,0.99845755,vidal almond body wash 0.75l,0.000579,0.000174,0.00041,0.00038,0.998458
+2564,MMoRWaD/color_img/color_img/2565ic_M02H41T1L0C1D0.png,528,plastic,plastic,1,0.999338,vidal almond body wash 0.75l,0.000207,9.6e-05,0.000245,0.000114,0.999338
+2565,MMoRWaD/color_img/color_img/2566ic_M02H41T1L0C0D0.png,528,plastic,plastic,1,0.9990502,vidal almond body wash 0.75l,0.000265,0.000129,0.000346,0.00021,0.99905
+2566,MMoRWaD/color_img/color_img/2567ic_M02H41T0L0C0D0.png,528,plastic,plastic,1,0.9980211,vidal almond body wash 0.75l,0.001466,0.00021,0.000188,0.000116,0.998021
+2567,MMoRWaD/color_img/color_img/2568ic_M02H41T0L0C0D1.png,528,plastic,plastic,1,0.99704665,vidal almond body wash 0.75l,0.002358,0.000245,0.000219,0.000131,0.997047
+2568,MMoRWaD/color_img/color_img/2569ic_M02H41T1L0C0D1.png,528,plastic,plastic,1,0.99785304,vidal almond body wash 0.75l,0.000709,0.000216,0.000503,0.00072,0.997853
+2569,MMoRWaD/color_img/color_img/2570ic_M01H41T1L1C0D0.png,529,plastic,plastic,1,0.97843814,the body shop wild argan oil 0.25l,0.000673,0.019721,0.000935,0.000233,0.978438
+2570,MMoRWaD/color_img/color_img/2571ic_M01H41T0L1C0D0.png,529,plastic,plastic,1,0.9971277,the body shop wild argan oil 0.25l,0.000487,0.00191,0.000403,7.2e-05,0.997128
+2571,MMoRWaD/color_img/color_img/2572ic_M01H41T0L1C0D1.png,529,plastic,plastic,1,0.9954455,the body shop wild argan oil 0.25l,0.000741,0.003071,0.000624,0.000119,0.995446
+2572,MMoRWaD/color_img/color_img/2573ic_M01H41T1L1C0D1.png,529,plastic,plastic,1,0.99522024,the body shop wild argan oil 0.25l,0.000409,0.003617,0.000614,0.000139,0.99522
+2573,MMoRWaD/color_img/color_img/2574ic_M01H41T1L1C1D0.png,529,plastic,plastic,1,0.9951191,the body shop wild argan oil 0.25l,0.000478,0.003806,0.000478,0.000119,0.995119
+2574,MMoRWaD/color_img/color_img/2575ic_M01H41T1L1C1D1.png,529,plastic,plastic,1,0.9684839,the body shop wild argan oil 0.25l,0.00187,0.027154,0.001676,0.000817,0.968484
+2575,MMoRWaD/color_img/color_img/2576ic_M01H41T1L0C1D0.png,529,plastic,plastic,1,0.9863775,the body shop wild argan oil 0.25l,0.00069,0.011881,0.000794,0.000258,0.986378
+2576,MMoRWaD/color_img/color_img/2577ic_M01H41T1L0C1D1.png,529,plastic,plastic,1,0.997867,the body shop wild argan oil 0.25l,0.000698,0.000969,0.000368,9.9e-05,0.997867
+2577,MMoRWaD/color_img/color_img/2578ic_M01H41T1L0C0D0.png,529,plastic,glass,0,0.98495585,the body shop wild argan oil 0.25l,0.001857,0.984956,0.0018,0.000445,0.010942
+2578,MMoRWaD/color_img/color_img/2579ic_M01H41T0L0C0D1.png,529,plastic,plastic,1,0.9981438,the body shop wild argan oil 0.25l,0.000197,0.001356,0.000227,7.7e-05,0.998144
+2579,MMoRWaD/color_img/color_img/2580ic_M01H41T1L0C0D1.png,529,plastic,plastic,1,0.9994067,the body shop wild argan oil 0.25l,0.000153,0.000191,0.000194,5.5e-05,0.999407
+2607,MMoRWaD/color_img/color_img/2608ic_M81H99T1L0C0D0.png,534,composite,composite,1,0.99011445,mevgal macedonian milk 1l,0.990114,0.003066,0.000749,0.002781,0.00329
+2608,MMoRWaD/color_img/color_img/2609ic_M81H99T1L0C0D0.png,534,composite,composite,1,0.9871302,mevgal macedonian milk 1l,0.98713,0.002029,0.000648,0.003424,0.006769
+2609,MMoRWaD/color_img/color_img/2610ic_M81H99T1L0C1D0.png,534,composite,composite,1,0.9826341,mevgal macedonian milk 1l,0.982634,0.003714,0.001015,0.002984,0.009652
+2610,MMoRWaD/color_img/color_img/2611ic_M81H99T1L0C1D1.png,534,composite,composite,1,0.8992479,mevgal macedonian milk 1l,0.899248,0.002731,0.001212,0.004945,0.091864
+2611,MMoRWaD/color_img/color_img/2612ic_M81H99T1L0C0D1.png,534,composite,composite,1,0.98778546,mevgal macedonian milk 1l,0.987785,0.002161,0.000759,0.002014,0.007281
+2612,MMoRWaD/color_img/color_img/2613ic_M81H99T0L0C0D1.png,534,composite,composite,1,0.73553324,mevgal macedonian milk 1l,0.735533,0.001881,0.001511,0.006881,0.254193
+2642,MMoRWaD/color_img/color_img/2643ic_M05H99T0L0C0D0.png,544,plastic,plastic,1,0.9812087,traditional margarine top 400g,0.00051,0.000665,0.017317,0.0003,0.981209
+2643,MMoRWaD/color_img/color_img/2644ic_M05H99T0L0C0D1.png,544,plastic,paper_cardboard,0,0.87400806,traditional margarine top 400g,0.002573,0.000932,0.027071,0.874008,0.095416
+2653,MMoRWaD/color_img/color_img/2654ic_M05H99T1L0C0D0.png,547,plastic,plastic,1,0.99902356,vitam soft 200g,0.000216,0.000191,0.000503,6.6e-05,0.999024
+2654,MMoRWaD/color_img/color_img/2655ic_M05H99T1L0C0D0.png,547,plastic,metal,0,0.52972364,vitam soft 200g,0.004583,0.010328,0.529724,0.002269,0.453097
+2655,MMoRWaD/color_img/color_img/2656ic_M05H99T1L0C1D0.png,547,plastic,metal,0,0.99519557,vitam soft 200g,0.000563,0.001749,0.995196,0.000361,0.002131
+2656,MMoRWaD/color_img/color_img/2657ic_M05H99T0L0C0D1.png,547,plastic,plastic,1,0.9991835,vitam soft 200g,0.00021,0.000161,0.000386,6e-05,0.999184
+2692,MMoRWaD/color_img/color_img/2693ic_M05H99T0L0C0D0.png,557,plastic,paper_cardboard,0,0.798096,milly milk chocolate double caramel 100g,0.00254,0.000549,0.007763,0.798096,0.191051
+2693,MMoRWaD/color_img/color_img/2694ic_M05H99T0L0C0D1.png,557,plastic,paper_cardboard,0,0.9541694,milly milk chocolate double caramel 100g,0.003606,0.00031,0.002222,0.954169,0.039692
+2694,MMoRWaD/color_img/color_img/2695ic_M05H99T0L0C0D0.png,558,plastic,paper_cardboard,0,0.960112,ion milk chocolate with hazelnuts 100g,0.002133,0.000583,0.005577,0.960112,0.031595
+2695,MMoRWaD/color_img/color_img/2696ic_M05H99T0L0C0D0.png,558,plastic,paper_cardboard,0,0.9886657,ion milk chocolate with hazelnuts 100g,0.001343,0.000332,0.001385,0.988666,0.008274
+2696,MMoRWaD/color_img/color_img/2697ic_M05H99T0L0C0D1.png,558,plastic,paper_cardboard,0,0.9719306,ion milk chocolate with hazelnuts 100g,0.012685,0.000393,0.004608,0.971931,0.010384
+2697,MMoRWaD/color_img/color_img/2698ic_M05H99T0L0C0D0.png,559,plastic,plastic,1,0.9884871,toblerone ice cream 65g,0.000702,0.000235,0.00291,0.007666,0.988487
+2698,MMoRWaD/color_img/color_img/2699ic_M05H99T0L0C0D0.png,559,plastic,paper_cardboard,0,0.6426845,toblerone ice cream 65g,0.002177,0.000654,0.005063,0.642684,0.349422
+2699,MMoRWaD/color_img/color_img/2700ic_M05H99T0L0C0D1.png,559,plastic,paper_cardboard,0,0.9967693,toblerone ice cream 65g,0.001257,0.000194,0.000828,0.996769,0.000953
+2703,MMoRWaD/color_img/color_img/2704ic_M05H02T0L0C0D0.png,561,plastic,plastic,1,0.99898916,forever aloe body lotion cap 0.236l,0.00022,0.000158,0.000527,0.000105,0.998989
+2704,MMoRWaD/color_img/color_img/2705ic_M05H02T0L0C0D0.png,561,plastic,plastic,1,0.99908674,forever aloe body lotion cap 0.236l,0.000179,0.000149,0.000488,9.8e-05,0.999087
+2729,MMoRWaD/color_img/color_img/2730ic_M41H99T0L0C0D0.png,567,metal,metal,1,0.9976163,coral gas butane 190g,0.00043,0.000676,0.997616,0.000332,0.000946
+2730,MMoRWaD/color_img/color_img/2731ic_M40H99T0L0C0D1.png,567,metal,metal,1,0.9977908,coral gas butane 190g,0.000401,0.000772,0.997791,0.000302,0.000734
+2735,MMoRWaD/color_img/color_img/2736ic_M40H03T0L1C0D0.png,569,metal,metal,1,0.9975067,nounou evaporated milk ligth 170g,0.000426,0.000917,0.997507,0.00023,0.00092
+2736,MMoRWaD/color_img/color_img/2737ic_M40H03T0L1C0D1.png,569,metal,metal,1,0.99773514,nounou evaporated milk ligth 170g,0.000561,0.000748,0.997735,0.000295,0.00066
+2737,MMoRWaD/color_img/color_img/2738ic_M40H03T0L0C0D1.png,569,metal,metal,1,0.9966537,nounou evaporated milk ligth 170g,0.000777,0.001282,0.996654,0.000406,0.000881
+2738,MMoRWaD/color_img/color_img/2739ic_M41H99T0L0C0D0.png,570,metal,plastic,0,0.9992774,lidl high protein vanilla pudding top 200g,0.000101,9.6e-05,0.000424,0.000102,0.999277
+2739,MMoRWaD/color_img/color_img/2740ic_M41H99T0L0C0D0.png,570,metal,metal,1,0.9937628,lidl high protein vanilla pudding top 200g,0.000638,0.00236,0.993763,0.000728,0.002512
+2740,MMoRWaD/color_img/color_img/2741ic_M41H99T0L0C0D1.png,570,metal,metal,1,0.9953312,lidl high protein vanilla pudding top 200g,0.001193,0.000929,0.995331,0.000509,0.002037
+2751,MMoRWaD/color_img/color_img/2752ic_M41H99T1L0C0D0.png,575,metal,plastic,0,0.8305938,cien volume styling mousse 0.25l,0.006442,0.016971,0.137189,0.008805,0.830594
+2752,MMoRWaD/color_img/color_img/2753ic_M41H99T0L0C0D0.png,575,metal,metal,1,0.98463523,cien volume styling mousse 0.25l,0.001601,0.004184,0.984635,0.002329,0.007251
+2756,MMoRWaD/color_img/color_img/2757ic_M40H99T1L0C0D0.png,577,metal,metal,1,0.73765326,noxzema men shaving foam cocoa butter 0.3l,0.003416,0.006955,0.737653,0.004893,0.247083
+2757,MMoRWaD/color_img/color_img/2758ic_M40H99T0L0C0D0.png,577,metal,metal,1,0.99631625,noxzema men shaving foam cocoa butter 0.3l,0.000502,0.001075,0.996316,0.000475,0.001632
+2758,MMoRWaD/color_img/color_img/2759ic_M40H99T0L0C0D1.png,577,metal,metal,1,0.99539775,noxzema men shaving foam cocoa butter 0.3l,0.000591,0.000951,0.995398,0.000517,0.002543
+2759,MMoRWaD/color_img/color_img/2760ic_M40H99T1L0C0D0.png,578,metal,plastic,0,0.809421,noxzeman antiperspirant spray 0.15l,0.003308,0.009062,0.173687,0.004521,0.809421
+2760,MMoRWaD/color_img/color_img/2761ic_M40H99T0L0C0D0.png,578,metal,metal,1,0.9896505,noxzeman antiperspirant spray 0.15l,0.001303,0.002726,0.98965,0.001809,0.004512
+2761,MMoRWaD/color_img/color_img/2762ic_M40H99T0L0C0D0.png,578,metal,metal,1,0.99276966,noxzeman antiperspirant spray 0.15l,0.000912,0.001678,0.99277,0.001135,0.003504
+2774,MMoRWaD/color_img/color_img/2775ic_M21H99T0L0C0D0.png,584,paper_cardboard,paper_cardboard,1,0.998288,lor espresso lungo profondo 260g,0.000616,0.000131,0.000611,0.998288,0.000354
+2775,MMoRWaD/color_img/color_img/2776ic_M21H99T0L0C0D0.png,584,paper_cardboard,paper_cardboard,1,0.99827766,lor espresso lungo profondo 260g,0.000574,0.000166,0.00077,0.998278,0.000213
+2776,MMoRWaD/color_img/color_img/2777ic_M21H99T0L0C0D0.png,584,paper_cardboard,paper_cardboard,1,0.9980616,lor espresso lungo profondo 260g,0.000633,0.000245,0.00076,0.998062,0.0003
+2777,MMoRWaD/color_img/color_img/2778ic_M21H99T0L0C1D0.png,584,paper_cardboard,paper_cardboard,1,0.9966181,lor espresso lungo profondo 260g,0.001181,0.000413,0.001435,0.996618,0.000353
+2778,MMoRWaD/color_img/color_img/2779ic_M21H99T0L0C1D1.png,584,paper_cardboard,paper_cardboard,1,0.9982633,lor espresso lungo profondo 260g,0.000676,0.000156,0.000614,0.998263,0.000291
+2779,MMoRWaD/color_img/color_img/2780ic_M21H99T0L0C0D1.png,584,paper_cardboard,paper_cardboard,1,0.99787974,lor espresso lungo profondo 260g,0.00069,0.000185,0.000892,0.99788,0.000354
+2780,MMoRWaD/color_img/color_img/2781ic_M21H99T0L0C0D1.png,584,paper_cardboard,paper_cardboard,1,0.9890253,lor espresso lungo profondo 260g,0.003902,0.000748,0.004981,0.989025,0.001343
+2821,MMoRWaD/color_img/color_img/2822ic_M21H99T0L0C0D0.png,595,paper_cardboard,paper_cardboard,1,0.99591607,coffee filter papers n4 100pcs,0.001213,0.000314,0.000887,0.995916,0.00167
+2822,MMoRWaD/color_img/color_img/2823ic_M21H99T0L0C1D0.png,595,paper_cardboard,paper_cardboard,1,0.99848396,coffee filter papers n4 100pcs,0.000704,0.000149,0.000417,0.998484,0.000247
+2823,MMoRWaD/color_img/color_img/2824ic_M21H99T0L0C1D1.png,595,paper_cardboard,paper_cardboard,1,0.83949465,coffee filter papers n4 100pcs,0.134919,0.002714,0.012549,0.839495,0.010323
+2824,MMoRWaD/color_img/color_img/2825ic_M21H99T0L0C0D1.png,595,paper_cardboard,paper_cardboard,1,0.9871181,coffee filter papers n4 100pcs,0.012233,0.000164,0.000246,0.987118,0.000239
+2845,MMoRWaD/color_img/color_img/2846ic_M21H99T0L0C0D0.png,603,paper_cardboard,paper_cardboard,1,0.9949818,papadopoulos cookies with chocolate pieces 180g,0.002822,0.000196,0.001315,0.994982,0.000685
+2846,MMoRWaD/color_img/color_img/2847ic_M21H99T0L0C1D0.png,603,paper_cardboard,paper_cardboard,1,0.99455845,papadopoulos cookies with chocolate pieces 180g,0.003848,0.000268,0.0008,0.994558,0.000525
+2847,MMoRWaD/color_img/color_img/2848ic_M21H99T0L0C1D1.png,603,paper_cardboard,paper_cardboard,1,0.9888791,papadopoulos cookies with chocolate pieces 180g,0.009695,0.000152,0.000821,0.988879,0.000453
+2848,MMoRWaD/color_img/color_img/2849ic_M21H99T0L0C0D1.png,603,paper_cardboard,paper_cardboard,1,0.99820054,papadopoulos cookies with chocolate pieces 180g,0.001004,0.000131,0.000404,0.998201,0.000261
+2849,MMoRWaD/color_img/color_img/2850ic_M21H99T0L0C0D0.png,604,paper_cardboard,paper_cardboard,1,0.9871726,allatini cookies with chocolate pieces 175g,0.010796,0.000172,0.00102,0.987173,0.000839
+2850,MMoRWaD/color_img/color_img/2851ic_M21H99T0L0C1D0.png,604,paper_cardboard,paper_cardboard,1,0.99860567,allatini cookies with chocolate pieces 175g,0.000651,0.000109,0.00042,0.998606,0.000215
+2851,MMoRWaD/color_img/color_img/2852ic_M21H99T0L0C1D1.png,604,paper_cardboard,paper_cardboard,1,0.9971807,allatini cookies with chocolate pieces 175g,0.001615,0.000148,0.00064,0.997181,0.000416
+2852,MMoRWaD/color_img/color_img/2853ic_M21H99T0L0C0D1.png,604,paper_cardboard,paper_cardboard,1,0.9979557,allatini cookies with chocolate pieces 175g,0.00121,0.000104,0.000401,0.997956,0.00033
+2857,MMoRWaD/color_img/color_img/2858ic_M21H99T0L0C0D0.png,607,paper_cardboard,paper_cardboard,1,0.9981887,apaixto mini chocolate waffles 260g,0.000645,0.000135,0.000633,0.998189,0.000398
+2858,MMoRWaD/color_img/color_img/2859ic_M21H99T0L0C1D0.png,607,paper_cardboard,paper_cardboard,1,0.99837506,apaixto mini chocolate waffles 260g,0.000785,0.000127,0.000454,0.998375,0.000259
+2859,MMoRWaD/color_img/color_img/2860ic_M21H99T0L0C1D1.png,607,paper_cardboard,paper_cardboard,1,0.99762064,apaixto mini chocolate waffles 260g,0.000806,0.000142,0.000797,0.997621,0.000635
+2860,MMoRWaD/color_img/color_img/2861ic_M21H99T0L0C0D1.png,607,paper_cardboard,paper_cardboard,1,0.99667287,apaixto mini chocolate waffles 260g,0.001307,0.000168,0.001402,0.996673,0.00045
+2889,MMoRWaD/color_img/color_img/2890ic_M21H99T0L0C0D0.png,616,paper_cardboard,paper_cardboard,1,0.9981086,nutri valley granola dark chocolate 375g,0.000958,0.00014,0.000454,0.998109,0.00034
+2890,MMoRWaD/color_img/color_img/2891ic_M21H99T0L0C0D1.png,616,paper_cardboard,paper_cardboard,1,0.9981152,nutri valley granola dark chocolate 375g,0.000978,0.000119,0.000447,0.998115,0.00034
+2913,MMoRWaD/color_img/color_img/2914ic_M21H99T0L0C0D0.png,624,paper_cardboard,metal,0,0.39761388,mentos pure fresh mint 30g,0.082213,0.004248,0.397614,0.352266,0.163659
+2914,MMoRWaD/color_img/color_img/2915ic_M21H99T0L0C0D1.png,624,paper_cardboard,plastic,0,0.99813485,mentos pure fresh mint 30g,0.000465,0.000112,0.001169,0.000119,0.998135
+2927,MMoRWaD/color_img/color_img/2928ic_M21H99T0L0C0D0.png,629,paper_cardboard,paper_cardboard,1,0.9821614,monosodil 60mg 14pcs,0.003276,0.00115,0.00584,0.982161,0.007572
+2928,MMoRWaD/color_img/color_img/2929ic_M21H99T0L0C0D1.png,629,paper_cardboard,paper_cardboard,1,0.99648845,monosodil 60mg 14pcs,0.001993,0.000121,0.000938,0.996488,0.00046
+2953,MMoRWaD/color_img/color_img/2954ic_M20H99T0L0C0D0.png,638,paper_cardboard,paper_cardboard,1,0.97233677,tiger chocolate fondue set,0.015871,0.000712,0.007887,0.972337,0.003193
+2954,MMoRWaD/color_img/color_img/2955ic_M20H99T0L0C1D0.png,638,paper_cardboard,composite,0,0.7264372,tiger chocolate fondue set,0.726437,0.004744,0.01147,0.245234,0.012114
+2955,MMoRWaD/color_img/color_img/2956ic_M20H99T0L0C1D1.png,638,paper_cardboard,paper_cardboard,1,0.9971071,tiger chocolate fondue set,0.001562,0.000133,0.00062,0.997107,0.000578
+2956,MMoRWaD/color_img/color_img/2957ic_M20H99T0L0C0D1.png,638,paper_cardboard,paper_cardboard,1,0.99758565,tiger chocolate fondue set,0.00072,0.000185,0.000875,0.997586,0.000635
+2960,MMoRWaD/color_img/color_img/2961ic_M81H99T0L0C0D0.png,640,composite,paper_cardboard,0,0.9983095,sloggi tanga 3pcs,0.000556,0.000123,0.000643,0.99831,0.000368
+2961,MMoRWaD/color_img/color_img/2962ic_M81H99T0L0C0D1.png,640,composite,paper_cardboard,0,0.997532,sloggi tanga 3pcs,0.000939,0.000123,0.000578,0.997532,0.000828
+2970,MMoRWaD/color_img/color_img/2971ic_M90H99T1L0C0D0.png,645,composite,plastic,0,0.94272286,sensodyne repair 0.075l,0.001374,0.002411,0.044178,0.009315,0.942723
+2971,MMoRWaD/color_img/color_img/2972ic_M90H99T0L0C0D0.png,645,composite,plastic,0,0.9983448,sensodyne repair 0.075l,0.000636,0.000151,0.00072,0.000149,0.998345
+2972,MMoRWaD/color_img/color_img/2973ic_M90H99T1L0C1D0.png,645,composite,plastic,0,0.99738306,sensodyne repair 0.075l,0.000552,0.000379,0.001523,0.000163,0.997383
+2973,MMoRWaD/color_img/color_img/2974ic_M90H99T1L0C1D1.png,645,composite,plastic,0,0.99735355,sensodyne repair 0.075l,0.001547,0.000277,0.000676,0.000146,0.997354
+2974,MMoRWaD/color_img/color_img/2975ic_M90H99T0L0C0D1.png,645,composite,plastic,0,0.9914963,sensodyne repair 0.075l,0.006083,0.000427,0.001743,0.000251,0.991496
+2975,MMoRWaD/color_img/color_img/2976ic_M90H99T1L0C0D1.png,645,composite,plastic,0,0.99555725,sensodyne repair 0.075l,0.002931,0.000356,0.00088,0.000277,0.995557
+3012,MMoRWaD/color_img/color_img/3013ic_M70H00T0L1C0D0.png,655,glass,glass,1,0.99291235,fever-tree tonic water 0.2l,0.001614,0.992912,0.002223,0.000299,0.002951
+3013,MMoRWaD/color_img/color_img/3014ic_M70H00T1L1C0D0.png,655,glass,glass,1,0.98008895,fever-tree tonic water 0.2l,0.002606,0.980089,0.004521,0.000542,0.012241
+3014,MMoRWaD/color_img/color_img/3015ic_M70H00T1L0C0D0.png,655,glass,glass,1,0.9932672,fever-tree tonic water 0.2l,0.000899,0.993267,0.001686,0.000236,0.003912
+3015,MMoRWaD/color_img/color_img/3016ic_M70H00T0L0C0D0.png,655,glass,glass,1,0.9968823,fever-tree tonic water 0.2l,0.001042,0.996882,0.000991,0.000241,0.000844
+3030,MMoRWaD/color_img/color_img/3031ic_M72H41T0L1C0D0.png,662,glass,glass,1,0.9970536,krampus winter ale 0.33l,0.00109,0.997054,0.001167,0.000426,0.000263
+3031,MMoRWaD/color_img/color_img/3032ic_M72H41T0L1C0D0.png,662,glass,glass,1,0.99740773,krampus winter ale 0.33l,0.000983,0.997408,0.001033,0.000373,0.000203
+3032,MMoRWaD/color_img/color_img/3033ic_M72H41T1L1C0D0.png,662,glass,glass,1,0.9967944,krampus winter ale 0.33l,0.000991,0.996794,0.001181,0.000359,0.000675
+3035,MMoRWaD/color_img/color_img/3036ic_M41H99T0L0C0D0.png,664,metal,metal,1,0.9947767,berliner kindl 0.5l,0.000505,0.003129,0.994777,0.000364,0.001225
+3036,MMoRWaD/color_img/color_img/3037ic_M41H99T0L0C0D0.png,664,metal,metal,1,0.9903854,berliner kindl 0.5l,0.000611,0.006343,0.990385,0.000602,0.002059
+3045,MMoRWaD/color_img/color_img/3046ic_M41H99T0L0C0D0.png,669,metal,metal,1,0.9973115,brewdog silk road 0.44l,0.00042,0.001055,0.997312,0.000376,0.000838
+3046,MMoRWaD/color_img/color_img/3047ic_M41H99T0L0C0D0.png,669,metal,metal,1,0.99739325,brewdog silk road 0.44l,0.000461,0.000838,0.997393,0.000423,0.000885
+3057,MMoRWaD/color_img/color_img/3058ic_M41H99T0L0C0D0.png,675,metal,metal,1,0.99746764,jelen svetlo livo 0.5l,0.000465,0.000917,0.997468,0.0003,0.000851
+3058,MMoRWaD/color_img/color_img/3059ic_M41H99T0L0C0D0.png,675,metal,metal,1,0.9972983,jelen svetlo livo 0.5l,0.000514,0.000841,0.997298,0.00034,0.001007
+3096,MMoRWaD/color_img/color_img/3097ic_M70H00T1L1C0D0.png,685,glass,plastic,0,0.99881256,noxzema memories 0.05l,0.000473,0.000179,0.00043,0.000105,0.998813
+3097,MMoRWaD/color_img/color_img/3098ic_M70H00T1L1C0D0.png,685,glass,glass,1,0.6227709,noxzema memories 0.05l,0.003425,0.622771,0.006602,0.001095,0.366108
+3098,MMoRWaD/color_img/color_img/3099ic_M70H00T1L1C0D0.png,685,glass,plastic,0,0.9919316,noxzema memories 0.05l,0.001423,0.004452,0.00193,0.000263,0.991932
+3099,MMoRWaD/color_img/color_img/3100ic_M70H00T1L0C0D0.png,685,glass,plastic,0,0.9665137,noxzema memories 0.05l,0.002433,0.028399,0.002359,0.000295,0.966514
+3100,MMoRWaD/color_img/color_img/3101ic_M70H00T1L0C0D0.png,685,glass,glass,1,0.6317613,noxzema memories 0.05l,0.006098,0.631761,0.006645,0.00111,0.354386
+3101,MMoRWaD/color_img/color_img/3102ic_M70H00T1L0C0D0.png,685,glass,plastic,0,0.97753763,noxzema memories 0.05l,0.001277,0.019378,0.001589,0.000218,0.977538
+3102,MMoRWaD/color_img/color_img/3103ic_M70H00T1L1C0D0.png,686,glass,plastic,0,0.99506193,noxzema memories flowers 0.05l,0.001183,0.001656,0.001936,0.000163,0.995062
+3103,MMoRWaD/color_img/color_img/3104ic_M70H00T1L1C0D0.png,686,glass,plastic,0,0.93305564,noxzema memories flowers 0.05l,0.006745,0.051722,0.00735,0.001127,0.933056
+3104,MMoRWaD/color_img/color_img/3105ic_M70H00T1L1C0D0.png,686,glass,plastic,0,0.98831,noxzema memories flowers 0.05l,0.003049,0.003375,0.004834,0.000432,0.98831
+3135,MMoRWaD/color_img/color_img/3136ic_M72H41T1L1C0D0.png,692,glass,glass,1,0.9961887,top balsamic vinegar 0.25l,0.001573,0.996189,0.000959,0.000471,0.000808
+3136,MMoRWaD/color_img/color_img/3137ic_M72H41T1L1C0D0.png,692,glass,glass,1,0.99606615,top balsamic vinegar 0.25l,0.001572,0.996066,0.001113,0.000619,0.000629
+3137,MMoRWaD/color_img/color_img/3138ic_M72H41T0L1C0D0.png,692,glass,glass,1,0.9968464,top balsamic vinegar 0.25l,0.001186,0.996846,0.000923,0.000353,0.000692
+3138,MMoRWaD/color_img/color_img/3139ic_M72H41T1L1C1D0.png,692,glass,glass,1,0.9968892,top balsamic vinegar 0.25l,0.001418,0.996889,0.000851,0.000433,0.00041
+3139,MMoRWaD/color_img/color_img/3140ic_M72H41T1L1C1D0.png,692,glass,glass,1,0.99695045,top balsamic vinegar 0.25l,0.001124,0.99695,0.001226,0.000502,0.000198
+3140,MMoRWaD/color_img/color_img/3141ic_M72H41T1L0C1D0.png,692,glass,glass,1,0.9964264,top balsamic vinegar 0.25l,0.001492,0.996426,0.0011,0.000471,0.00051
+3141,MMoRWaD/color_img/color_img/3142ic_M72H41T0L0C0D0.png,692,glass,glass,1,0.97377384,top balsamic vinegar 0.25l,0.008262,0.973774,0.001985,0.000931,0.015048
+3142,MMoRWaD/color_img/color_img/3143ic_M72H41T0L0C0D0.png,692,glass,glass,1,0.9613038,top balsamic vinegar 0.25l,0.014148,0.961304,0.00283,0.00169,0.020029
+3143,MMoRWaD/color_img/color_img/3144ic_M72H41T1L0C0D0.png,692,glass,glass,1,0.9864934,top balsamic vinegar 0.25l,0.004176,0.986493,0.001382,0.000701,0.007248
+3170,MMoRWaD/color_img/color_img/3171ic_M70H00T1L1C0D0.png,698,glass,glass,1,0.99657685,tullamore 0.7l,0.00119,0.996577,0.00134,0.00045,0.000443
+3171,MMoRWaD/color_img/color_img/3172ic_M70H00T1L1C0D0.png,698,glass,glass,1,0.99616003,tullamore 0.7l,0.001109,0.99616,0.001189,0.000777,0.000765
+3172,MMoRWaD/color_img/color_img/3173ic_M70H00T0L1C0D0.png,698,glass,glass,1,0.9965497,tullamore 0.7l,0.001213,0.99655,0.000956,0.000573,0.000708
+3173,MMoRWaD/color_img/color_img/3174ic_M70H00T1L1C1D0.png,698,glass,glass,1,0.99768424,tullamore 0.7l,0.000855,0.997684,0.000812,0.000322,0.000327
+3174,MMoRWaD/color_img/color_img/3175ic_M70H00T1L1C1D0.png,698,glass,glass,1,0.99685633,tullamore 0.7l,0.00105,0.996856,0.001018,0.000502,0.000573
+3274,MMoRWaD/color_img/color_img/3275ic_M20H99T0L0C0D0.png,715,paper_cardboard,paper_cardboard,1,0.9906781,turbox micro usb,0.007713,0.000322,0.000829,0.990678,0.000458
+3275,MMoRWaD/color_img/color_img/3276ic_M20H99T0L0C0D1.png,715,paper_cardboard,paper_cardboard,1,0.9941409,turbox micro usb,0.003923,0.000209,0.000517,0.994141,0.00121
+3276,MMoRWaD/color_img/color_img/3277ic_M20H99T0L0C0D1.png,715,paper_cardboard,paper_cardboard,1,0.97035587,turbox micro usb,0.025064,0.000266,0.001436,0.970356,0.002879
+3277,MMoRWaD/color_img/color_img/3278ic_M22H99T0L0C0D1.png,716,paper_cardboard,paper_cardboard,1,0.9957818,used book,0.0016,0.000281,0.000718,0.995782,0.001619
+3278,MMoRWaD/color_img/color_img/3279ic_M22H99T0L0C0D1.png,716,paper_cardboard,paper_cardboard,1,0.9880946,used book,0.001166,0.000446,0.001184,0.988095,0.009109
+3279,MMoRWaD/color_img/color_img/3280ic_M22H99T0L0C0D0.png,716,paper_cardboard,paper_cardboard,1,0.99264693,used book,0.000837,0.000232,0.001435,0.992647,0.004848
+3280,MMoRWaD/color_img/color_img/3281ic_M22H99T0L0C0D1.png,716,paper_cardboard,paper_cardboard,1,0.9964971,used book,0.000582,0.000319,0.001194,0.996497,0.001407
+3295,MMoRWaD/color_img/color_img/3296ic_M20H99T0L0C0D0.png,720,paper_cardboard,paper_cardboard,1,0.9825319,zte router,0.003007,0.000754,0.011506,0.982532,0.0022
+3296,MMoRWaD/color_img/color_img/3297ic_M20H99T0L0C1D0.png,720,paper_cardboard,plastic,0,0.5513218,zte router,0.040885,0.055448,0.227148,0.125198,0.551322
+3297,MMoRWaD/color_img/color_img/3298ic_M20H99T0L0C1D1.png,720,paper_cardboard,paper_cardboard,1,0.99391407,zte router,0.000965,0.000323,0.002493,0.993914,0.002305
+3298,MMoRWaD/color_img/color_img/3299ic_M20H99T0L0C0D1.png,720,paper_cardboard,paper_cardboard,1,0.99730587,zte router,0.001031,0.000257,0.000957,0.997306,0.00045
+3299,MMoRWaD/color_img/color_img/3300ic_M20H99T0L0C0D1.png,720,paper_cardboard,paper_cardboard,1,0.99761885,zte router,0.00127,0.000209,0.000601,0.997619,0.0003
