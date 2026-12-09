@@ -124,6 +124,17 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
         default_head_lr=3e-4,
         citation_key="tschannen2025siglip2",
     ),
+    "siglip2_base_512": ModelSpec(
+        key="siglip2_base_512",
+        display_name="SigLIP 2-Base (512px)",
+        timm_id="vit_base_patch16_siglip_512.v2_webli",
+        native_img_size=512,
+        family="ViT",
+        default_batch_size=32,
+        default_ft_lr=3e-5,
+        default_head_lr=3e-4,
+        citation_key="tschannen2025siglip2",
+    ),
     "convnextv2_base_384": ModelSpec(
         key="convnextv2_base_384",
         display_name="ConvNeXt V2-Base (384px)",
