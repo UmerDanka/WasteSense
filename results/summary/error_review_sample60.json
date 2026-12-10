@@ -1,0 +1,10 @@
+{
+  "rule": {
+    "run_name": "eva02_base_448_full_ft_r448_s42",
+    "per_dataset": 20,
+    "highest_confidence_per_dataset": 10,
+    "frequent_pairs_per_dataset": 5,
+    "rule": "top-confidence errors + round-robin over most frequent true->pred pairs (highest confidence first), deduped, back-filled by confidence; tie-break fold/sample_idx"
+  },
+  "n": 60
+}

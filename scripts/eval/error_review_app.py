@@ -42,6 +42,7 @@ def cmd_build(
     dataset_filter: str | None,
     regime_filter: str | None,
     run_name_filter: str | None,
+    preserve_order: bool = False,
 ) -> None:
     df = pd.read_csv(candidates_csv)
     if dataset_filter:
@@ -50,7 +51,10 @@ def cmd_build(
         df = df[df["regime"] == regime_filter]
     if run_name_filter:
         df = df[df["run_name"] == run_name_filter]
-    df = df.sort_values("confidence", ascending=False)
+    # preserve_order: input is an already-defined sample (e.g. error_review_sample60.csv);
+    # do NOT re-sort globally by confidence, which would skew the sample.
+    if not preserve_order:
+        df = df.sort_values("confidence", ascending=False)
     df = df.drop_duplicates(subset=["dataset", "regime", "run_name", "fold", "sample_idx", "path"])
     df = df.head(limit).reset_index(drop=True)
 
@@ -92,6 +96,7 @@ button {{ padding: 8px 14px; font-weight: 600; cursor: pointer; }}
 </style></head><body>
 <div class="bar">
   <strong>WasteSense Error Review ({len(df)} items)</strong>
+  <span style="font-size:12px">Pick ONE category per item, independently (guide: <code>docs/error_review_annotation_guide.md</code>). Order: 1) label clearly contradicted &rarr; <b>Possible Label Issue</b> &nbsp; 2) multiple materials visible, prediction matches secondary one &rarr; <b>Mixed Materials</b> &nbsp; 3) both labels plausible / no distinguishing evidence (sharp image counts too) &rarr; <b>Visual Ambiguity</b> &nbsp; 4) true label clearly supported, prediction clearly wrong &rarr; <b>Clear Prediction Error</b>. Confidence is not evidence.</span>
   <input id="annotator" placeholder="Annotator ID (e.g. A1_Umer)" style="padding:6px;">
   <button onclick="exportCSV()">Download Annotations CSV</button>
   <span id="status">0 / {len(df)} labeled</span>
@@ -158,6 +163,8 @@ def main() -> None:
     p_b.add_argument("--dataset", default=None)
     p_b.add_argument("--regime", default=None)
     p_b.add_argument("--run-name", default=None)
+    p_b.add_argument("--preserve-order", action="store_true",
+                     help="Keep input sample order/dataset balance instead of global confidence sort")
 
     p_s = sub.add_parser("score")
     p_s.add_argument("--annotator-a", type=Path, required=True)
@@ -166,7 +173,8 @@ def main() -> None:
 
     args = parser.parse_args()
     if args.cmd == "build":
-        cmd_build(args.candidates, args.out, args.limit, args.dataset, args.regime, args.run_name)
+        cmd_build(args.candidates, args.out, args.limit, args.dataset, args.regime, args.run_name,
+                  preserve_order=args.preserve_order)
     else:
         cmd_score(args.annotator_a, args.annotator_b, args.out)
 

@@ -1,0 +1,61 @@
+dataset,regime,run_name,fold,sample_idx,path,true_label,pred_label,confidence,selection_source
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,2,2415,trashnet/trash/trash124.jpg,trash,paper,0.99994636,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,2315,trashnet/plastic/plastic469.jpg,plastic,glass,0.9999374,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,2,2354,trashnet/plastic/plastic7.jpg,plastic,glass,0.99993074,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,2,482,trashnet/glass/glass170.jpg,glass,metal,0.9999267,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,798,trashnet/glass/glass455.jpg,glass,plastic,0.9999149,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,1863,trashnet/paper/paper6.jpg,paper,cardboard,0.9999137,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,2,1922,trashnet/plastic/plastic112.jpg,plastic,metal,0.99991286,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,1657,trashnet/paper/paper409.jpg,paper,cardboard,0.9999081,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,1072,trashnet/metal/metal250.jpg,metal,trash,0.9998826,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,256,trashnet/cardboard/cardboard33.jpg,cardboard,paper,0.99986744,highest_confidence
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,1,2325,trashnet/plastic/plastic478.jpg,plastic,trash,0.9993407,frequent_pair:plastic->trash
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,2,2307,trashnet/plastic/plastic461.jpg,plastic,trash,0.9977342,frequent_pair:plastic->trash
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,2,608,trashnet/glass/glass284.jpg,glass,plastic,0.9997366,frequent_pair:glass->plastic
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,636,trashnet/glass/glass309.jpg,glass,metal,0.99984634,frequent_pair:glass->metal
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,1,2304,trashnet/plastic/plastic459.jpg,plastic,trash,0.9950664,frequent_pair:plastic->trash
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,1627,trashnet/paper/paper382.jpg,paper,cardboard,0.99817324,frequent_pair:paper->cardboard
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,1,2015,trashnet/plastic/plastic198.jpg,plastic,glass,0.998771,frequent_pair:plastic->glass
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,682,trashnet/glass/glass350.jpg,glass,plastic,0.99961615,frequent_pair:glass->plastic
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,641,trashnet/glass/glass313.jpg,glass,metal,0.99984324,frequent_pair:glass->metal
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,1,2310,trashnet/plastic/plastic464.jpg,plastic,trash,0.99137187,frequent_pair:plastic->trash
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,1383,RealWaste/Metal/Metal_181.jpg,Metal,Plastic,0.9999796,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,38,RealWaste/Cardboard/Cardboard_133.jpg,Cardboard,Plastic,0.99997616,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,895,RealWaste/Glass/Glass_12.jpg,Glass,Plastic,0.99997437,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,2,1933,RealWaste/Metal/Metal_677.jpg,Metal,Plastic,0.99997365,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,1,3291,RealWaste/Plastic/Plastic_292.jpg,Plastic,Miscellaneous Trash,0.9999727,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,3357,RealWaste/Plastic/Plastic_351.jpg,Plastic,Metal,0.9999709,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,2200,RealWaste/Miscellaneous Trash/Miscellaneous Trash_205.jpg,Miscellaneous Trash,Plastic,0.99997056,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,4,4056,RealWaste/Textile Trash/Textile Trash_151.jpg,Textile Trash,Paper,0.9999666,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,1,2426,RealWaste/Miscellaneous Trash/Miscellaneous Trash_409.jpg,Miscellaneous Trash,Plastic,0.99996567,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,808,RealWaste/Food Organics/Food Organics_411.jpg,Food Organics,Vegetation,0.9999628,highest_confidence
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,2396,RealWaste/Miscellaneous Trash/Miscellaneous Trash_382.jpg,Miscellaneous Trash,Textile Trash,0.9999049,frequent_pair:Miscellaneous Trash->Textile Trash
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,3268,RealWaste/Plastic/Plastic_271.jpg,Plastic,Miscellaneous Trash,0.9998795,frequent_pair:Plastic->Miscellaneous Trash
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,4,2539,RealWaste/Miscellaneous Trash/Miscellaneous Trash_65.jpg,Miscellaneous Trash,Textile Trash,0.9997583,frequent_pair:Miscellaneous Trash->Textile Trash
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,1,3347,RealWaste/Plastic/Plastic_342.jpg,Plastic,Metal,0.9999362,frequent_pair:Plastic->Metal
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,3,1379,RealWaste/Metal/Metal_178.jpg,Metal,Plastic,0.99988246,frequent_pair:Metal->Plastic
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,3236,RealWaste/Plastic/Plastic_242.jpg,Plastic,Miscellaneous Trash,0.9993988,frequent_pair:Plastic->Miscellaneous Trash
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,4,2191,RealWaste/Miscellaneous Trash/Miscellaneous Trash_198.jpg,Miscellaneous Trash,Textile Trash,0.99974257,frequent_pair:Miscellaneous Trash->Textile Trash
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,2161,RealWaste/Miscellaneous Trash/Miscellaneous Trash_170.jpg,Miscellaneous Trash,Plastic,0.9999448,frequent_pair:Miscellaneous Trash->Plastic
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,0,3831,RealWaste/Plastic/Plastic_779.jpg,Plastic,Metal,0.99988425,frequent_pair:Plastic->Metal
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,4,1982,RealWaste/Metal/Metal_720.jpg,Metal,Plastic,0.99983764,frequent_pair:Metal->Plastic
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,4,1571,MMoRWaD/color_img/color_img/1572ic_M81H99T0L0C0D1.png,composite,plastic,0.9999672,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,4,1610,MMoRWaD/color_img/color_img/1611ic_M84H99T1L0C1D1.png,composite,plastic,0.99996233,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,4,1572,MMoRWaD/color_img/color_img/1573ic_M81H99T0L0C0D1.png,composite,plastic,0.9999598,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,0,2994,MMoRWaD/color_img/color_img/2995ic_M90H99T0L0C0D0.png,composite,paper_cardboard,0.9999554,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,0,3003,MMoRWaD/color_img/color_img/3004ic_M90H99T0L0C0D1.png,composite,metal,0.9999417,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,1,3198,MMoRWaD/color_img/color_img/3199ic_M07H99T0L0C1D1.png,plastic,paper_cardboard,0.99994123,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,0,2992,MMoRWaD/color_img/color_img/2993ic_M90H99T0L0C0D0.png,composite,paper_cardboard,0.99992704,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,1,2733,MMoRWaD/color_img/color_img/2734ic_M40H03T0L1C0D1.png,metal,paper_cardboard,0.9999163,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,4,1569,MMoRWaD/color_img/color_img/1570ic_M81H99T0L0C1D0.png,composite,plastic,0.9999107,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,1,1578,MMoRWaD/color_img/color_img/1579ic_M84H99T0L0C0D1.png,composite,plastic,0.99990165,highest_confidence
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,4,1492,MMoRWaD/color_img/color_img/1493ic_M21H99T0L0C0D1.png,paper_cardboard,plastic,0.99982303,frequent_pair:paper_cardboard->plastic
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,1,1641,MMoRWaD/color_img/color_img/1642ic_M41H99T0L0C0D1.png,metal,plastic,0.99984384,frequent_pair:metal->plastic
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,2,3272,MMoRWaD/color_img/color_img/3273ic_M20H41T0L0C0D0.png,paper_cardboard,plastic,0.99824107,frequent_pair:paper_cardboard->plastic
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,1,3197,MMoRWaD/color_img/color_img/3198ic_M07H99T0L0C1D0.png,plastic,paper_cardboard,0.99974686,frequent_pair:plastic->paper_cardboard
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,1,2745,MMoRWaD/color_img/color_img/2746ic_M41H99T0L0C0D0.png,metal,plastic,0.9998134,frequent_pair:metal->plastic
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,3,2914,MMoRWaD/color_img/color_img/2915ic_M21H99T0L0C0D1.png,paper_cardboard,plastic,0.99813485,frequent_pair:paper_cardboard->plastic
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,4,1278,MMoRWaD/color_img/color_img/1279ic_M05H99T0L0C1D0.png,plastic,paper_cardboard,0.99949753,frequent_pair:plastic->paper_cardboard
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,1,1339,MMoRWaD/color_img/color_img/1340ic_M41H99T0L0C0D0.png,metal,plastic,0.99970204,frequent_pair:metal->plastic
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,4,2959,MMoRWaD/color_img/color_img/2960ic_M81H00T0L0C0D1.png,composite,paper_cardboard,0.9998872,frequent_pair:composite->paper_cardboard
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,3,1382,MMoRWaD/color_img/color_img/1383ic_M20H99T0L0C0D1.png,paper_cardboard,plastic,0.9978415,frequent_pair:paper_cardboard->plastic
