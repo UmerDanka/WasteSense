@@ -1,0 +1,109 @@
+{
+  "n_paired": 60,
+  "exact_agreement": 0.4333,
+  "cohen_kappa": 0.1905,
+  "annotator_a": "Umer (results/summary/annotations/annotator_A_Umer.csv)",
+  "annotator_b": "Tan Lih Zhe (results/summary/annotations/annotator_B_Tan_Lih_Zhe.csv)",
+  "annotator_a_counts": {
+    "clear_prediction_error": 36,
+    "visual_ambiguity": 12,
+    "possible_label_issue": 12
+  },
+  "annotator_b_counts": {
+    "possible_label_issue": 16,
+    "visual_ambiguity": 20,
+    "clear_prediction_error": 18,
+    "mixed_materials": 6
+  },
+  "per_dataset": {
+    "mmorwad": {
+      "n": 20,
+      "exact_agreement": 0.4,
+      "cohen_kappa": 0.1864,
+      "annotator_a_counts": {
+        "clear_prediction_error": 10,
+        "visual_ambiguity": 5,
+        "possible_label_issue": 5
+      },
+      "annotator_b_counts": {
+        "possible_label_issue": 11,
+        "visual_ambiguity": 8,
+        "clear_prediction_error": 1
+      }
+    },
+    "realwaste": {
+      "n": 20,
+      "exact_agreement": 0.45,
+      "cohen_kappa": 0.2086,
+      "annotator_a_counts": {
+        "clear_prediction_error": 11,
+        "possible_label_issue": 6,
+        "visual_ambiguity": 3
+      },
+      "annotator_b_counts": {
+        "visual_ambiguity": 7,
+        "possible_label_issue": 4,
+        "clear_prediction_error": 7,
+        "mixed_materials": 2
+      }
+    },
+    "trashnet": {
+      "n": 20,
+      "exact_agreement": 0.45,
+      "cohen_kappa": 0.0393,
+      "annotator_a_counts": {
+        "visual_ambiguity": 4,
+        "clear_prediction_error": 15,
+        "possible_label_issue": 1
+      },
+      "annotator_b_counts": {
+        "visual_ambiguity": 5,
+        "clear_prediction_error": 10,
+        "mixed_materials": 4,
+        "possible_label_issue": 1
+      }
+    }
+  },
+  "main_disagreement_pairs": [
+    {
+      "a": "clear_prediction_error",
+      "b": "visual_ambiguity",
+      "n": 12
+    },
+    {
+      "a": "clear_prediction_error",
+      "b": "possible_label_issue",
+      "n": 5
+    },
+    {
+      "a": "clear_prediction_error",
+      "b": "mixed_materials",
+      "n": 5
+    },
+    {
+      "a": "visual_ambiguity",
+      "b": "possible_label_issue",
+      "n": 4
+    },
+    {
+      "a": "possible_label_issue",
+      "b": "visual_ambiguity",
+      "n": 3
+    },
+    {
+      "a": "possible_label_issue",
+      "b": "clear_prediction_error",
+      "n": 2
+    },
+    {
+      "a": "visual_ambiguity",
+      "b": "clear_prediction_error",
+      "n": 2
+    },
+    {
+      "a": "visual_ambiguity",
+      "b": "mixed_materials",
+      "n": 1
+    }
+  ]
+}
