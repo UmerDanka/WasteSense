@@ -11,7 +11,7 @@
     "param_scope": "vision_encoder_plus_classifier_head (excludes any detached text tower such as SigLIP 2 text encoder)"
   },
   "environment": {
-    "git_commit": "dba354706f30fc9e69541d35dab4787863739cce",
+    "git_commit": "4e1f19a094fa2912f31d846eb232f8eb8fb2c490",
     "python": "3.12.10",
     "torch": "2.6.0+cu126",
     "torchvision": "0.21.0+cu126",
@@ -34,89 +34,89 @@
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 25.592,
-        "median_ms": 25.386,
-        "p95_ms": 27.653,
-        "p99_ms": 29.956
+        "mean_ms": 52.615,
+        "median_ms": 48.707,
+        "p95_ms": 84.608,
+        "p99_ms": 91.843
       },
       "h2d_transfer": {
-        "mean_ms": 0.33,
-        "median_ms": 0.329,
-        "p95_ms": 0.397,
-        "p99_ms": 0.445
+        "mean_ms": 0.906,
+        "median_ms": 0.892,
+        "p95_ms": 1.507,
+        "p99_ms": 1.73
       },
       "forward_inference": {
-        "mean_ms": 10.061,
-        "median_ms": 9.456,
-        "p95_ms": 12.697,
-        "p99_ms": 13.16
+        "mean_ms": 32.233,
+        "median_ms": 30.905,
+        "p95_ms": 49.6,
+        "p99_ms": 53.901
       },
       "prediction_readback": {
-        "mean_ms": 0.128,
-        "median_ms": 0.115,
-        "p95_ms": 0.185,
-        "p99_ms": 0.257
+        "mean_ms": 0.365,
+        "median_ms": 0.306,
+        "p95_ms": 0.578,
+        "p99_ms": 1.273
       },
       "total_end_to_end": {
-        "mean_ms": 36.11,
-        "median_ms": 35.419,
-        "p95_ms": 39.9,
-        "p99_ms": 42.875
+        "mean_ms": 86.12,
+        "median_ms": 83.283,
+        "p95_ms": 114.591,
+        "p99_ms": 132.305
       },
-      "throughput_b1_img_s": 27.69,
+      "throughput_b1_img_s": 11.61,
       "peak_vram_b1_mb": 59.3,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 1615.14,
+      "throughput_batch_img_s": 1272.35,
       "peak_vram_batch_mb": 230.3
     },
     {
       "model_key": "convnextv2_base",
-      "profile_id": "convnextv2_base_r384",
+      "profile_id": "convnextv2_base_r224",
       "display_name": "ConvNeXt V2-Base",
-      "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+      "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k",
       "family": "CNN",
       "param_scope": "vision_encoder_plus_classifier_head",
-      "img_size": 384,
+      "img_size": 224,
       "total_params": 87698950,
       "params_m": 87.7,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 23.203,
-        "median_ms": 22.902,
-        "p95_ms": 25.725,
-        "p99_ms": 26.453
+        "mean_ms": 46.533,
+        "median_ms": 42.456,
+        "p95_ms": 68.887,
+        "p99_ms": 82.665
       },
       "h2d_transfer": {
-        "mean_ms": 0.446,
-        "median_ms": 0.426,
-        "p95_ms": 0.571,
-        "p99_ms": 0.643
+        "mean_ms": 0.579,
+        "median_ms": 0.539,
+        "p95_ms": 0.843,
+        "p99_ms": 1.317
       },
       "forward_inference": {
-        "mean_ms": 22.717,
-        "median_ms": 22.936,
-        "p95_ms": 25.834,
-        "p99_ms": 26.575
+        "mean_ms": 58.554,
+        "median_ms": 54.551,
+        "p95_ms": 83.211,
+        "p99_ms": 118.123
       },
       "prediction_readback": {
-        "mean_ms": 0.174,
-        "median_ms": 0.155,
-        "p95_ms": 0.331,
-        "p99_ms": 0.344
+        "mean_ms": 0.326,
+        "median_ms": 0.282,
+        "p95_ms": 0.518,
+        "p99_ms": 0.983
       },
       "total_end_to_end": {
-        "mean_ms": 46.54,
-        "median_ms": 46.535,
-        "p95_ms": 51.505,
-        "p99_ms": 53.788
+        "mean_ms": 105.993,
+        "median_ms": 100.958,
+        "p95_ms": 150.178,
+        "p99_ms": 182.786
       },
-      "throughput_b1_img_s": 21.49,
-      "peak_vram_b1_mb": 531.2,
+      "throughput_b1_img_s": 9.43,
+      "peak_vram_b1_mb": 516.9,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 80.68,
-      "peak_vram_batch_mb": 2272.9
+      "throughput_batch_img_s": 221.79,
+      "peak_vram_batch_mb": 1002.0
     },
     {
       "model_key": "vit_b16",
@@ -132,40 +132,40 @@
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 20.758,
-        "median_ms": 20.245,
-        "p95_ms": 22.472,
-        "p99_ms": 26.312
+        "mean_ms": 46.317,
+        "median_ms": 43.322,
+        "p95_ms": 71.54,
+        "p99_ms": 78.101
       },
       "h2d_transfer": {
-        "mean_ms": 0.299,
-        "median_ms": 0.295,
-        "p95_ms": 0.385,
-        "p99_ms": 0.41
+        "mean_ms": 0.567,
+        "median_ms": 0.524,
+        "p95_ms": 0.833,
+        "p99_ms": 1.076
       },
       "forward_inference": {
-        "mean_ms": 8.17,
-        "median_ms": 8.46,
-        "p95_ms": 9.333,
-        "p99_ms": 9.726
+        "mean_ms": 23.52,
+        "median_ms": 22.6,
+        "p95_ms": 37.96,
+        "p99_ms": 44.301
       },
       "prediction_readback": {
-        "mean_ms": 0.181,
-        "median_ms": 0.166,
-        "p95_ms": 0.264,
-        "p99_ms": 0.359
+        "mean_ms": 0.463,
+        "median_ms": 0.408,
+        "p95_ms": 0.795,
+        "p99_ms": 1.203
       },
       "total_end_to_end": {
-        "mean_ms": 29.408,
-        "median_ms": 29.141,
-        "p95_ms": 31.616,
-        "p99_ms": 34.21
+        "mean_ms": 70.866,
+        "median_ms": 68.218,
+        "p95_ms": 102.717,
+        "p99_ms": 114.056
       },
-      "throughput_b1_img_s": 34.0,
+      "throughput_b1_img_s": 14.11,
       "peak_vram_b1_mb": 520.1,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 511.89,
-      "peak_vram_batch_mb": 669.9
+      "throughput_batch_img_s": 492.22,
+      "peak_vram_batch_mb": 671.2
     },
     {
       "model_key": "dinov3_base",
@@ -181,143 +181,94 @@
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 22.157,
-        "median_ms": 21.881,
-        "p95_ms": 23.427,
-        "p99_ms": 25.899
+        "mean_ms": 58.493,
+        "median_ms": 44.159,
+        "p95_ms": 143.473,
+        "p99_ms": 272.011
       },
       "h2d_transfer": {
-        "mean_ms": 0.347,
-        "median_ms": 0.335,
-        "p95_ms": 0.443,
-        "p99_ms": 0.476
+        "mean_ms": 0.695,
+        "median_ms": 0.522,
+        "p95_ms": 1.027,
+        "p99_ms": 3.293
       },
       "forward_inference": {
-        "mean_ms": 12.187,
-        "median_ms": 12.212,
-        "p95_ms": 14.049,
-        "p99_ms": 14.738
+        "mean_ms": 41.465,
+        "median_ms": 31.805,
+        "p95_ms": 98.337,
+        "p99_ms": 152.55
       },
       "prediction_readback": {
-        "mean_ms": 0.204,
-        "median_ms": 0.183,
-        "p95_ms": 0.335,
-        "p99_ms": 0.39
+        "mean_ms": 0.423,
+        "median_ms": 0.311,
+        "p95_ms": 0.852,
+        "p99_ms": 1.291
       },
       "total_end_to_end": {
-        "mean_ms": 34.896,
-        "median_ms": 34.537,
-        "p95_ms": 37.957,
-        "p99_ms": 39.043
+        "mean_ms": 101.076,
+        "median_ms": 77.21,
+        "p95_ms": 223.789,
+        "p99_ms": 416.743
       },
-      "throughput_b1_img_s": 28.66,
+      "throughput_b1_img_s": 9.89,
       "peak_vram_b1_mb": 520.8,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 281.66,
-      "peak_vram_batch_mb": 726.9
+      "throughput_batch_img_s": 266.54,
+      "peak_vram_batch_mb": 726.8
     },
     {
       "model_key": "siglip2_base",
-      "profile_id": "siglip2_base_r384",
+      "profile_id": "siglip2_base_r256",
       "display_name": "SigLIP 2-Base",
-      "timm_id": "vit_base_patch16_siglip_384.v2_webli",
+      "timm_id": "vit_base_patch16_siglip_256.v2_webli",
       "family": "ViT",
       "param_scope": "vision_encoder_plus_classifier_head",
-      "img_size": 384,
-      "total_params": 93180678,
-      "params_m": 93.18,
+      "img_size": 256,
+      "total_params": 92934918,
+      "params_m": 92.93,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 22.068,
-        "median_ms": 21.804,
-        "p95_ms": 23.839,
-        "p99_ms": 24.869
+        "mean_ms": 45.813,
+        "median_ms": 44.719,
+        "p95_ms": 60.66,
+        "p99_ms": 77.222
       },
       "h2d_transfer": {
-        "mean_ms": 0.447,
-        "median_ms": 0.44,
-        "p95_ms": 0.565,
-        "p99_ms": 0.581
+        "mean_ms": 0.593,
+        "median_ms": 0.509,
+        "p95_ms": 0.928,
+        "p99_ms": 2.358
       },
       "forward_inference": {
-        "mean_ms": 12.316,
-        "median_ms": 12.464,
-        "p95_ms": 13.245,
-        "p99_ms": 13.288
+        "mean_ms": 29.063,
+        "median_ms": 26.72,
+        "p95_ms": 42.211,
+        "p99_ms": 59.833
       },
       "prediction_readback": {
-        "mean_ms": 0.219,
-        "median_ms": 0.188,
-        "p95_ms": 0.359,
-        "p99_ms": 0.446
+        "mean_ms": 0.477,
+        "median_ms": 0.433,
+        "p95_ms": 0.765,
+        "p99_ms": 0.99
       },
       "total_end_to_end": {
-        "mean_ms": 35.049,
-        "median_ms": 34.826,
-        "p95_ms": 37.605,
-        "p99_ms": 38.242
+        "mean_ms": 75.946,
+        "median_ms": 73.084,
+        "p95_ms": 104.284,
+        "p99_ms": 135.937
       },
-      "throughput_b1_img_s": 28.53,
-      "peak_vram_b1_mb": 565.2,
+      "throughput_b1_img_s": 13.17,
+      "peak_vram_b1_mb": 560.7,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 153.99,
-      "peak_vram_batch_mb": 1023.8
-    },
-    {
-      "model_key": "eva02_base",
-      "profile_id": "eva02_base_r448",
-      "display_name": "EVA-02 Base (WasteSense)",
-      "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
-      "family": "ViT",
-      "param_scope": "vision_encoder_plus_classifier_head",
-      "img_size": 448,
-      "total_params": 86353158,
-      "params_m": 86.35,
-      "precision": "torch.bfloat16",
-      "warmup_iters": 20,
-      "timed_iters": 100,
-      "preprocess": {
-        "mean_ms": 23.717,
-        "median_ms": 23.238,
-        "p95_ms": 25.37,
-        "p99_ms": 28.401
-      },
-      "h2d_transfer": {
-        "mean_ms": 0.495,
-        "median_ms": 0.485,
-        "p95_ms": 0.614,
-        "p99_ms": 0.653
-      },
-      "forward_inference": {
-        "mean_ms": 23.366,
-        "median_ms": 23.355,
-        "p95_ms": 24.216,
-        "p99_ms": 24.358
-      },
-      "prediction_readback": {
-        "mean_ms": 0.255,
-        "median_ms": 0.232,
-        "p95_ms": 0.401,
-        "p99_ms": 0.449
-      },
-      "total_end_to_end": {
-        "mean_ms": 47.833,
-        "median_ms": 47.426,
-        "p95_ms": 49.769,
-        "p99_ms": 51.879
-      },
-      "throughput_b1_img_s": 20.91,
-      "peak_vram_b1_mb": 562.2,
-      "throughput_batch_size": 32,
-      "throughput_batch_img_s": 56.19,
-      "peak_vram_batch_mb": 1697.4
+      "throughput_batch_img_s": 349.82,
+      "peak_vram_batch_mb": 752.4
     },
     {
       "model_key": "eva02_base",
       "profile_id": "eva02_base_r224",
-      "display_name": "EVA-02 Base (WasteSense) (224px)",
+      "display_name": "EVA-02 Base",
       "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
       "family": "ViT",
       "param_scope": "vision_encoder_plus_classifier_head",
@@ -328,40 +279,236 @@
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 21.558,
-        "median_ms": 21.211,
-        "p95_ms": 23.028,
-        "p99_ms": 26.062
+        "mean_ms": 47.816,
+        "median_ms": 45.222,
+        "p95_ms": 74.985,
+        "p99_ms": 89.951
       },
       "h2d_transfer": {
-        "mean_ms": 0.299,
-        "median_ms": 0.291,
-        "p95_ms": 0.385,
-        "p99_ms": 0.397
+        "mean_ms": 0.504,
+        "median_ms": 0.459,
+        "p95_ms": 0.771,
+        "p99_ms": 1.265
       },
       "forward_inference": {
-        "mean_ms": 14.685,
-        "median_ms": 14.381,
-        "p95_ms": 17.303,
-        "p99_ms": 19.157
+        "mean_ms": 42.849,
+        "median_ms": 38.666,
+        "p95_ms": 69.231,
+        "p99_ms": 84.753
       },
       "prediction_readback": {
-        "mean_ms": 0.145,
-        "median_ms": 0.134,
-        "p95_ms": 0.232,
-        "p99_ms": 0.276
+        "mean_ms": 0.352,
+        "median_ms": 0.293,
+        "p95_ms": 0.61,
+        "p99_ms": 0.869
       },
       "total_end_to_end": {
-        "mean_ms": 36.688,
-        "median_ms": 35.975,
-        "p95_ms": 39.976,
-        "p99_ms": 43.381
+        "mean_ms": 91.521,
+        "median_ms": 86.908,
+        "p95_ms": 128.465,
+        "p99_ms": 186.17
       },
-      "throughput_b1_img_s": 27.26,
+      "throughput_b1_img_s": 10.93,
       "peak_vram_b1_mb": 519.8,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 238.51,
-      "peak_vram_batch_mb": 812.0
+      "throughput_batch_img_s": 234.76,
+      "peak_vram_batch_mb": 812.7
+    },
+    {
+      "model_key": "convnextv2_base_384",
+      "profile_id": "convnextv2_base_384_r384",
+      "display_name": "ConvNeXt V2-Base (384px)",
+      "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+      "family": "CNN",
+      "param_scope": "vision_encoder_plus_classifier_head",
+      "img_size": 384,
+      "total_params": 87698950,
+      "params_m": 87.7,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 20,
+      "timed_iters": 100,
+      "preprocess": {
+        "mean_ms": 44.352,
+        "median_ms": 41.015,
+        "p95_ms": 69.884,
+        "p99_ms": 73.104
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.738,
+        "median_ms": 0.635,
+        "p95_ms": 1.129,
+        "p99_ms": 2.002
+      },
+      "forward_inference": {
+        "mean_ms": 54.506,
+        "median_ms": 49.04,
+        "p95_ms": 86.693,
+        "p99_ms": 111.347
+      },
+      "prediction_readback": {
+        "mean_ms": 0.318,
+        "median_ms": 0.264,
+        "p95_ms": 0.627,
+        "p99_ms": 0.804
+      },
+      "total_end_to_end": {
+        "mean_ms": 99.915,
+        "median_ms": 91.996,
+        "p95_ms": 148.412,
+        "p99_ms": 181.109
+      },
+      "throughput_b1_img_s": 10.01,
+      "peak_vram_b1_mb": 531.2,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 74.77,
+      "peak_vram_batch_mb": 2272.9
+    },
+    {
+      "model_key": "siglip2_base_384",
+      "profile_id": "siglip2_base_384_r384",
+      "display_name": "SigLIP 2-Base (384px)",
+      "timm_id": "vit_base_patch16_siglip_384.v2_webli",
+      "family": "ViT",
+      "param_scope": "vision_encoder_plus_classifier_head",
+      "img_size": 384,
+      "total_params": 93180678,
+      "params_m": 93.18,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 20,
+      "timed_iters": 100,
+      "preprocess": {
+        "mean_ms": 46.257,
+        "median_ms": 43.385,
+        "p95_ms": 64.537,
+        "p99_ms": 84.365
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.735,
+        "median_ms": 0.633,
+        "p95_ms": 1.343,
+        "p99_ms": 1.645
+      },
+      "forward_inference": {
+        "mean_ms": 25.543,
+        "median_ms": 25.571,
+        "p95_ms": 33.447,
+        "p99_ms": 43.369
+      },
+      "prediction_readback": {
+        "mean_ms": 0.47,
+        "median_ms": 0.404,
+        "p95_ms": 0.714,
+        "p99_ms": 2.417
+      },
+      "total_end_to_end": {
+        "mean_ms": 73.006,
+        "median_ms": 69.072,
+        "p95_ms": 99.404,
+        "p99_ms": 114.404
+      },
+      "throughput_b1_img_s": 13.7,
+      "peak_vram_b1_mb": 565.2,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 136.5,
+      "peak_vram_batch_mb": 1025.2
+    },
+    {
+      "model_key": "eva02_base_448",
+      "profile_id": "eva02_base_448_r448",
+      "display_name": "EVA-02 Base (448px)",
+      "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
+      "family": "ViT",
+      "param_scope": "vision_encoder_plus_classifier_head",
+      "img_size": 448,
+      "total_params": 86353158,
+      "params_m": 86.35,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 20,
+      "timed_iters": 100,
+      "preprocess": {
+        "mean_ms": 47.822,
+        "median_ms": 43.174,
+        "p95_ms": 72.03,
+        "p99_ms": 83.897
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.884,
+        "median_ms": 0.769,
+        "p95_ms": 1.46,
+        "p99_ms": 1.763
+      },
+      "forward_inference": {
+        "mean_ms": 42.39,
+        "median_ms": 38.208,
+        "p95_ms": 63.028,
+        "p99_ms": 82.553
+      },
+      "prediction_readback": {
+        "mean_ms": 0.338,
+        "median_ms": 0.297,
+        "p95_ms": 0.565,
+        "p99_ms": 1.032
+      },
+      "total_end_to_end": {
+        "mean_ms": 91.434,
+        "median_ms": 86.536,
+        "p95_ms": 130.912,
+        "p99_ms": 148.886
+      },
+      "throughput_b1_img_s": 10.94,
+      "peak_vram_b1_mb": 562.2,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 51.97,
+      "peak_vram_batch_mb": 1697.4
+    },
+    {
+      "model_key": "siglip2_base_512",
+      "profile_id": "siglip2_base_512_r512",
+      "display_name": "SigLIP 2-Base (512px)",
+      "timm_id": "vit_base_patch16_siglip_512.v2_webli",
+      "family": "ViT",
+      "param_scope": "vision_encoder_plus_classifier_head",
+      "img_size": 512,
+      "total_params": 93524742,
+      "params_m": 93.52,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 20,
+      "timed_iters": 100,
+      "preprocess": {
+        "mean_ms": 48.564,
+        "median_ms": 43.632,
+        "p95_ms": 73.182,
+        "p99_ms": 80.128
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.964,
+        "median_ms": 0.866,
+        "p95_ms": 1.55,
+        "p99_ms": 1.73
+      },
+      "forward_inference": {
+        "mean_ms": 27.884,
+        "median_ms": 26.896,
+        "p95_ms": 33.17,
+        "p99_ms": 38.295
+      },
+      "prediction_readback": {
+        "mean_ms": 0.429,
+        "median_ms": 0.403,
+        "p95_ms": 0.686,
+        "p99_ms": 0.841
+      },
+      "total_end_to_end": {
+        "mean_ms": 77.841,
+        "median_ms": 72.018,
+        "p95_ms": 110.519,
+        "p99_ms": 121.31
+      },
+      "throughput_b1_img_s": 12.85,
+      "peak_vram_b1_mb": 571.3,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 68.38,
+      "peak_vram_batch_mb": 1405.7
     }
   ]
 }

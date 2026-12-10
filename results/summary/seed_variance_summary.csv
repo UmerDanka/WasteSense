@@ -1,0 +1,4 @@
+dataset,regime,model_key,ft_mode,img_size,fold,seeds,n_seeds,acc_mean,acc_seed_sd,macro_f1_mean,macro_f1_seed_sd,worst_rec_mean,worst_rec_seed_sd
+mmorwad,group_item_5fold,dinov3_base,full_ft,256,0,"[42, 43, 44]",3,88.35,1.44,81.08,2.54,60.22,11.14
+realwaste,group_sscd060_dino084_5fold,dinov3_base,full_ft,256,0,"[42, 43, 44]",3,94.6,0.26,95.09,0.44,85.19,1.54
+trashnet,group_sscd060_dino084_5fold,dinov3_base,full_ft,256,0,"[42, 43, 44]",3,97.56,0.6,96.98,0.8,88.89,3.7

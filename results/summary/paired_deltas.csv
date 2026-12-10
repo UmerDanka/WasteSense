@@ -1,0 +1,6 @@
+comparison_type,dataset,lhs,rhs,n_paired_folds,delta_acc_mean,delta_acc_sd,delta_f1_mean,delta_f1_sd
+group_minus_random,mmorwad,group_item_5fold/dinov3_base_full_ft_r256_s42,random_5fold/dinov3_base_full_ft_r256_s42,5,-1.3,3.21,-2.68,6.22
+group_minus_random,realwaste,group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s42,random_5fold/dinov3_base_full_ft_r256_s42,5,-0.53,0.92,-0.53,0.91
+group_minus_random,realwaste,group_sscd060_dino084_5fold/siglip2_base_384_full_ft_r384_s42,random_5fold/siglip2_base_384_full_ft_r384_s42,5,-0.34,0.25,-0.27,0.48
+group_minus_random,trashnet,group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s42,random_5fold/dinov3_base_full_ft_r256_s42,5,-0.44,1.27,-0.46,1.94
+group_minus_random,trashnet,group_sscd060_dino084_5fold/siglip2_base_384_full_ft_r384_s42,random_5fold/siglip2_base_384_full_ft_r384_s42,5,0.2,1.67,-0.08,2.53

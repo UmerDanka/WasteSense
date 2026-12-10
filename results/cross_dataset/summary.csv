@@ -1,0 +1,37 @@
+model_key,display_name,img_size,source_dataset,target_dataset,num_samples,num_canonical_classes,masked_accuracy,masked_macro_f1,masked_worst_class_recall,unmasked_accuracy,unmasked_macro_f1,pct_predicted_outside_shared
+dinov3_base,DINOv3-Base,256,trashnet,realwaste,3092,5,0.740944,0.697374,0.32321,0.713454,0.692096,5.66
+dinov3_base,DINOv3-Base,256,realwaste,trashnet,2387,5,0.857143,0.856206,0.686071,0.847507,0.853445,1.59
+dinov3_base,DINOv3-Base,256,trashnet,mmorwad,3096,4,0.172804,0.082722,0.0,0.172804,0.082722,0.0
+dinov3_base,DINOv3-Base,256,mmorwad,trashnet,2387,4,0.535819,0.460485,0.0489,0.534981,0.460934,0.42
+dinov3_base,DINOv3-Base,256,realwaste,mmorwad,3096,4,0.153101,0.066387,0.0,0.153101,0.066387,0.0
+dinov3_base,DINOv3-Base,256,mmorwad,realwaste,3092,4,0.497736,0.455431,0.1,0.47348,0.452082,8.12
+siglip2_base_384,SigLIP 2-Base (384px),384,trashnet,realwaste,3092,5,0.768111,0.742399,0.43167,0.741915,0.739596,5.72
+siglip2_base_384,SigLIP 2-Base (384px),384,realwaste,trashnet,2387,5,0.723083,0.715142,0.405405,0.705488,0.716727,5.28
+siglip2_base_384,SigLIP 2-Base (384px),384,trashnet,mmorwad,3096,4,0.57332,0.524705,0.135246,0.57332,0.524899,0.13
+siglip2_base_384,SigLIP 2-Base (384px),384,mmorwad,trashnet,2387,4,0.513196,0.488328,0.238,0.513196,0.488453,0.08
+siglip2_base_384,SigLIP 2-Base (384px),384,realwaste,mmorwad,3096,4,0.184432,0.244292,0.006748,0.184432,0.244292,0.0
+siglip2_base_384,SigLIP 2-Base (384px),384,mmorwad,realwaste,3092,4,0.565977,0.520066,0.188095,0.561125,0.518368,1.13
+siglip2_base_512,SigLIP 2-Base (512px),512,trashnet,realwaste,3092,5,0.771992,0.744218,0.422993,0.728331,0.728209,7.28
+siglip2_base_512,SigLIP 2-Base (512px),512,realwaste,trashnet,2387,5,0.731043,0.730714,0.561331,0.715124,0.72612,3.18
+siglip2_base_512,SigLIP 2-Base (512px),512,trashnet,mmorwad,3096,4,0.218669,0.29204,0.008197,0.218669,0.29204,0.0
+siglip2_base_512,SigLIP 2-Base (512px),512,mmorwad,trashnet,2387,4,0.529535,0.495884,0.14,0.529116,0.496057,0.29
+siglip2_base_512,SigLIP 2-Base (512px),512,realwaste,mmorwad,3096,4,0.205426,0.285716,0.02879,0.205103,0.285626,0.23
+siglip2_base_512,SigLIP 2-Base (512px),512,mmorwad,realwaste,3092,4,0.573415,0.535599,0.209524,0.56533,0.532316,1.71
+eva02_base_448,EVA-02 Base (448px),448,trashnet,realwaste,3092,5,0.757439,0.726584,0.466377,0.727684,0.724365,6.31
+eva02_base_448,EVA-02 Base (448px),448,realwaste,trashnet,2387,5,0.857981,0.860159,0.703704,0.851697,0.859466,1.3
+eva02_base_448,EVA-02 Base (448px),448,trashnet,mmorwad,3096,4,0.340762,0.354112,0.028689,0.340762,0.354112,0.0
+eva02_base_448,EVA-02 Base (448px),448,mmorwad,trashnet,2387,4,0.767491,0.781951,0.685055,0.762463,0.780954,0.92
+eva02_base_448,EVA-02 Base (448px),448,realwaste,mmorwad,3096,4,0.290052,0.214052,0.0,0.290052,0.214052,0.0
+eva02_base_448,EVA-02 Base (448px),448,mmorwad,realwaste,3092,4,0.723157,0.7106,0.497619,0.704075,0.705916,3.62
+convnextv2_base_384,ConvNeXt V2-Base (384px),384,trashnet,realwaste,3092,5,0.717335,0.673197,0.40564,0.660091,0.66906,14.17
+convnextv2_base_384,ConvNeXt V2-Base (384px),384,realwaste,trashnet,2387,5,0.745706,0.749664,0.506734,0.735651,0.750175,2.76
+convnextv2_base_384,ConvNeXt V2-Base (384px),384,trashnet,mmorwad,3096,4,0.380491,0.410781,0.077869,0.380814,0.411126,0.19
+convnextv2_base_384,ConvNeXt V2-Base (384px),384,mmorwad,trashnet,2387,4,0.608295,0.606233,0.39,0.596984,0.600502,2.85
+convnextv2_base_384,ConvNeXt V2-Base (384px),384,realwaste,mmorwad,3096,4,0.207041,0.155629,0.045161,0.207041,0.155629,0.0
+convnextv2_base_384,ConvNeXt V2-Base (384px),384,mmorwad,realwaste,3092,4,0.594114,0.538742,0.145238,0.547219,0.515687,9.93
+mobilenetv4,MobileNetV4-Conv-M,256,trashnet,realwaste,3092,5,0.509702,0.484566,0.314286,0.467335,0.468603,9.9
+mobilenetv4,MobileNetV4-Conv-M,256,realwaste,trashnet,2387,5,0.474235,0.482015,0.379653,0.460411,0.481051,5.57
+mobilenetv4,MobileNetV4-Conv-M,256,trashnet,mmorwad,3096,4,0.209948,0.166843,0.008197,0.209948,0.166885,0.06
+mobilenetv4,MobileNetV4-Conv-M,256,mmorwad,trashnet,2387,4,0.403016,0.263612,0.002445,0.403016,0.263612,0.0
+mobilenetv4,MobileNetV4-Conv-M,256,realwaste,mmorwad,3096,4,0.162145,0.105753,0.006748,0.161822,0.10563,0.03
+mobilenetv4,MobileNetV4-Conv-M,256,mmorwad,realwaste,3092,4,0.449547,0.290644,0.0,0.44793,0.290125,0.42

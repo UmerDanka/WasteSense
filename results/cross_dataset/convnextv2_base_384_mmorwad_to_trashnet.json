@@ -1,0 +1,70 @@
+{
+  "checkpoint": "C:\\Users\\Umer\\repository\\waste\\results\\mmorwad\\group_item_5fold\\convnextv2_base_384_full_ft_r384_s42\\fold_0\\best_model.pt",
+  "source_dataset": "mmorwad",
+  "target_dataset": "trashnet",
+  "target_split": "all",
+  "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+  "img_size": 384,
+  "n_target_samples": 2387,
+  "canonical_classes": [
+    "glass",
+    "metal",
+    "paper_cardboard",
+    "plastic"
+  ],
+  "source_to_canonical": {
+    "paper_cardboard": "paper_cardboard",
+    "glass": "glass",
+    "metal": "metal",
+    "plastic": "plastic"
+  },
+  "target_to_canonical": {
+    "cardboard": "paper_cardboard",
+    "paper": "paper_cardboard",
+    "glass": "glass",
+    "metal": "metal",
+    "plastic": "plastic"
+  },
+  "masked_shared_classes": {
+    "accuracy": 0.608295,
+    "macro_f1": 0.606233,
+    "worst_class_recall": 0.39,
+    "per_class": {
+      "glass": {
+        "precision": 0.975,
+        "recall": 0.39,
+        "f1": 0.557143,
+        "support": 500
+      },
+      "metal": {
+        "precision": 0.791367,
+        "recall": 0.537897,
+        "f1": 0.640466,
+        "support": 409
+      },
+      "paper_cardboard": {
+        "precision": 0.888889,
+        "recall": 0.601805,
+        "f1": 0.717703,
+        "support": 997
+      },
+      "plastic": {
+        "precision": 0.354133,
+        "recall": 0.908524,
+        "f1": 0.509621,
+        "support": 481
+      }
+    }
+  },
+  "unmasked_full_output": {
+    "accuracy": 0.596984,
+    "macro_f1": 0.600502,
+    "pct_predicted_outside_shared": 2.85,
+    "per_class_recall": {
+      "glass": 0.39,
+      "metal": 0.506112,
+      "paper_cardboard": 0.591775,
+      "plastic": 0.900208
+    }
+  }
+}

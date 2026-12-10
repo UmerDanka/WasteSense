@@ -1,0 +1,5537 @@
+{
+  "mmorwad/group_item_5fold/convnextv2_base_384_full_ft_r384_s42": {
+    "n_oof": 3300,
+    "ece": 0.062963,
+    "aurc": 0.021327,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.38073,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 9,
+        "avg_conf": 0.46704,
+        "accuracy": 0.44444
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 37,
+        "avg_conf": 0.55447,
+        "accuracy": 0.67568
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 51,
+        "avg_conf": 0.65913,
+        "accuracy": 0.45098
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 64,
+        "avg_conf": 0.74933,
+        "accuracy": 0.54688
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 85,
+        "avg_conf": 0.85836,
+        "accuracy": 0.68235
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 3053,
+        "avg_conf": 0.9958,
+        "accuracy": 0.94202
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.38073,
+        "risk_error_rate": 0.084545,
+        "selective_accuracy": 0.915455
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.80592,
+        "risk_error_rate": 0.065072,
+        "selective_accuracy": 0.934928
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.95063,
+        "risk_error_rate": 0.051178,
+        "selective_accuracy": 0.948822
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.98559,
+        "risk_error_rate": 0.039572,
+        "selective_accuracy": 0.960428
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.99513,
+        "risk_error_rate": 0.032955,
+        "selective_accuracy": 0.967045
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.99912,
+        "risk_error_rate": 0.025541,
+        "selective_accuracy": 0.974459
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99986,
+        "risk_error_rate": 0.021717,
+        "selective_accuracy": 0.978283
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99997,
+        "risk_error_rate": 0.016364,
+        "selective_accuracy": 0.983636
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/convnextv2_base_full_ft_r224_s42": {
+    "n_oof": 3300,
+    "ece": 0.081634,
+    "aurc": 0.021369,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.35484,
+        "accuracy": 1.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 10,
+        "avg_conf": 0.46066,
+        "accuracy": 0.3
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 32,
+        "avg_conf": 0.55648,
+        "accuracy": 0.46875
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 41,
+        "avg_conf": 0.64965,
+        "accuracy": 0.43902
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 37,
+        "avg_conf": 0.75828,
+        "accuracy": 0.48649
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 71,
+        "avg_conf": 0.85442,
+        "accuracy": 0.47887
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 3108,
+        "avg_conf": 0.99677,
+        "accuracy": 0.92632
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.35484,
+        "risk_error_rate": 0.100606,
+        "selective_accuracy": 0.899394
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.87058,
+        "risk_error_rate": 0.077512,
+        "selective_accuracy": 0.922488
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.97424,
+        "risk_error_rate": 0.059933,
+        "selective_accuracy": 0.940067
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.99618,
+        "risk_error_rate": 0.046702,
+        "selective_accuracy": 0.953298
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.999,
+        "risk_error_rate": 0.035985,
+        "selective_accuracy": 0.964015
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.99991,
+        "risk_error_rate": 0.025108,
+        "selective_accuracy": 0.974892
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.019192,
+        "selective_accuracy": 0.980808
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.010909,
+        "selective_accuracy": 0.989091
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/dinov3_base_full_ft_r256_s42": {
+    "n_oof": 3300,
+    "ece": 0.081848,
+    "aurc": 0.028494,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 2,
+        "avg_conf": 0.36772,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 15,
+        "avg_conf": 0.4616,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 54,
+        "avg_conf": 0.54601,
+        "accuracy": 0.44444
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 61,
+        "avg_conf": 0.65341,
+        "accuracy": 0.59016
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 70,
+        "avg_conf": 0.74886,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 111,
+        "avg_conf": 0.85753,
+        "accuracy": 0.58559
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2987,
+        "avg_conf": 0.99347,
+        "accuracy": 0.923
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.34799,
+        "risk_error_rate": 0.114545,
+        "selective_accuracy": 0.885455
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.75094,
+        "risk_error_rate": 0.095375,
+        "selective_accuracy": 0.904625
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.91119,
+        "risk_error_rate": 0.074747,
+        "selective_accuracy": 0.925253
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.96425,
+        "risk_error_rate": 0.057754,
+        "selective_accuracy": 0.942246
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.98443,
+        "risk_error_rate": 0.049242,
+        "selective_accuracy": 0.950758
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.99634,
+        "risk_error_rate": 0.031169,
+        "selective_accuracy": 0.968831
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99813,
+        "risk_error_rate": 0.026768,
+        "selective_accuracy": 0.973232
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99903,
+        "risk_error_rate": 0.02,
+        "selective_accuracy": 0.98
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/dinov3_base_full_ft_r256_s43": {
+    "n_oof": 661,
+    "ece": 0.094821,
+    "aurc": 0.025777,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 2,
+        "avg_conf": 0.46234,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 9,
+        "avg_conf": 0.55753,
+        "accuracy": 0.44444
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 12,
+        "avg_conf": 0.64644,
+        "accuracy": 0.25
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 15,
+        "avg_conf": 0.76823,
+        "accuracy": 0.6
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 21,
+        "avg_conf": 0.86317,
+        "accuracy": 0.61905
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 602,
+        "avg_conf": 0.99365,
+        "accuracy": 0.91196
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 661,
+        "threshold_conf": 0.43799,
+        "risk_error_rate": 0.124054,
+        "selective_accuracy": 0.875946
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 628,
+        "threshold_conf": 0.79211,
+        "risk_error_rate": 0.098726,
+        "selective_accuracy": 0.901274
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 595,
+        "threshold_conf": 0.92585,
+        "risk_error_rate": 0.085714,
+        "selective_accuracy": 0.914286
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 562,
+        "threshold_conf": 0.97252,
+        "risk_error_rate": 0.05694,
+        "selective_accuracy": 0.94306
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 529,
+        "threshold_conf": 0.9892,
+        "risk_error_rate": 0.045369,
+        "selective_accuracy": 0.954631
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 463,
+        "threshold_conf": 0.99487,
+        "risk_error_rate": 0.036717,
+        "selective_accuracy": 0.963283
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 397,
+        "threshold_conf": 0.99676,
+        "risk_error_rate": 0.027708,
+        "selective_accuracy": 0.972292
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 330,
+        "threshold_conf": 0.99846,
+        "risk_error_rate": 0.012121,
+        "selective_accuracy": 0.987879
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/dinov3_base_full_ft_r256_s44": {
+    "n_oof": 661,
+    "ece": 0.014412,
+    "aurc": 0.023842,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 3,
+        "avg_conf": 0.3531,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 19,
+        "avg_conf": 0.45924,
+        "accuracy": 0.42105
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 45,
+        "avg_conf": 0.55251,
+        "accuracy": 0.6
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 55,
+        "avg_conf": 0.65188,
+        "accuracy": 0.63636
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 57,
+        "avg_conf": 0.74668,
+        "accuracy": 0.70175
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 83,
+        "avg_conf": 0.85428,
+        "accuracy": 0.87952
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 399,
+        "avg_conf": 0.98472,
+        "accuracy": 0.98747
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 661,
+        "threshold_conf": 0.33541,
+        "risk_error_rate": 0.125567,
+        "selective_accuracy": 0.874433
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 628,
+        "threshold_conf": 0.52964,
+        "risk_error_rate": 0.103503,
+        "selective_accuracy": 0.896497
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 595,
+        "threshold_conf": 0.59982,
+        "risk_error_rate": 0.089076,
+        "selective_accuracy": 0.910924
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 562,
+        "threshold_conf": 0.66352,
+        "risk_error_rate": 0.069395,
+        "selective_accuracy": 0.930605
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 529,
+        "threshold_conf": 0.71846,
+        "risk_error_rate": 0.05293,
+        "selective_accuracy": 0.94707
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 463,
+        "threshold_conf": 0.82877,
+        "risk_error_rate": 0.030238,
+        "selective_accuracy": 0.969762
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 397,
+        "threshold_conf": 0.90421,
+        "risk_error_rate": 0.012594,
+        "selective_accuracy": 0.987406
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 330,
+        "threshold_conf": 0.97842,
+        "risk_error_rate": 0.0,
+        "selective_accuracy": 1.0
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/eva02_base_448_full_ft_r448_s42": {
+    "n_oof": 3300,
+    "ece": 0.05741,
+    "aurc": 0.01388,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 3,
+        "avg_conf": 0.37376,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 6,
+        "avg_conf": 0.45429,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 21,
+        "avg_conf": 0.55286,
+        "accuracy": 0.38095
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 25,
+        "avg_conf": 0.64652,
+        "accuracy": 0.56
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 37,
+        "avg_conf": 0.75579,
+        "accuracy": 0.40541
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 59,
+        "avg_conf": 0.85558,
+        "accuracy": 0.50847
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 3149,
+        "avg_conf": 0.99677,
+        "accuracy": 0.94951
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.35211,
+        "risk_error_rate": 0.072727,
+        "selective_accuracy": 0.927273
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.91475,
+        "risk_error_rate": 0.049442,
+        "selective_accuracy": 0.950558
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.98425,
+        "risk_error_rate": 0.035354,
+        "selective_accuracy": 0.964646
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.99498,
+        "risk_error_rate": 0.027451,
+        "selective_accuracy": 0.972549
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.99732,
+        "risk_error_rate": 0.023485,
+        "selective_accuracy": 0.976515
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.99917,
+        "risk_error_rate": 0.014719,
+        "selective_accuracy": 0.985281
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.9995,
+        "risk_error_rate": 0.014141,
+        "selective_accuracy": 0.985859
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99971,
+        "risk_error_rate": 0.014545,
+        "selective_accuracy": 0.985455
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/eva02_base_full_ft_r224_s42": {
+    "n_oof": 3300,
+    "ece": 0.107978,
+    "aurc": 0.029057,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 4,
+        "avg_conf": 0.49407,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 43,
+        "avg_conf": 0.54742,
+        "accuracy": 0.44186
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 43,
+        "avg_conf": 0.65633,
+        "accuracy": 0.39535
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 55,
+        "avg_conf": 0.75724,
+        "accuracy": 0.41818
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 69,
+        "avg_conf": 0.85986,
+        "accuracy": 0.44928
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 3086,
+        "avg_conf": 0.99662,
+        "accuracy": 0.90149
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.49112,
+        "risk_error_rate": 0.129091,
+        "selective_accuracy": 0.870909
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.84529,
+        "risk_error_rate": 0.10622,
+        "selective_accuracy": 0.89378
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.96953,
+        "risk_error_rate": 0.082492,
+        "selective_accuracy": 0.917508
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.99366,
+        "risk_error_rate": 0.064884,
+        "selective_accuracy": 0.935116
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.99832,
+        "risk_error_rate": 0.051894,
+        "selective_accuracy": 0.948106
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.99968,
+        "risk_error_rate": 0.034632,
+        "selective_accuracy": 0.965368
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99988,
+        "risk_error_rate": 0.023232,
+        "selective_accuracy": 0.976768
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99992,
+        "risk_error_rate": 0.022424,
+        "selective_accuracy": 0.977576
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/mobilenetv4_full_ft_r256_s42": {
+    "n_oof": 3300,
+    "ece": 0.170261,
+    "aurc": 0.109415,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 9,
+        "avg_conf": 0.36251,
+        "accuracy": 0.22222
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 40,
+        "avg_conf": 0.45828,
+        "accuracy": 0.35
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 125,
+        "avg_conf": 0.54728,
+        "accuracy": 0.352
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 144,
+        "avg_conf": 0.65048,
+        "accuracy": 0.44444
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 148,
+        "avg_conf": 0.75176,
+        "accuracy": 0.60811
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 203,
+        "avg_conf": 0.85324,
+        "accuracy": 0.61084
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2631,
+        "avg_conf": 0.99039,
+        "accuracy": 0.8263
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.31978,
+        "risk_error_rate": 0.238788,
+        "selective_accuracy": 0.761212
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.59588,
+        "risk_error_rate": 0.216587,
+        "selective_accuracy": 0.783413
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.70868,
+        "risk_error_rate": 0.19899,
+        "selective_accuracy": 0.80101
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.81757,
+        "risk_error_rate": 0.186809,
+        "selective_accuracy": 0.813191
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.89627,
+        "risk_error_rate": 0.173864,
+        "selective_accuracy": 0.826136
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.97071,
+        "risk_error_rate": 0.147186,
+        "selective_accuracy": 0.852814
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99257,
+        "risk_error_rate": 0.130303,
+        "selective_accuracy": 0.869697
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99843,
+        "risk_error_rate": 0.102424,
+        "selective_accuracy": 0.897576
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/siglip2_base_384_full_ft_r384_s42": {
+    "n_oof": 3300,
+    "ece": 0.088457,
+    "aurc": 0.026557,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 4,
+        "avg_conf": 0.47795,
+        "accuracy": 0.25
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 26,
+        "avg_conf": 0.55228,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 22,
+        "avg_conf": 0.64564,
+        "accuracy": 0.45455
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 36,
+        "avg_conf": 0.75262,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 46,
+        "avg_conf": 0.85536,
+        "accuracy": 0.71739
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 3166,
+        "avg_conf": 0.99747,
+        "accuracy": 0.91219
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.44645,
+        "risk_error_rate": 0.102121,
+        "selective_accuracy": 0.897879
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.93476,
+        "risk_error_rate": 0.083892,
+        "selective_accuracy": 0.916108
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.99233,
+        "risk_error_rate": 0.067677,
+        "selective_accuracy": 0.932323
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.99869,
+        "risk_error_rate": 0.051693,
+        "selective_accuracy": 0.948307
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.99958,
+        "risk_error_rate": 0.039394,
+        "selective_accuracy": 0.960606
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.99991,
+        "risk_error_rate": 0.02987,
+        "selective_accuracy": 0.97013
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99996,
+        "risk_error_rate": 0.025253,
+        "selective_accuracy": 0.974747
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.021818,
+        "selective_accuracy": 0.978182
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/siglip2_base_512_full_ft_r512_s42": {
+    "n_oof": 3300,
+    "ece": 0.044015,
+    "aurc": 0.017789,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 1,
+        "avg_conf": 0.25579,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 10,
+        "avg_conf": 0.36624,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 17,
+        "avg_conf": 0.46929,
+        "accuracy": 0.76471
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 40,
+        "avg_conf": 0.54617,
+        "accuracy": 0.425
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 55,
+        "avg_conf": 0.64525,
+        "accuracy": 0.6
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 52,
+        "avg_conf": 0.75296,
+        "accuracy": 0.73077
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 80,
+        "avg_conf": 0.86076,
+        "accuracy": 0.8125
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 3045,
+        "avg_conf": 0.99517,
+        "accuracy": 0.95369
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.25579,
+        "risk_error_rate": 0.068182,
+        "selective_accuracy": 0.931818
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.78816,
+        "risk_error_rate": 0.050718,
+        "selective_accuracy": 0.949282
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.94499,
+        "risk_error_rate": 0.042761,
+        "selective_accuracy": 0.957239
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.9812,
+        "risk_error_rate": 0.037433,
+        "selective_accuracy": 0.962567
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.99253,
+        "risk_error_rate": 0.032197,
+        "selective_accuracy": 0.967803
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.99889,
+        "risk_error_rate": 0.02684,
+        "selective_accuracy": 0.97316
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99991,
+        "risk_error_rate": 0.017172,
+        "selective_accuracy": 0.982828
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99997,
+        "risk_error_rate": 0.011515,
+        "selective_accuracy": 0.988485
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/siglip2_base_full_ft_r256_s42": {
+    "n_oof": 3300,
+    "ece": 0.100883,
+    "aurc": 0.029071,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.33838,
+        "accuracy": 1.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 10,
+        "avg_conf": 0.47561,
+        "accuracy": 0.3
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 43,
+        "avg_conf": 0.54181,
+        "accuracy": 0.44186
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 51,
+        "avg_conf": 0.65115,
+        "accuracy": 0.4902
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 56,
+        "avg_conf": 0.75816,
+        "accuracy": 0.55357
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 91,
+        "avg_conf": 0.85694,
+        "accuracy": 0.50549
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 3048,
+        "avg_conf": 0.99657,
+        "accuracy": 0.9065
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.33838,
+        "risk_error_rate": 0.124848,
+        "selective_accuracy": 0.875152
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.81207,
+        "risk_error_rate": 0.104306,
+        "selective_accuracy": 0.895694
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.9522,
+        "risk_error_rate": 0.084175,
+        "selective_accuracy": 0.915825
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.99079,
+        "risk_error_rate": 0.066667,
+        "selective_accuracy": 0.933333
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.99778,
+        "risk_error_rate": 0.051136,
+        "selective_accuracy": 0.948864
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.99968,
+        "risk_error_rate": 0.034632,
+        "selective_accuracy": 0.965368
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99992,
+        "risk_error_rate": 0.023737,
+        "selective_accuracy": 0.976263
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99997,
+        "risk_error_rate": 0.018182,
+        "selective_accuracy": 0.981818
+      }
+    ]
+  },
+  "mmorwad/group_item_5fold/vit_b16_full_ft_r224_s42": {
+    "n_oof": 3300,
+    "ece": 0.10048,
+    "aurc": 0.029716,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 2,
+        "avg_conf": 0.37521,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 11,
+        "avg_conf": 0.46638,
+        "accuracy": 0.27273
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 49,
+        "avg_conf": 0.55338,
+        "accuracy": 0.42857
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 59,
+        "avg_conf": 0.65601,
+        "accuracy": 0.54237
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 88,
+        "avg_conf": 0.75276,
+        "accuracy": 0.52273
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 105,
+        "avg_conf": 0.84996,
+        "accuracy": 0.49524
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2986,
+        "avg_conf": 0.99578,
+        "accuracy": 0.90924
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.35653,
+        "risk_error_rate": 0.130606,
+        "selective_accuracy": 0.869394
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.7549,
+        "risk_error_rate": 0.110048,
+        "selective_accuracy": 0.889952
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.9173,
+        "risk_error_rate": 0.088215,
+        "selective_accuracy": 0.911785
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.97558,
+        "risk_error_rate": 0.070945,
+        "selective_accuracy": 0.929055
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.99309,
+        "risk_error_rate": 0.060227,
+        "selective_accuracy": 0.939773
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.9994,
+        "risk_error_rate": 0.038095,
+        "selective_accuracy": 0.961905
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99993,
+        "risk_error_rate": 0.024242,
+        "selective_accuracy": 0.975758
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.013939,
+        "selective_accuracy": 0.986061
+      }
+    ]
+  },
+  "mmorwad/random_5fold/dinov3_base_full_ft_r256_s42": {
+    "n_oof": 3300,
+    "ece": 0.081177,
+    "aurc": 0.020993,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 6,
+        "avg_conf": 0.46981,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 36,
+        "avg_conf": 0.5467,
+        "accuracy": 0.47222
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 34,
+        "avg_conf": 0.65529,
+        "accuracy": 0.41176
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 43,
+        "avg_conf": 0.75197,
+        "accuracy": 0.48837
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 83,
+        "avg_conf": 0.85719,
+        "accuracy": 0.43373
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 3098,
+        "avg_conf": 0.99568,
+        "accuracy": 0.92802
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 3300,
+        "threshold_conf": 0.42393,
+        "risk_error_rate": 0.101515,
+        "selective_accuracy": 0.898485
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 3135,
+        "threshold_conf": 0.86788,
+        "risk_error_rate": 0.076874,
+        "selective_accuracy": 0.923126
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2970,
+        "threshold_conf": 0.9676,
+        "risk_error_rate": 0.058249,
+        "selective_accuracy": 0.941751
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2805,
+        "threshold_conf": 0.99016,
+        "risk_error_rate": 0.04385,
+        "selective_accuracy": 0.95615
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2640,
+        "threshold_conf": 0.99589,
+        "risk_error_rate": 0.035227,
+        "selective_accuracy": 0.964773
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 2310,
+        "threshold_conf": 0.99847,
+        "risk_error_rate": 0.027706,
+        "selective_accuracy": 0.972294
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1980,
+        "threshold_conf": 0.99936,
+        "risk_error_rate": 0.017172,
+        "selective_accuracy": 0.982828
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1650,
+        "threshold_conf": 0.99966,
+        "risk_error_rate": 0.010909,
+        "selective_accuracy": 0.989091
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/convnextv2_base_384_full_ft_r384_s42": {
+    "n_oof": 4752,
+    "ece": 0.041986,
+    "aurc": 0.007566,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 2,
+        "avg_conf": 0.37328,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 8,
+        "avg_conf": 0.46952,
+        "accuracy": 0.25
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 33,
+        "avg_conf": 0.55092,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 22,
+        "avg_conf": 0.64669,
+        "accuracy": 0.54545
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 37,
+        "avg_conf": 0.74728,
+        "accuracy": 0.48649
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 68,
+        "avg_conf": 0.85735,
+        "accuracy": 0.54412
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4582,
+        "avg_conf": 0.9985,
+        "accuracy": 0.96421
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.3658,
+        "risk_error_rate": 0.053241,
+        "selective_accuracy": 0.946759
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.96502,
+        "risk_error_rate": 0.03035,
+        "selective_accuracy": 0.96965
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99799,
+        "risk_error_rate": 0.019172,
+        "selective_accuracy": 0.980828
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99973,
+        "risk_error_rate": 0.011884,
+        "selective_accuracy": 0.988116
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99992,
+        "risk_error_rate": 0.007628,
+        "selective_accuracy": 0.992372
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.005111,
+        "selective_accuracy": 0.994889
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.004209,
+        "selective_accuracy": 0.995791
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.003788,
+        "selective_accuracy": 0.996212
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/convnextv2_base_full_ft_r224_s42": {
+    "n_oof": 4752,
+    "ece": 0.044096,
+    "aurc": 0.008653,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.30757,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 6,
+        "avg_conf": 0.47791,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 32,
+        "avg_conf": 0.54873,
+        "accuracy": 0.28125
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 44,
+        "avg_conf": 0.65499,
+        "accuracy": 0.47727
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 45,
+        "avg_conf": 0.74849,
+        "accuracy": 0.57778
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 71,
+        "avg_conf": 0.85388,
+        "accuracy": 0.57746
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4553,
+        "avg_conf": 0.99795,
+        "accuracy": 0.96178
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.30757,
+        "risk_error_rate": 0.05766,
+        "selective_accuracy": 0.94234
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.92804,
+        "risk_error_rate": 0.034559,
+        "selective_accuracy": 0.965441
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99554,
+        "risk_error_rate": 0.02151,
+        "selective_accuracy": 0.97849
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99942,
+        "risk_error_rate": 0.013617,
+        "selective_accuracy": 0.986383
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99987,
+        "risk_error_rate": 0.009995,
+        "selective_accuracy": 0.990005
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.007817,
+        "selective_accuracy": 0.992183
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.006314,
+        "selective_accuracy": 0.993686
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.003788,
+        "selective_accuracy": 0.996212
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s42": {
+    "n_oof": 4752,
+    "ece": 0.037358,
+    "aurc": 0.007661,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.39323,
+        "accuracy": 1.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 3,
+        "avg_conf": 0.45519,
+        "accuracy": 0.66667
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 27,
+        "avg_conf": 0.547,
+        "accuracy": 0.44444
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 22,
+        "avg_conf": 0.649,
+        "accuracy": 0.54545
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 33,
+        "avg_conf": 0.75141,
+        "accuracy": 0.51515
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 48,
+        "avg_conf": 0.85302,
+        "accuracy": 0.52083
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4618,
+        "avg_conf": 0.99794,
+        "accuracy": 0.966
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.39323,
+        "risk_error_rate": 0.046717,
+        "selective_accuracy": 0.953283
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.97434,
+        "risk_error_rate": 0.028135,
+        "selective_accuracy": 0.971865
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99686,
+        "risk_error_rate": 0.015899,
+        "selective_accuracy": 0.984101
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99881,
+        "risk_error_rate": 0.010646,
+        "selective_accuracy": 0.989354
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99925,
+        "risk_error_rate": 0.007628,
+        "selective_accuracy": 0.992372
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99949,
+        "risk_error_rate": 0.006915,
+        "selective_accuracy": 0.993085
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99959,
+        "risk_error_rate": 0.006314,
+        "selective_accuracy": 0.993686
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 0.99964,
+        "risk_error_rate": 0.005051,
+        "selective_accuracy": 0.994949
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s43": {
+    "n_oof": 951,
+    "ece": 0.045175,
+    "aurc": 0.011355,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 1,
+        "avg_conf": 0.47583,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 5,
+        "avg_conf": 0.56627,
+        "accuracy": 0.6
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 3,
+        "avg_conf": 0.64269,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 8,
+        "avg_conf": 0.76135,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 10,
+        "avg_conf": 0.85093,
+        "accuracy": 0.7
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 924,
+        "avg_conf": 0.99869,
+        "accuracy": 0.95779
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 951,
+        "threshold_conf": 0.47583,
+        "risk_error_rate": 0.053628,
+        "selective_accuracy": 0.946372
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 903,
+        "threshold_conf": 0.98922,
+        "risk_error_rate": 0.032115,
+        "selective_accuracy": 0.967885
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 856,
+        "threshold_conf": 0.99784,
+        "risk_error_rate": 0.024533,
+        "selective_accuracy": 0.975467
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 808,
+        "threshold_conf": 0.99918,
+        "risk_error_rate": 0.018564,
+        "selective_accuracy": 0.981436
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 761,
+        "threshold_conf": 0.99945,
+        "risk_error_rate": 0.014455,
+        "selective_accuracy": 0.985545
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 666,
+        "threshold_conf": 0.9996,
+        "risk_error_rate": 0.010511,
+        "selective_accuracy": 0.989489
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 571,
+        "threshold_conf": 0.99966,
+        "risk_error_rate": 0.008757,
+        "selective_accuracy": 0.991243
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 476,
+        "threshold_conf": 0.99971,
+        "risk_error_rate": 0.010504,
+        "selective_accuracy": 0.989496
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s44": {
+    "n_oof": 951,
+    "ece": 0.042155,
+    "aurc": 0.007407,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 1,
+        "avg_conf": 0.28626,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 6,
+        "avg_conf": 0.56157,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 12,
+        "avg_conf": 0.75382,
+        "accuracy": 0.66667
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 4,
+        "avg_conf": 0.83838,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 928,
+        "avg_conf": 0.99788,
+        "accuracy": 0.95797
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 951,
+        "threshold_conf": 0.28626,
+        "risk_error_rate": 0.051525,
+        "selective_accuracy": 0.948475
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 903,
+        "threshold_conf": 0.9791,
+        "risk_error_rate": 0.03433,
+        "selective_accuracy": 0.96567
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 856,
+        "threshold_conf": 0.9971,
+        "risk_error_rate": 0.015187,
+        "selective_accuracy": 0.984813
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 808,
+        "threshold_conf": 0.99885,
+        "risk_error_rate": 0.009901,
+        "selective_accuracy": 0.990099
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 761,
+        "threshold_conf": 0.99933,
+        "risk_error_rate": 0.007884,
+        "selective_accuracy": 0.992116
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 666,
+        "threshold_conf": 0.99958,
+        "risk_error_rate": 0.003003,
+        "selective_accuracy": 0.996997
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 571,
+        "threshold_conf": 0.99965,
+        "risk_error_rate": 0.003503,
+        "selective_accuracy": 0.996497
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 476,
+        "threshold_conf": 0.99969,
+        "risk_error_rate": 0.004202,
+        "selective_accuracy": 0.995798
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/eva02_base_448_full_ft_r448_s42": {
+    "n_oof": 4752,
+    "ece": 0.036262,
+    "aurc": 0.007263,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.35675,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 4,
+        "avg_conf": 0.47088,
+        "accuracy": 0.25
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 20,
+        "avg_conf": 0.53483,
+        "accuracy": 0.55
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 19,
+        "avg_conf": 0.65538,
+        "accuracy": 0.42105
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 26,
+        "avg_conf": 0.74607,
+        "accuracy": 0.61538
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 38,
+        "avg_conf": 0.86025,
+        "accuracy": 0.55263
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4644,
+        "avg_conf": 0.99876,
+        "accuracy": 0.96619
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.35675,
+        "risk_error_rate": 0.043771,
+        "selective_accuracy": 0.956229
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.9926,
+        "risk_error_rate": 0.023926,
+        "selective_accuracy": 0.976074
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99954,
+        "risk_error_rate": 0.013561,
+        "selective_accuracy": 0.986439
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99984,
+        "risk_error_rate": 0.00817,
+        "selective_accuracy": 0.99183
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.9999,
+        "risk_error_rate": 0.006575,
+        "selective_accuracy": 0.993425
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99993,
+        "risk_error_rate": 0.006314,
+        "selective_accuracy": 0.993686
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99995,
+        "risk_error_rate": 0.005612,
+        "selective_accuracy": 0.994388
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 0.99995,
+        "risk_error_rate": 0.005892,
+        "selective_accuracy": 0.994108
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/eva02_base_full_ft_r224_s42": {
+    "n_oof": 4752,
+    "ece": 0.044116,
+    "aurc": 0.01145,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 2,
+        "avg_conf": 0.48077,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 28,
+        "avg_conf": 0.55826,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 23,
+        "avg_conf": 0.64257,
+        "accuracy": 0.3913
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 41,
+        "avg_conf": 0.75351,
+        "accuracy": 0.39024
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 45,
+        "avg_conf": 0.84762,
+        "accuracy": 0.6
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4613,
+        "avg_conf": 0.9983,
+        "accuracy": 0.96011
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.46664,
+        "risk_error_rate": 0.053872,
+        "selective_accuracy": 0.946128
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.97432,
+        "risk_error_rate": 0.031015,
+        "selective_accuracy": 0.968985
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99857,
+        "risk_error_rate": 0.02151,
+        "selective_accuracy": 0.97849
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99971,
+        "risk_error_rate": 0.016341,
+        "selective_accuracy": 0.983659
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99986,
+        "risk_error_rate": 0.014729,
+        "selective_accuracy": 0.985271
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99993,
+        "risk_error_rate": 0.009922,
+        "selective_accuracy": 0.990078
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99995,
+        "risk_error_rate": 0.007717,
+        "selective_accuracy": 0.992283
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 0.99996,
+        "risk_error_rate": 0.007576,
+        "selective_accuracy": 0.992424
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/mobilenetv4_full_ft_r256_s42": {
+    "n_oof": 4752,
+    "ece": 0.079452,
+    "aurc": 0.022462,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 16,
+        "avg_conf": 0.4718,
+        "accuracy": 0.375
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 55,
+        "avg_conf": 0.55322,
+        "accuracy": 0.43636
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 55,
+        "avg_conf": 0.64846,
+        "accuracy": 0.38182
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 82,
+        "avg_conf": 0.74287,
+        "accuracy": 0.54878
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 98,
+        "avg_conf": 0.8532,
+        "accuracy": 0.61224
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4446,
+        "avg_conf": 0.99694,
+        "accuracy": 0.926
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.43758,
+        "risk_error_rate": 0.1008,
+        "selective_accuracy": 0.8992
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.83522,
+        "risk_error_rate": 0.078644,
+        "selective_accuracy": 0.921356
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.96886,
+        "risk_error_rate": 0.060323,
+        "selective_accuracy": 0.939677
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99512,
+        "risk_error_rate": 0.044813,
+        "selective_accuracy": 0.955187
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99919,
+        "risk_error_rate": 0.034456,
+        "selective_accuracy": 0.965544
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.021347,
+        "selective_accuracy": 0.978653
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.012978,
+        "selective_accuracy": 0.987022
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.00968,
+        "selective_accuracy": 0.99032
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/siglip2_base_384_full_ft_r384_s42": {
+    "n_oof": 4752,
+    "ece": 0.033663,
+    "aurc": 0.005561,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 3,
+        "avg_conf": 0.44003,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 19,
+        "avg_conf": 0.5513,
+        "accuracy": 0.36842
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 27,
+        "avg_conf": 0.65067,
+        "accuracy": 0.59259
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 26,
+        "avg_conf": 0.75054,
+        "accuracy": 0.61538
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 33,
+        "avg_conf": 0.85603,
+        "accuracy": 0.60606
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4644,
+        "avg_conf": 0.99867,
+        "accuracy": 0.96813
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.4126,
+        "risk_error_rate": 0.041456,
+        "selective_accuracy": 0.958544
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.98825,
+        "risk_error_rate": 0.024369,
+        "selective_accuracy": 0.975631
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99934,
+        "risk_error_rate": 0.014029,
+        "selective_accuracy": 0.985971
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99987,
+        "risk_error_rate": 0.009903,
+        "selective_accuracy": 0.990097
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99994,
+        "risk_error_rate": 0.007891,
+        "selective_accuracy": 0.992109
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.006314,
+        "selective_accuracy": 0.993686
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.004209,
+        "selective_accuracy": 0.995791
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.002525,
+        "selective_accuracy": 0.997475
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/siglip2_base_512_full_ft_r512_s42": {
+    "n_oof": 4752,
+    "ece": 0.040721,
+    "aurc": 0.007397,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 2,
+        "avg_conf": 0.45331,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 19,
+        "avg_conf": 0.54589,
+        "accuracy": 0.21053
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 21,
+        "avg_conf": 0.64787,
+        "accuracy": 0.47619
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 30,
+        "avg_conf": 0.74785,
+        "accuracy": 0.46667
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 35,
+        "avg_conf": 0.85753,
+        "accuracy": 0.62857
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4645,
+        "avg_conf": 0.99849,
+        "accuracy": 0.96254
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.40675,
+        "risk_error_rate": 0.048401,
+        "selective_accuracy": 0.951599
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.9844,
+        "risk_error_rate": 0.028578,
+        "selective_accuracy": 0.971422
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99885,
+        "risk_error_rate": 0.018705,
+        "selective_accuracy": 0.981295
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.9997,
+        "risk_error_rate": 0.013122,
+        "selective_accuracy": 0.986878
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99988,
+        "risk_error_rate": 0.010521,
+        "selective_accuracy": 0.989479
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99995,
+        "risk_error_rate": 0.006013,
+        "selective_accuracy": 0.993987
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.006314,
+        "selective_accuracy": 0.993686
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.005471,
+        "selective_accuracy": 0.994529
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/siglip2_base_full_ft_r256_s42": {
+    "n_oof": 4752,
+    "ece": 0.04359,
+    "aurc": 0.009656,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 4,
+        "avg_conf": 0.4733,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 30,
+        "avg_conf": 0.55209,
+        "accuracy": 0.53333
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 30,
+        "avg_conf": 0.6536,
+        "accuracy": 0.4
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 26,
+        "avg_conf": 0.75256,
+        "accuracy": 0.42308
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 40,
+        "avg_conf": 0.86298,
+        "accuracy": 0.6
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4622,
+        "avg_conf": 0.99865,
+        "accuracy": 0.95976
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.45655,
+        "risk_error_rate": 0.05282,
+        "selective_accuracy": 0.94718
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.98226,
+        "risk_error_rate": 0.031458,
+        "selective_accuracy": 0.968542
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99937,
+        "risk_error_rate": 0.021277,
+        "selective_accuracy": 0.978723
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99985,
+        "risk_error_rate": 0.015103,
+        "selective_accuracy": 0.984897
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99994,
+        "risk_error_rate": 0.01131,
+        "selective_accuracy": 0.98869
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.008118,
+        "selective_accuracy": 0.991882
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.007015,
+        "selective_accuracy": 0.992985
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.005892,
+        "selective_accuracy": 0.994108
+      }
+    ]
+  },
+  "realwaste/group_sscd060_dino084_5fold/vit_b16_full_ft_r224_s42": {
+    "n_oof": 4752,
+    "ece": 0.042011,
+    "aurc": 0.007696,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 4,
+        "avg_conf": 0.36127,
+        "accuracy": 0.25
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 8,
+        "avg_conf": 0.47894,
+        "accuracy": 0.375
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 34,
+        "avg_conf": 0.54794,
+        "accuracy": 0.32353
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 44,
+        "avg_conf": 0.65172,
+        "accuracy": 0.61364
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 40,
+        "avg_conf": 0.74665,
+        "accuracy": 0.625
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 74,
+        "avg_conf": 0.85157,
+        "accuracy": 0.62162
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4548,
+        "avg_conf": 0.99784,
+        "accuracy": 0.96108
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.31267,
+        "risk_error_rate": 0.056397,
+        "selective_accuracy": 0.943603
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.92768,
+        "risk_error_rate": 0.036331,
+        "selective_accuracy": 0.963669
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99396,
+        "risk_error_rate": 0.021277,
+        "selective_accuracy": 0.978723
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99943,
+        "risk_error_rate": 0.016588,
+        "selective_accuracy": 0.983412
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99991,
+        "risk_error_rate": 0.012362,
+        "selective_accuracy": 0.987638
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.006314,
+        "selective_accuracy": 0.993686
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.00456,
+        "selective_accuracy": 0.99544
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.002946,
+        "selective_accuracy": 0.997054
+      }
+    ]
+  },
+  "realwaste/random_5fold/dinov3_base_full_ft_r256_s42": {
+    "n_oof": 4752,
+    "ece": 0.033087,
+    "aurc": 0.007147,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.39356,
+        "accuracy": 1.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 5,
+        "avg_conf": 0.46911,
+        "accuracy": 0.8
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 26,
+        "avg_conf": 0.55311,
+        "accuracy": 0.53846
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 19,
+        "avg_conf": 0.65456,
+        "accuracy": 0.47368
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 25,
+        "avg_conf": 0.75112,
+        "accuracy": 0.48
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 55,
+        "avg_conf": 0.86244,
+        "accuracy": 0.58182
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4621,
+        "avg_conf": 0.99804,
+        "accuracy": 0.97014
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.39356,
+        "risk_error_rate": 0.041456,
+        "selective_accuracy": 0.958544
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.97772,
+        "risk_error_rate": 0.023482,
+        "selective_accuracy": 0.976518
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99686,
+        "risk_error_rate": 0.015198,
+        "selective_accuracy": 0.984802
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.9987,
+        "risk_error_rate": 0.010399,
+        "selective_accuracy": 0.989601
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99908,
+        "risk_error_rate": 0.009995,
+        "selective_accuracy": 0.990005
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99939,
+        "risk_error_rate": 0.007517,
+        "selective_accuracy": 0.992483
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99954,
+        "risk_error_rate": 0.005261,
+        "selective_accuracy": 0.994739
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 0.99963,
+        "risk_error_rate": 0.004209,
+        "selective_accuracy": 0.995791
+      }
+    ]
+  },
+  "realwaste/random_5fold/siglip2_base_384_full_ft_r384_s42": {
+    "n_oof": 4752,
+    "ece": 0.031511,
+    "aurc": 0.004678,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.37318,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 4,
+        "avg_conf": 0.45553,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 19,
+        "avg_conf": 0.54587,
+        "accuracy": 0.57895
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 12,
+        "avg_conf": 0.65401,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 30,
+        "avg_conf": 0.75435,
+        "accuracy": 0.6
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 35,
+        "avg_conf": 0.85526,
+        "accuracy": 0.48571
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 4651,
+        "avg_conf": 0.99896,
+        "accuracy": 0.97119
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 4752,
+        "threshold_conf": 0.37318,
+        "risk_error_rate": 0.038089,
+        "selective_accuracy": 0.961911
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 4514,
+        "threshold_conf": 0.9941,
+        "risk_error_rate": 0.019273,
+        "selective_accuracy": 0.980727
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 4277,
+        "threshold_conf": 0.99966,
+        "risk_error_rate": 0.010054,
+        "selective_accuracy": 0.989946
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 4039,
+        "threshold_conf": 0.99991,
+        "risk_error_rate": 0.00718,
+        "selective_accuracy": 0.99282
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 3802,
+        "threshold_conf": 0.99996,
+        "risk_error_rate": 0.00526,
+        "selective_accuracy": 0.99474
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 3326,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.003007,
+        "selective_accuracy": 0.996993
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 2851,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.002806,
+        "selective_accuracy": 0.997194
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 2376,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.001263,
+        "selective_accuracy": 0.998737
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/convnextv2_base_384_full_ft_r384_s42": {
+    "n_oof": 2524,
+    "ece": 0.030655,
+    "aurc": 0.006133,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 3,
+        "avg_conf": 0.38387,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 5,
+        "avg_conf": 0.46262,
+        "accuracy": 0.6
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 21,
+        "avg_conf": 0.56493,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 14,
+        "avg_conf": 0.64389,
+        "accuracy": 0.42857
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 18,
+        "avg_conf": 0.75069,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 19,
+        "avg_conf": 0.84496,
+        "accuracy": 0.84211
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2444,
+        "avg_conf": 0.9984,
+        "accuracy": 0.97218
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.36127,
+        "risk_error_rate": 0.041997,
+        "selective_accuracy": 0.958003
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.96959,
+        "risk_error_rate": 0.022519,
+        "selective_accuracy": 0.977481
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.99853,
+        "risk_error_rate": 0.014965,
+        "selective_accuracy": 0.985035
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99975,
+        "risk_error_rate": 0.00979,
+        "selective_accuracy": 0.99021
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.9999,
+        "risk_error_rate": 0.006439,
+        "selective_accuracy": 0.993561
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.99997,
+        "risk_error_rate": 0.004527,
+        "selective_accuracy": 0.995473
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.003303,
+        "selective_accuracy": 0.996697
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.003962,
+        "selective_accuracy": 0.996038
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/convnextv2_base_full_ft_r224_s42": {
+    "n_oof": 2524,
+    "ece": 0.035511,
+    "aurc": 0.006954,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 2,
+        "avg_conf": 0.37252,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 5,
+        "avg_conf": 0.48117,
+        "accuracy": 0.4
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 21,
+        "avg_conf": 0.54519,
+        "accuracy": 0.42857
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 15,
+        "avg_conf": 0.65473,
+        "accuracy": 0.4
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 20,
+        "avg_conf": 0.74415,
+        "accuracy": 0.7
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 35,
+        "avg_conf": 0.85943,
+        "accuracy": 0.54286
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2426,
+        "avg_conf": 0.99824,
+        "accuracy": 0.96908
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.36845,
+        "risk_error_rate": 0.048336,
+        "selective_accuracy": 0.951664
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.95171,
+        "risk_error_rate": 0.02794,
+        "selective_accuracy": 0.97206
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.997,
+        "risk_error_rate": 0.016285,
+        "selective_accuracy": 0.983715
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99953,
+        "risk_error_rate": 0.009324,
+        "selective_accuracy": 0.990676
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99988,
+        "risk_error_rate": 0.007429,
+        "selective_accuracy": 0.992571
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.99996,
+        "risk_error_rate": 0.005659,
+        "selective_accuracy": 0.994341
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.003963,
+        "selective_accuracy": 0.996037
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.00317,
+        "selective_accuracy": 0.99683
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s42": {
+    "n_oof": 2524,
+    "ece": 0.026304,
+    "aurc": 0.006372,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.3622,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 3,
+        "avg_conf": 0.4359,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 13,
+        "avg_conf": 0.53686,
+        "accuracy": 0.30769
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 16,
+        "avg_conf": 0.6465,
+        "accuracy": 0.375
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 25,
+        "avg_conf": 0.76325,
+        "accuracy": 0.64
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 31,
+        "avg_conf": 0.84783,
+        "accuracy": 0.64516
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2435,
+        "avg_conf": 0.99714,
+        "accuracy": 0.977
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.3622,
+        "risk_error_rate": 0.038827,
+        "selective_accuracy": 0.961173
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.95943,
+        "risk_error_rate": 0.018349,
+        "selective_accuracy": 0.981651
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.99331,
+        "risk_error_rate": 0.011884,
+        "selective_accuracy": 0.988116
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99646,
+        "risk_error_rate": 0.008858,
+        "selective_accuracy": 0.991142
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99773,
+        "risk_error_rate": 0.007429,
+        "selective_accuracy": 0.992571
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.9983,
+        "risk_error_rate": 0.006791,
+        "selective_accuracy": 0.993209
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99875,
+        "risk_error_rate": 0.005945,
+        "selective_accuracy": 0.994055
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.99903,
+        "risk_error_rate": 0.004754,
+        "selective_accuracy": 0.995246
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s43": {
+    "n_oof": 505,
+    "ece": 0.021212,
+    "aurc": 0.00178,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 1,
+        "avg_conf": 0.58387,
+        "accuracy": 1.0
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 1,
+        "avg_conf": 0.65807,
+        "accuracy": 1.0
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 5,
+        "avg_conf": 0.7444,
+        "accuracy": 0.4
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 4,
+        "avg_conf": 0.84063,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 494,
+        "avg_conf": 0.99771,
+        "accuracy": 0.98381
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 505,
+        "threshold_conf": 0.58387,
+        "risk_error_rate": 0.025743,
+        "selective_accuracy": 0.974257
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 480,
+        "threshold_conf": 0.98673,
+        "risk_error_rate": 0.008333,
+        "selective_accuracy": 0.991667
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 454,
+        "threshold_conf": 0.99662,
+        "risk_error_rate": 0.006608,
+        "selective_accuracy": 0.993392
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 429,
+        "threshold_conf": 0.99813,
+        "risk_error_rate": 0.004662,
+        "selective_accuracy": 0.995338
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 404,
+        "threshold_conf": 0.99889,
+        "risk_error_rate": 0.00495,
+        "selective_accuracy": 0.99505
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 354,
+        "threshold_conf": 0.99928,
+        "risk_error_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 303,
+        "threshold_conf": 0.99935,
+        "risk_error_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 252,
+        "threshold_conf": 0.99939,
+        "risk_error_rate": 0.0,
+        "selective_accuracy": 1.0
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s44": {
+    "n_oof": 505,
+    "ece": 0.014343,
+    "aurc": 0.001531,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 1,
+        "avg_conf": 0.42148,
+        "accuracy": 1.0
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 1,
+        "avg_conf": 0.56087,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 1,
+        "avg_conf": 0.68105,
+        "accuracy": 1.0
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 3,
+        "avg_conf": 0.78673,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 4,
+        "avg_conf": 0.86995,
+        "accuracy": 0.75
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 495,
+        "avg_conf": 0.99787,
+        "accuracy": 0.9899
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 505,
+        "threshold_conf": 0.42148,
+        "risk_error_rate": 0.017822,
+        "selective_accuracy": 0.982178
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 480,
+        "threshold_conf": 0.98749,
+        "risk_error_rate": 0.00625,
+        "selective_accuracy": 0.99375
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 454,
+        "threshold_conf": 0.99827,
+        "risk_error_rate": 0.006608,
+        "selective_accuracy": 0.993392
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 429,
+        "threshold_conf": 0.9991,
+        "risk_error_rate": 0.004662,
+        "selective_accuracy": 0.995338
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 404,
+        "threshold_conf": 0.99936,
+        "risk_error_rate": 0.00495,
+        "selective_accuracy": 0.99505
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 354,
+        "threshold_conf": 0.99948,
+        "risk_error_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 303,
+        "threshold_conf": 0.99953,
+        "risk_error_rate": 0.0,
+        "selective_accuracy": 1.0
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 252,
+        "threshold_conf": 0.99955,
+        "risk_error_rate": 0.0,
+        "selective_accuracy": 1.0
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/eva02_base_448_full_ft_r448_s42": {
+    "n_oof": 2524,
+    "ece": 0.030949,
+    "aurc": 0.007869,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 2,
+        "avg_conf": 0.39406,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 4,
+        "avg_conf": 0.45246,
+        "accuracy": 0.25
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 11,
+        "avg_conf": 0.5573,
+        "accuracy": 0.36364
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 19,
+        "avg_conf": 0.65077,
+        "accuracy": 0.57895
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 15,
+        "avg_conf": 0.7447,
+        "accuracy": 0.66667
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 21,
+        "avg_conf": 0.86347,
+        "accuracy": 0.57143
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2452,
+        "avg_conf": 0.99767,
+        "accuracy": 0.97064
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.39235,
+        "risk_error_rate": 0.041601,
+        "selective_accuracy": 0.958399
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.97307,
+        "risk_error_rate": 0.02377,
+        "selective_accuracy": 0.97623
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.99525,
+        "risk_error_rate": 0.017606,
+        "selective_accuracy": 0.982394
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99693,
+        "risk_error_rate": 0.016783,
+        "selective_accuracy": 0.983217
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.998,
+        "risk_error_rate": 0.014859,
+        "selective_accuracy": 0.985141
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.9997,
+        "risk_error_rate": 0.008489,
+        "selective_accuracy": 0.991511
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99987,
+        "risk_error_rate": 0.006605,
+        "selective_accuracy": 0.993395
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.9999,
+        "risk_error_rate": 0.006339,
+        "selective_accuracy": 0.993661
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/eva02_base_full_ft_r224_s42": {
+    "n_oof": 2524,
+    "ece": 0.035693,
+    "aurc": 0.009726,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 3,
+        "avg_conf": 0.44738,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 14,
+        "avg_conf": 0.55359,
+        "accuracy": 0.78571
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 12,
+        "avg_conf": 0.65081,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 19,
+        "avg_conf": 0.75046,
+        "accuracy": 0.68421
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 18,
+        "avg_conf": 0.86352,
+        "accuracy": 0.66667
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2458,
+        "avg_conf": 0.99792,
+        "accuracy": 0.96583
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.4155,
+        "risk_error_rate": 0.042789,
+        "selective_accuracy": 0.957211
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.9739,
+        "risk_error_rate": 0.025855,
+        "selective_accuracy": 0.974145
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.99704,
+        "risk_error_rate": 0.018486,
+        "selective_accuracy": 0.981514
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99857,
+        "risk_error_rate": 0.015851,
+        "selective_accuracy": 0.984149
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99912,
+        "risk_error_rate": 0.013373,
+        "selective_accuracy": 0.986627
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.99937,
+        "risk_error_rate": 0.010753,
+        "selective_accuracy": 0.989247
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99958,
+        "risk_error_rate": 0.011229,
+        "selective_accuracy": 0.988771
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.99983,
+        "risk_error_rate": 0.009509,
+        "selective_accuracy": 0.990491
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/mobilenetv4_full_ft_r256_s42": {
+    "n_oof": 2524,
+    "ece": 0.090323,
+    "aurc": 0.022348,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 3,
+        "avg_conf": 0.34494,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 17,
+        "avg_conf": 0.45948,
+        "accuracy": 0.17647
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 40,
+        "avg_conf": 0.55187,
+        "accuracy": 0.4
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 38,
+        "avg_conf": 0.6534,
+        "accuracy": 0.55263
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 48,
+        "avg_conf": 0.75036,
+        "accuracy": 0.52083
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 65,
+        "avg_conf": 0.85601,
+        "accuracy": 0.56923
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2313,
+        "avg_conf": 0.99635,
+        "accuracy": 0.91742
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.32567,
+        "risk_error_rate": 0.118859,
+        "selective_accuracy": 0.881141
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.76051,
+        "risk_error_rate": 0.094662,
+        "selective_accuracy": 0.905338
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.93973,
+        "risk_error_rate": 0.074384,
+        "selective_accuracy": 0.925616
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.98701,
+        "risk_error_rate": 0.054079,
+        "selective_accuracy": 0.945921
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99807,
+        "risk_error_rate": 0.043586,
+        "selective_accuracy": 0.956414
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.99994,
+        "risk_error_rate": 0.024901,
+        "selective_accuracy": 0.975099
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.015192,
+        "selective_accuracy": 0.984808
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.003962,
+        "selective_accuracy": 0.996038
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/siglip2_base_384_full_ft_r384_s42": {
+    "n_oof": 2524,
+    "ece": 0.030702,
+    "aurc": 0.00424,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 5,
+        "avg_conf": 0.4746,
+        "accuracy": 0.4
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 9,
+        "avg_conf": 0.55352,
+        "accuracy": 0.22222
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 14,
+        "avg_conf": 0.65997,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 10,
+        "avg_conf": 0.75515,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 17,
+        "avg_conf": 0.85048,
+        "accuracy": 0.64706
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2469,
+        "avg_conf": 0.99874,
+        "accuracy": 0.97205
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.4528,
+        "risk_error_rate": 0.038431,
+        "selective_accuracy": 0.961569
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.99138,
+        "risk_error_rate": 0.016681,
+        "selective_accuracy": 0.983319
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.99954,
+        "risk_error_rate": 0.007923,
+        "selective_accuracy": 0.992077
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99986,
+        "risk_error_rate": 0.00373,
+        "selective_accuracy": 0.99627
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99992,
+        "risk_error_rate": 0.003467,
+        "selective_accuracy": 0.996533
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.99996,
+        "risk_error_rate": 0.003396,
+        "selective_accuracy": 0.996604
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99997,
+        "risk_error_rate": 0.003303,
+        "selective_accuracy": 0.996697
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.002377,
+        "selective_accuracy": 0.997623
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/siglip2_base_512_full_ft_r512_s42": {
+    "n_oof": 2524,
+    "ece": 0.030649,
+    "aurc": 0.002981,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 1,
+        "avg_conf": 0.29301,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 3,
+        "avg_conf": 0.38532,
+        "accuracy": 0.66667
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 4,
+        "avg_conf": 0.4832,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 10,
+        "avg_conf": 0.54621,
+        "accuracy": 0.4
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 10,
+        "avg_conf": 0.6557,
+        "accuracy": 0.1
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 16,
+        "avg_conf": 0.75527,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 19,
+        "avg_conf": 0.86084,
+        "accuracy": 0.57895
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2461,
+        "avg_conf": 0.99912,
+        "accuracy": 0.97562
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.29301,
+        "risk_error_rate": 0.038431,
+        "selective_accuracy": 0.961569
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.99417,
+        "risk_error_rate": 0.015013,
+        "selective_accuracy": 0.984987
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.99968,
+        "risk_error_rate": 0.007482,
+        "selective_accuracy": 0.992518
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99988,
+        "risk_error_rate": 0.004196,
+        "selective_accuracy": 0.995804
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99992,
+        "risk_error_rate": 0.002972,
+        "selective_accuracy": 0.997028
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.99996,
+        "risk_error_rate": 0.001132,
+        "selective_accuracy": 0.998868
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99997,
+        "risk_error_rate": 0.000661,
+        "selective_accuracy": 0.999339
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.000792,
+        "selective_accuracy": 0.999208
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/siglip2_base_full_ft_r256_s42": {
+    "n_oof": 2524,
+    "ece": 0.037293,
+    "aurc": 0.005416,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 6,
+        "avg_conf": 0.4661,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 8,
+        "avg_conf": 0.55395,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 12,
+        "avg_conf": 0.6426,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 15,
+        "avg_conf": 0.74746,
+        "accuracy": 0.53333
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 27,
+        "avg_conf": 0.86031,
+        "accuracy": 0.59259
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2456,
+        "avg_conf": 0.99868,
+        "accuracy": 0.96661
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.43239,
+        "risk_error_rate": 0.045959,
+        "selective_accuracy": 0.954041
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.98612,
+        "risk_error_rate": 0.026272,
+        "selective_accuracy": 0.973728
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.9985,
+        "risk_error_rate": 0.014085,
+        "selective_accuracy": 0.985915
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99956,
+        "risk_error_rate": 0.010256,
+        "selective_accuracy": 0.989744
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99974,
+        "risk_error_rate": 0.006934,
+        "selective_accuracy": 0.993066
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.9999,
+        "risk_error_rate": 0.006225,
+        "selective_accuracy": 0.993775
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99996,
+        "risk_error_rate": 0.003303,
+        "selective_accuracy": 0.996697
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.002377,
+        "selective_accuracy": 0.997623
+      }
+    ]
+  },
+  "trashnet/group_sscd060_dino084_5fold/vit_b16_full_ft_r224_s42": {
+    "n_oof": 2524,
+    "ece": 0.037138,
+    "aurc": 0.007371,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.35011,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 5,
+        "avg_conf": 0.47452,
+        "accuracy": 0.6
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 22,
+        "avg_conf": 0.55152,
+        "accuracy": 0.54545
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 15,
+        "avg_conf": 0.64996,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 23,
+        "avg_conf": 0.76208,
+        "accuracy": 0.43478
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 35,
+        "avg_conf": 0.85779,
+        "accuracy": 0.51429
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2423,
+        "avg_conf": 0.99848,
+        "accuracy": 0.97028
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.35011,
+        "risk_error_rate": 0.049525,
+        "selective_accuracy": 0.950475
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.95611,
+        "risk_error_rate": 0.027106,
+        "selective_accuracy": 0.972894
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.9972,
+        "risk_error_rate": 0.014525,
+        "selective_accuracy": 0.985475
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99968,
+        "risk_error_rate": 0.008392,
+        "selective_accuracy": 0.991608
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99994,
+        "risk_error_rate": 0.006934,
+        "selective_accuracy": 0.993066
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.99999,
+        "risk_error_rate": 0.005093,
+        "selective_accuracy": 0.994907
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.005284,
+        "selective_accuracy": 0.994716
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 1.0,
+        "risk_error_rate": 0.005547,
+        "selective_accuracy": 0.994453
+      }
+    ]
+  },
+  "trashnet/random_5fold/dinov3_base_full_ft_r256_s42": {
+    "n_oof": 2524,
+    "ece": 0.022699,
+    "aurc": 0.005629,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 1,
+        "avg_conf": 0.39693,
+        "accuracy": 1.0
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 7,
+        "avg_conf": 0.4508,
+        "accuracy": 0.28571
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 14,
+        "avg_conf": 0.55696,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 17,
+        "avg_conf": 0.64243,
+        "accuracy": 0.70588
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 17,
+        "avg_conf": 0.74582,
+        "accuracy": 0.64706
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 22,
+        "avg_conf": 0.84993,
+        "accuracy": 0.68182
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2446,
+        "avg_conf": 0.99644,
+        "accuracy": 0.9767
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.39693,
+        "risk_error_rate": 0.034469,
+        "selective_accuracy": 0.965531
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.96033,
+        "risk_error_rate": 0.015847,
+        "selective_accuracy": 0.984153
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.99188,
+        "risk_error_rate": 0.010563,
+        "selective_accuracy": 0.989437
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.99575,
+        "risk_error_rate": 0.006993,
+        "selective_accuracy": 0.993007
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99714,
+        "risk_error_rate": 0.005944,
+        "selective_accuracy": 0.994056
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.99784,
+        "risk_error_rate": 0.005093,
+        "selective_accuracy": 0.994907
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99843,
+        "risk_error_rate": 0.004624,
+        "selective_accuracy": 0.995376
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.99894,
+        "risk_error_rate": 0.00317,
+        "selective_accuracy": 0.99683
+      }
+    ]
+  },
+  "trashnet/random_5fold/siglip2_base_384_full_ft_r384_s42": {
+    "n_oof": 2524,
+    "ece": 0.034806,
+    "aurc": 0.004975,
+    "reliability_bins": [
+      {
+        "bin_lo": 0.0,
+        "bin_hi": 0.1,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.1,
+        "bin_hi": 0.2,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.2,
+        "bin_hi": 0.3,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.3,
+        "bin_hi": 0.4,
+        "count": 0,
+        "avg_conf": null,
+        "accuracy": null
+      },
+      {
+        "bin_lo": 0.4,
+        "bin_hi": 0.5,
+        "count": 2,
+        "avg_conf": 0.4985,
+        "accuracy": 0.0
+      },
+      {
+        "bin_lo": 0.5,
+        "bin_hi": 0.6,
+        "count": 8,
+        "avg_conf": 0.55446,
+        "accuracy": 0.5
+      },
+      {
+        "bin_lo": 0.6,
+        "bin_hi": 0.7,
+        "count": 6,
+        "avg_conf": 0.64908,
+        "accuracy": 0.33333
+      },
+      {
+        "bin_lo": 0.7,
+        "bin_hi": 0.8,
+        "count": 11,
+        "avg_conf": 0.74847,
+        "accuracy": 0.72727
+      },
+      {
+        "bin_lo": 0.8,
+        "bin_hi": 0.9,
+        "count": 14,
+        "avg_conf": 0.86012,
+        "accuracy": 0.35714
+      },
+      {
+        "bin_lo": 0.9,
+        "bin_hi": 1.0,
+        "count": 2483,
+        "avg_conf": 0.99889,
+        "accuracy": 0.96778
+      }
+    ],
+    "risk_coverage": [
+      {
+        "coverage": 1.0,
+        "n_accepted": 2524,
+        "threshold_conf": 0.49737,
+        "risk_error_rate": 0.040412,
+        "selective_accuracy": 0.959588
+      },
+      {
+        "coverage": 0.95,
+        "n_accepted": 2398,
+        "threshold_conf": 0.99552,
+        "risk_error_rate": 0.022102,
+        "selective_accuracy": 0.977898
+      },
+      {
+        "coverage": 0.9,
+        "n_accepted": 2272,
+        "threshold_conf": 0.99966,
+        "risk_error_rate": 0.011444,
+        "selective_accuracy": 0.988556
+      },
+      {
+        "coverage": 0.85,
+        "n_accepted": 2145,
+        "threshold_conf": 0.9999,
+        "risk_error_rate": 0.006527,
+        "selective_accuracy": 0.993473
+      },
+      {
+        "coverage": 0.8,
+        "n_accepted": 2019,
+        "threshold_conf": 0.99995,
+        "risk_error_rate": 0.004458,
+        "selective_accuracy": 0.995542
+      },
+      {
+        "coverage": 0.7,
+        "n_accepted": 1767,
+        "threshold_conf": 0.99997,
+        "risk_error_rate": 0.003962,
+        "selective_accuracy": 0.996038
+      },
+      {
+        "coverage": 0.6,
+        "n_accepted": 1514,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.003303,
+        "selective_accuracy": 0.996697
+      },
+      {
+        "coverage": 0.5,
+        "n_accepted": 1262,
+        "threshold_conf": 0.99998,
+        "risk_error_rate": 0.002377,
+        "selective_accuracy": 0.997623
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "checkpoint": "C:\\Users\\Umer\\repository\\waste\\results\\realwaste\\group_sscd060_dino084_5fold\\mobilenetv4_full_ft_r256_s42\\fold_0\\best_model.pt",
+  "source_dataset": "realwaste",
+  "target_dataset": "trashnet",
+  "target_split": "all",
+  "timm_id": "mobilenetv4_conv_medium.e500_r256_in1k",
+  "img_size": 256,
+  "n_target_samples": 2387,
+  "canonical_classes": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic"
+  ],
+  "source_to_canonical": {
+    "Cardboard": "cardboard",
+    "Glass": "glass",
+    "Metal": "metal",
+    "Paper": "paper",
+    "Plastic": "plastic"
+  },
+  "target_to_canonical": {
+    "cardboard": "cardboard",
+    "glass": "glass",
+    "metal": "metal",
+    "paper": "paper",
+    "plastic": "plastic"
+  },
+  "masked_shared_classes": {
+    "accuracy": 0.474235,
+    "macro_f1": 0.482015,
+    "worst_class_recall": 0.379653,
+    "per_class": {
+      "cardboard": {
+        "precision": 0.20788,
+        "recall": 0.379653,
+        "f1": 0.268657,
+        "support": 403
+      },
+      "glass": {
+        "precision": 0.633721,
+        "recall": 0.436,
+        "f1": 0.516588,
+        "support": 500
+      },
+      "metal": {
+        "precision": 0.478528,
+        "recall": 0.762836,
+        "f1": 0.588124,
+        "support": 409
+      },
+      "paper": {
+        "precision": 0.64604,
+        "recall": 0.439394,
+        "f1": 0.523046,
+        "support": 594
+      },
+      "plastic": {
+        "precision": 0.749004,
+        "recall": 0.390852,
+        "f1": 0.513661,
+        "support": 481
+      }
+    }
+  },
+  "unmasked_full_output": {
+    "accuracy": 0.460411,
+    "macro_f1": 0.481051,
+    "pct_predicted_outside_shared": 5.57,
+    "per_class_recall": {
+      "cardboard": 0.347395,
+      "glass": 0.432,
+      "metal": 0.755501,
+      "paper": 0.414141,
+      "plastic": 0.390852
+    }
+  }
+}

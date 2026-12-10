@@ -1,0 +1,409 @@
+dataset,regime,run_name,true_label,pred_label,error_count,true_class_support,pct_of_true_class
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,paper_cardboard,plastic,68,474,14.35
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,composite,plastic,51,204,25.0
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,glass,plastic,35,155,22.58
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,metal,plastic,28,244,11.48
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,paper_cardboard,composite,24,474,5.06
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,plastic,paper_cardboard,20,2223,0.9
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,composite,paper_cardboard,19,204,9.31
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,plastic,metal,17,2223,0.76
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,plastic,composite,5,2223,0.22
+mmorwad,group_item_5fold,convnextv2_base_384_full_ft_r384_s42,glass,metal,4,155,2.58
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,plastic,paper_cardboard,71,2223,3.19
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,composite,plastic,40,204,19.61
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,composite,paper_cardboard,35,204,17.16
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,plastic,metal,33,2223,1.48
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,paper_cardboard,plastic,28,474,5.91
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,plastic,composite,22,2223,0.99
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,glass,plastic,21,155,13.55
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,metal,plastic,20,244,8.2
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,paper_cardboard,composite,20,474,4.22
+mmorwad,group_item_5fold,convnextv2_base_full_ft_r224_s42,metal,paper_cardboard,11,244,4.51
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,paper_cardboard,plastic,88,474,18.57
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,composite,plastic,48,204,23.53
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,plastic,paper_cardboard,43,2223,1.93
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,plastic,metal,41,2223,1.84
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,composite,paper_cardboard,39,204,19.12
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,paper_cardboard,composite,30,474,6.33
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,plastic,composite,26,2223,1.17
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,metal,plastic,21,244,8.61
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,paper_cardboard,metal,9,474,1.9
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s42,composite,metal,8,204,3.92
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,paper_cardboard,plastic,34,95,35.79
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,composite,plastic,17,42,40.48
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,plastic,composite,6,445,1.35
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,metal,plastic,4,48,8.33
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,paper_cardboard,composite,4,95,4.21
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,plastic,paper_cardboard,4,445,0.9
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,plastic,glass,3,445,0.67
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,composite,paper_cardboard,3,42,7.14
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,composite,metal,2,42,4.76
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s43,plastic,metal,2,445,0.45
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,plastic,paper_cardboard,18,445,4.04
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,plastic,composite,14,445,3.15
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,paper_cardboard,composite,12,95,12.63
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,composite,paper_cardboard,9,42,21.43
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,paper_cardboard,plastic,7,95,7.37
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,metal,glass,5,48,10.42
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,plastic,metal,5,445,1.12
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,metal,composite,4,48,8.33
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,metal,plastic,3,48,6.25
+mmorwad,group_item_5fold,dinov3_base_full_ft_r256_s44,metal,paper_cardboard,3,48,6.25
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,composite,plastic,38,204,18.63
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,paper_cardboard,plastic,35,474,7.38
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,plastic,paper_cardboard,32,2223,1.44
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,metal,plastic,28,244,11.48
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,composite,paper_cardboard,26,204,12.75
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,plastic,composite,20,2223,0.9
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,plastic,metal,20,2223,0.9
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,paper_cardboard,composite,18,474,3.8
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,glass,plastic,7,155,4.52
+mmorwad,group_item_5fold,eva02_base_448_full_ft_r448_s42,paper_cardboard,metal,4,474,0.84
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,paper_cardboard,plastic,118,474,24.89
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,composite,plastic,63,204,30.88
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,plastic,paper_cardboard,44,2223,1.98
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,paper_cardboard,composite,41,474,8.65
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,metal,plastic,39,244,15.98
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,plastic,composite,29,2223,1.3
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,plastic,metal,24,2223,1.08
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,composite,paper_cardboard,23,204,11.27
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,glass,plastic,19,155,12.26
+mmorwad,group_item_5fold,eva02_base_full_ft_r224_s42,metal,paper_cardboard,6,244,2.46
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,plastic,paper_cardboard,303,2223,13.63
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,plastic,metal,84,2223,3.78
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,plastic,composite,68,2223,3.06
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,composite,paper_cardboard,67,204,32.84
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,plastic,glass,40,2223,1.8
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,metal,paper_cardboard,36,244,14.75
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,paper_cardboard,plastic,31,474,6.54
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,metal,plastic,24,244,9.84
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,glass,plastic,23,155,14.84
+mmorwad,group_item_5fold,mobilenetv4_full_ft_r256_s42,paper_cardboard,composite,23,474,4.85
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,paper_cardboard,plastic,62,474,13.08
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,plastic,paper_cardboard,54,2223,2.43
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,composite,plastic,44,204,21.57
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,glass,plastic,42,155,27.1
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,metal,plastic,36,244,14.75
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,plastic,metal,27,2223,1.21
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,composite,paper_cardboard,26,204,12.75
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,paper_cardboard,composite,13,474,2.74
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,plastic,glass,12,2223,0.54
+mmorwad,group_item_5fold,siglip2_base_384_full_ft_r384_s42,plastic,composite,9,2223,0.4
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,paper_cardboard,plastic,45,474,9.49
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,plastic,paper_cardboard,35,2223,1.57
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,composite,plastic,32,204,15.69
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,composite,paper_cardboard,23,204,11.27
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,metal,plastic,20,244,8.2
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,paper_cardboard,composite,16,474,3.38
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,plastic,composite,15,2223,0.67
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,glass,plastic,13,155,8.39
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,plastic,metal,9,2223,0.4
+mmorwad,group_item_5fold,siglip2_base_512_full_ft_r512_s42,metal,paper_cardboard,8,244,3.28
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,paper_cardboard,plastic,79,474,16.67
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,plastic,metal,62,2223,2.79
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,plastic,paper_cardboard,52,2223,2.34
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,composite,plastic,46,204,22.55
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,paper_cardboard,composite,35,474,7.38
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,composite,paper_cardboard,28,204,13.73
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,metal,plastic,28,244,11.48
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,plastic,composite,25,2223,1.12
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,glass,plastic,19,155,12.26
+mmorwad,group_item_5fold,siglip2_base_full_ft_r256_s42,metal,paper_cardboard,10,244,4.1
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,paper_cardboard,plastic,86,474,18.14
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,glass,plastic,65,155,41.94
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,plastic,paper_cardboard,50,2223,2.25
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,composite,plastic,50,204,24.51
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,metal,plastic,38,244,15.57
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,plastic,metal,37,2223,1.66
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,composite,paper_cardboard,26,204,12.75
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,paper_cardboard,composite,21,474,4.43
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,plastic,composite,18,2223,0.81
+mmorwad,group_item_5fold,vit_b16_full_ft_r224_s42,metal,paper_cardboard,10,244,4.1
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,paper_cardboard,plastic,92,474,19.41
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,paper_cardboard,composite,62,474,13.08
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,plastic,paper_cardboard,32,2223,1.44
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,composite,plastic,30,204,14.71
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,plastic,metal,29,2223,1.3
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,metal,plastic,24,244,9.84
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,composite,paper_cardboard,20,204,9.8
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,plastic,composite,19,2223,0.85
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,glass,plastic,7,155,4.52
+mmorwad,random_5fold,dinov3_base_full_ft_r256_s42,paper_cardboard,metal,5,474,1.05
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Miscellaneous Trash,Plastic,22,495,4.44
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Plastic,Metal,21,921,2.28
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Metal,Miscellaneous Trash,18,790,2.28
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Miscellaneous Trash,Textile Trash,16,495,3.23
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Cardboard,Paper,16,461,3.47
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Glass,Plastic,15,420,3.57
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Miscellaneous Trash,Metal,14,495,2.83
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Metal,Plastic,13,790,1.65
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Cardboard,Plastic,10,461,2.17
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,Plastic,Cardboard,10,921,1.09
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Metal,Plastic,27,790,3.42
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Miscellaneous Trash,Plastic,21,495,4.24
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Plastic,Metal,20,921,2.17
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Metal,Miscellaneous Trash,16,790,2.03
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Miscellaneous Trash,Textile Trash,16,495,3.23
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Textile Trash,Miscellaneous Trash,13,318,4.09
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Miscellaneous Trash,Paper,12,495,2.42
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Plastic,Cardboard,12,921,1.3
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Cardboard,Paper,11,461,2.39
+realwaste,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,Glass,Plastic,11,420,2.62
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Miscellaneous Trash,Plastic,19,495,3.84
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Miscellaneous Trash,Textile Trash,19,495,3.84
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Plastic,Metal,17,921,1.85
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Metal,Plastic,17,790,2.15
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Textile Trash,Miscellaneous Trash,14,318,4.4
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Cardboard,Plastic,12,461,2.6
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Miscellaneous Trash,Metal,12,495,2.42
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Plastic,Glass,12,921,1.3
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Metal,Miscellaneous Trash,10,790,1.27
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,Plastic,Miscellaneous Trash,9,921,0.98
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Plastic,Metal,8,184,4.35
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Metal,Plastic,6,158,3.8
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Metal,Miscellaneous Trash,6,158,3.8
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Miscellaneous Trash,Plastic,5,99,5.05
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Plastic,Miscellaneous Trash,4,184,2.17
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Miscellaneous Trash,Textile Trash,4,99,4.04
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Cardboard,Plastic,3,93,3.23
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Miscellaneous Trash,Metal,3,99,3.03
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Paper,Cardboard,2,100,2.0
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,Food Organics,Vegetation,1,82,1.22
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Plastic,Metal,9,184,4.89
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Metal,Miscellaneous Trash,7,158,4.43
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Miscellaneous Trash,Plastic,5,99,5.05
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Miscellaneous Trash,Metal,5,99,5.05
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Miscellaneous Trash,Textile Trash,4,99,4.04
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Metal,Plastic,4,158,2.53
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Plastic,Miscellaneous Trash,3,184,1.63
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Food Organics,Vegetation,2,82,2.44
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Cardboard,Paper,1,93,1.08
+realwaste,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,Cardboard,Metal,1,93,1.08
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Metal,Plastic,16,790,2.03
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Plastic,Miscellaneous Trash,16,921,1.74
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Miscellaneous Trash,Textile Trash,15,495,3.03
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Miscellaneous Trash,Plastic,14,495,2.83
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Plastic,Metal,13,921,1.41
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Metal,Miscellaneous Trash,11,790,1.39
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Glass,Plastic,11,420,2.62
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Textile Trash,Miscellaneous Trash,10,318,3.14
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Miscellaneous Trash,Metal,10,495,2.02
+realwaste,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,Cardboard,Plastic,9,461,1.95
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Plastic,Metal,25,921,2.71
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Miscellaneous Trash,Plastic,22,495,4.44
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Metal,Plastic,20,790,2.53
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Metal,Miscellaneous Trash,17,790,2.15
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Textile Trash,Miscellaneous Trash,13,318,4.09
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Vegetation,Food Organics,13,436,2.98
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Glass,Plastic,13,420,3.1
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Plastic,Glass,11,921,1.19
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Miscellaneous Trash,Textile Trash,10,495,2.02
+realwaste,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,Plastic,Paper,9,921,0.98
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Metal,Plastic,44,790,5.57
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Plastic,Metal,39,921,4.23
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Textile Trash,Miscellaneous Trash,27,318,8.49
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Miscellaneous Trash,Metal,20,495,4.04
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Cardboard,Paper,20,461,4.34
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Metal,Miscellaneous Trash,20,790,2.53
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Miscellaneous Trash,Plastic,19,495,3.84
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Glass,Plastic,19,420,4.52
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Cardboard,Plastic,18,461,3.9
+realwaste,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,Plastic,Glass,16,921,1.74
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Miscellaneous Trash,Textile Trash,19,495,3.84
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Plastic,Metal,19,921,2.06
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Miscellaneous Trash,Plastic,14,495,2.83
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Metal,Miscellaneous Trash,12,790,1.52
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Metal,Plastic,12,790,1.52
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Plastic,Glass,11,921,1.19
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Plastic,Cardboard,9,921,0.98
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Cardboard,Plastic,9,461,1.95
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Textile Trash,Miscellaneous Trash,9,318,2.83
+realwaste,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,Miscellaneous Trash,Metal,9,495,1.82
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Miscellaneous Trash,Textile Trash,20,495,4.04
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Miscellaneous Trash,Metal,19,495,3.84
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Miscellaneous Trash,Plastic,15,495,3.03
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Plastic,Metal,15,921,1.63
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Plastic,Glass,14,921,1.52
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Plastic,Miscellaneous Trash,13,921,1.41
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Metal,Plastic,11,790,1.39
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Metal,Miscellaneous Trash,11,790,1.39
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Vegetation,Food Organics,10,436,2.29
+realwaste,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,Cardboard,Paper,10,461,2.17
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Plastic,Metal,23,921,2.5
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Miscellaneous Trash,Plastic,22,495,4.44
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Miscellaneous Trash,Textile Trash,18,495,3.64
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Metal,Miscellaneous Trash,14,790,1.77
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Cardboard,Plastic,12,461,2.6
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Plastic,Miscellaneous Trash,12,921,1.3
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Plastic,Glass,11,921,1.19
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Metal,Plastic,11,790,1.39
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Textile Trash,Miscellaneous Trash,11,318,3.46
+realwaste,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,Food Organics,Vegetation,9,411,2.19
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Metal,Plastic,29,790,3.67
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Miscellaneous Trash,Plastic,26,495,5.25
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Plastic,Metal,20,921,2.17
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Miscellaneous Trash,Metal,15,495,3.03
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Miscellaneous Trash,Textile Trash,14,495,2.83
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Metal,Miscellaneous Trash,13,790,1.65
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Miscellaneous Trash,Paper,11,495,2.22
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Cardboard,Paper,11,461,2.39
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Textile Trash,Miscellaneous Trash,10,318,3.14
+realwaste,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,Cardboard,Plastic,9,461,1.95
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Plastic,Metal,21,921,2.28
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Textile Trash,Miscellaneous Trash,16,318,5.03
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Metal,Plastic,15,790,1.9
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Miscellaneous Trash,Textile Trash,14,495,2.83
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Plastic,Glass,12,921,1.3
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Miscellaneous Trash,Metal,12,495,2.42
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Miscellaneous Trash,Plastic,11,495,2.22
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Metal,Miscellaneous Trash,10,790,1.27
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Glass,Plastic,9,420,2.14
+realwaste,random_5fold,dinov3_base_full_ft_r256_s42,Cardboard,Paper,8,461,1.74
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Miscellaneous Trash,Textile Trash,15,495,3.03
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Plastic,Metal,14,921,1.52
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Metal,Miscellaneous Trash,13,790,1.65
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Miscellaneous Trash,Plastic,12,495,2.42
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Glass,Plastic,10,420,2.38
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Plastic,Miscellaneous Trash,9,921,0.98
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Plastic,Glass,9,921,0.98
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Metal,Plastic,9,790,1.14
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Miscellaneous Trash,Metal,8,495,1.62
+realwaste,random_5fold,siglip2_base_384_full_ft_r384_s42,Textile Trash,Miscellaneous Trash,7,318,2.2
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,glass,metal,14,500,2.8
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,plastic,glass,11,481,2.29
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,plastic,trash,11,481,2.29
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,paper,cardboard,11,594,1.85
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,glass,plastic,8,500,1.6
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,paper,trash,8,594,1.35
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,trash,plastic,7,137,5.11
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,trash,paper,6,137,4.38
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,plastic,metal,6,481,1.25
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_384_full_ft_r384_s42,trash,metal,5,137,3.65
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,cardboard,paper,12,403,2.98
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,glass,plastic,12,500,2.4
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,glass,metal,10,500,2.0
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,trash,paper,10,137,7.3
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,plastic,trash,10,481,2.08
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,plastic,metal,9,481,1.87
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,trash,metal,9,137,6.57
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,paper,cardboard,8,594,1.35
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,trash,plastic,6,137,4.38
+trashnet,group_sscd060_dino084_5fold,convnextv2_base_full_ft_r224_s42,plastic,glass,6,481,1.25
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,glass,plastic,12,500,2.4
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,plastic,metal,10,481,2.08
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,plastic,glass,9,481,1.87
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,trash,paper,8,137,5.84
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,plastic,trash,7,481,1.46
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,paper,cardboard,7,594,1.18
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,cardboard,paper,6,403,1.49
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,glass,metal,6,500,1.2
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,trash,metal,5,137,3.65
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s42,trash,plastic,5,137,3.65
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,paper,cardboard,2,119,1.68
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,metal,paper,2,82,2.44
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,plastic,glass,2,96,2.08
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,glass,metal,1,100,1.0
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,metal,glass,1,82,1.22
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,paper,plastic,1,119,0.84
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,plastic,metal,1,96,1.04
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,plastic,trash,1,96,1.04
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,trash,metal,1,27,3.7
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s43,trash,paper,1,27,3.7
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,trash,paper,2,27,7.41
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,glass,metal,1,100,1.0
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,paper,cardboard,1,119,0.84
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,metal,paper,1,82,1.22
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,paper,plastic,1,119,0.84
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,plastic,glass,1,96,1.04
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,plastic,metal,1,96,1.04
+trashnet,group_sscd060_dino084_5fold,dinov3_base_full_ft_r256_s44,trash,metal,1,27,3.7
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,plastic,trash,15,481,3.12
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,paper,cardboard,14,594,2.36
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,plastic,glass,12,481,2.49
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,glass,plastic,9,500,1.8
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,glass,metal,8,500,1.6
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,trash,plastic,8,137,5.84
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,plastic,metal,4,481,0.83
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,cardboard,paper,4,403,0.99
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,metal,glass,4,409,0.98
+trashnet,group_sscd060_dino084_5fold,eva02_base_448_full_ft_r448_s42,metal,trash,4,409,0.98
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,plastic,glass,16,481,3.33
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,glass,metal,13,500,2.6
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,cardboard,paper,11,403,2.73
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,trash,paper,9,137,6.57
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,trash,plastic,8,137,5.84
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,plastic,trash,7,481,1.46
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,paper,trash,7,594,1.18
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,glass,plastic,5,500,1.0
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,plastic,metal,5,481,1.04
+trashnet,group_sscd060_dino084_5fold,eva02_base_full_ft_r224_s42,plastic,paper,4,481,0.83
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,plastic,glass,34,481,7.07
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,glass,plastic,30,500,6.0
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,paper,cardboard,29,594,4.88
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,glass,metal,20,500,4.0
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,cardboard,paper,17,403,4.22
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,trash,paper,15,137,10.95
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,metal,glass,14,409,3.42
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,paper,trash,13,594,2.19
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,plastic,paper,10,481,2.08
+trashnet,group_sscd060_dino084_5fold,mobilenetv4_full_ft_r256_s42,trash,metal,10,137,7.3
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,trash,plastic,12,137,8.76
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,paper,trash,10,594,1.68
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,glass,plastic,9,500,1.8
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,paper,cardboard,8,594,1.35
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,plastic,trash,8,481,1.66
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,plastic,metal,5,481,1.04
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,plastic,glass,5,481,1.04
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,paper,plastic,5,594,0.84
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,metal,plastic,5,409,1.22
+trashnet,group_sscd060_dino084_5fold,siglip2_base_384_full_ft_r384_s42,trash,paper,4,137,2.92
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,plastic,glass,14,481,2.91
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,paper,cardboard,9,594,1.52
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,plastic,trash,9,481,1.87
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,paper,trash,8,594,1.35
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,glass,plastic,7,500,1.4
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,trash,plastic,7,137,5.11
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,trash,paper,6,137,4.38
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,trash,metal,5,137,3.65
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,cardboard,paper,5,403,1.24
+trashnet,group_sscd060_dino084_5fold,siglip2_base_512_full_ft_r512_s42,glass,metal,4,500,0.8
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,plastic,glass,18,481,3.74
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,paper,cardboard,10,594,1.68
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,plastic,trash,10,481,2.08
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,trash,paper,9,137,6.57
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,cardboard,paper,8,403,1.99
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,glass,metal,8,500,1.6
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,trash,plastic,7,137,5.11
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,plastic,metal,6,481,1.25
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,metal,glass,5,409,1.22
+trashnet,group_sscd060_dino084_5fold,siglip2_base_full_ft_r256_s42,glass,plastic,5,500,1.0
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,paper,cardboard,15,594,2.53
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,glass,plastic,12,500,2.4
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,plastic,glass,11,481,2.29
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,trash,metal,11,137,8.03
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,trash,paper,10,137,7.3
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,glass,metal,9,500,1.8
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,plastic,paper,9,481,1.87
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,plastic,metal,7,481,1.46
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,paper,trash,6,594,1.01
+trashnet,group_sscd060_dino084_5fold,vit_b16_full_ft_r224_s42,metal,glass,5,409,1.22
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,plastic,trash,10,481,2.08
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,plastic,glass,8,481,1.66
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,plastic,paper,8,481,1.66
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,plastic,metal,7,481,1.46
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,cardboard,paper,7,403,1.74
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,paper,trash,6,594,1.01
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,trash,metal,6,137,4.38
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,glass,metal,6,500,1.2
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,paper,cardboard,4,594,0.67
+trashnet,random_5fold,dinov3_base_full_ft_r256_s42,trash,plastic,4,137,2.92
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,paper,cardboard,11,594,1.85
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,plastic,glass,10,481,2.08
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,trash,metal,9,137,6.57
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,glass,metal,8,500,1.6
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,cardboard,paper,8,403,1.99
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,trash,plastic,8,137,5.84
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,plastic,metal,7,481,1.46
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,glass,plastic,6,500,1.2
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,paper,metal,4,594,0.67
+trashnet,random_5fold,siglip2_base_384_full_ft_r384_s42,plastic,paper,4,481,0.83
