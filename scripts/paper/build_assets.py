@@ -2042,6 +2042,109 @@ def _fig_crossdataset() -> Path | None:
     return _save(fig, "fig_crossdataset.pdf")
 
 
+def _short_model(name: str) -> str:
+    """Compact display name for dense axes (mirrors the manuscript naming)."""
+    return (str(name).replace("EVA-02 Base (448px)", "EVA-02@448").replace("EVA-02 Base (224px)", "EVA-02@224")
+            .replace("SigLIP 2-Base (512px)", "SigLIP2@512").replace("SigLIP 2-Base (384px)", "SigLIP2@384")
+            .replace("SigLIP 2-Base (256px)", "SigLIP2@256").replace("ConvNeXt V2-Base (384px)", "ConvNeXtV2@384")
+            .replace("ConvNeXt V2-Base (224px)", "ConvNeXtV2@224").replace("MobileNetV4-Conv-M (256px)", "MobileNetV4")
+            .replace("ViT-B/16 (224px)", "ViT-B/16").replace("DINOv3-Base (256px)", "DINOv3"))
+
+
+def _fig_model_dataset_heatmap() -> Path | None:
+    """Headline matrix: macro-F1 for every configuration on every dataset, one glance."""
+    df = _summary_df()
+    df = df[(df["regime"] != "random_5fold") & (df["n_folds"] == 5) & (df["seed"] == 42)]
+    if df.empty:
+        return None
+    order = ["trashnet", "realwaste", "mmorwad"]
+    mat = df.pivot_table(index="display_name", columns="dataset", values="macro_f1_mean").reindex(columns=order).dropna()
+    mat = mat.loc[mat.mean(axis=1).sort_values(ascending=False).index]
+    fig, ax = plt.subplots(figsize=(7.2, 5.4))
+    vals = mat.values.astype(float)
+    im = ax.imshow(vals, cmap="YlGnBu", aspect="auto", vmin=np.min(vals) - 4, vmax=np.max(vals) + 2)
+    ax.set_xticks(range(len(order)))
+    ax.set_xticklabels([d.title() for d in order], fontsize=10)
+    ax.set_yticks(range(len(mat.index)))
+    ax.set_yticklabels([_short_model(m) for m in mat.index], fontsize=9.5)
+    lo, hi = vals.min(), vals.max()
+    for i in range(vals.shape[0]):
+        for j in range(vals.shape[1]):
+            v = vals[i, j]
+            ax.text(j, i, f"{v:.1f}", ha="center", va="center", fontsize=9.5, fontweight="bold",
+                    color="white" if v > lo + 0.62 * (hi - lo) else "#0F172A")
+    ax.set_title("Macro-F1 (%) by configuration and dataset on identical group-aware folds", pad=10)
+    ax.set_xlabel("Dataset")
+    fig.colorbar(im, ax=ax, shrink=0.85, label="Macro-F1 (%)")
+    ax.tick_params(length=0)
+    return _save(fig, "fig_model_dataset_heatmap.pdf")
+
+
+def _fig_leakage_dumbbell() -> Path | None:
+    """Paired per-fold macro-F1: stratified random vs group-aware splits (RQ1)."""
+    p = RESULTS_DIR / "summary" / "paired_deltas.csv"
+    if not p.exists():
+        return None
+    df = pd.read_csv(p)
+    df = df[df["comparison_type"] == "group_minus_random"]
+    if df.empty:
+        return None
+    fig, ax = plt.subplots(figsize=(9.2, 4.6))
+    labels: list[str] = []
+    for yi, (_, r) in enumerate(df.sort_values(["dataset", "lhs"]).iterrows()):
+        ds = str(r["dataset"])
+        lhs_reg, lhs_run = str(r["lhs"]).split("/", 1)
+        rhs_reg, rhs_run = str(r["rhs"]).split("/", 1)
+        rand = _fold_metrics(ds, rhs_reg, rhs_run)
+        grp = _fold_metrics(ds, lhs_reg, lhs_run)
+        if not rand or not grp:
+            continue
+        rv = [100 * m["macro_f1"] for m in rand]
+        gv = [100 * m["macro_f1"] for m in grp]
+        ax.plot([np.mean(rv), np.mean(gv)], [yi, yi], color="#94A3B8", lw=3, zorder=1, solid_capstyle="round")
+        ax.scatter(rv, [yi] * 5, s=26, color="#64748B", alpha=0.55, zorder=2)
+        ax.scatter(gv, [yi] * 5, s=26, color="#2563EB", alpha=0.55, zorder=2)
+        ax.scatter([np.mean(rv)], [yi], s=110, marker="o", facecolor="white", edgecolor="#475569", lw=1.6, zorder=3)
+        ax.scatter([np.mean(gv)], [yi], s=110, marker="o", color="#2563EB", edgecolor="white", lw=1.2, zorder=4)
+        ax.text(max(rv + gv) + 0.25, yi, f"$\\Delta$F1 {np.mean(gv) - np.mean(rv):+.2f}", va="center", fontsize=8.5,
+                color="#B91C1C" if np.mean(gv) < np.mean(rv) else "#047857")
+        labels.append(f"{_short_model(lhs_run.replace('_full_ft', '').replace('_s42', ''))} \u2014 {ds.title()}")
+    ax.set_yticks(range(len(labels)))
+    ax.set_yticklabels(labels, fontsize=8.8)
+    ax.set_xlabel("Macro-F1 (%) per fold")
+    ax.set_title("Group-aware versus stratified-random splits: paired folds (grey dots = random, blue = group; rings = means)", pad=10)
+    ax.grid(axis="x", alpha=0.3)
+    return _save(fig, "fig_leakage_dumbbell.pdf")
+
+
+def _fig_resolution_slopes() -> Path | None:
+    """Macro-F1 versus input resolution for each family, one panel per dataset (RQ4)."""
+    df = _summary_df()
+    df = df[(df["regime"] != "random_5fold") & (df["n_folds"] == 5) & (df["seed"] == 42)]
+    if df.empty:
+        return None
+    fam = {"eva02": ("EVA-02", "#C0392B", "o"), "convnextv2": ("ConvNeXt V2", "#059669", "s"),
+           "siglip2": ("SigLIP 2", "#2563EB", "D")}
+    fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.0), sharey=False)
+    for ax, ds in zip(axes, ["trashnet", "realwaste", "mmorwad"]):
+        sub = df[df["dataset"] == ds]
+        for prefix, (lab, col, mk) in fam.items():
+            rows = sub[sub["model_key"].str.startswith(prefix)].sort_values("img_size")
+            rows = rows.drop_duplicates(subset=["img_size"])
+            if len(rows) < 2:
+                continue
+            ax.errorbar(rows["img_size"], rows["macro_f1_mean"], yerr=rows["macro_f1_sd"],
+                        marker=mk, color=col, lw=1.8, ms=7, capsize=3, label=lab)
+        ax.set_title(ds.title())
+        ax.set_xlabel("Input resolution (px)")
+        ax.grid(alpha=0.3)
+        ax.set_xticks([224, 256, 384, 448, 512])
+    axes[0].set_ylabel("Macro-F1 (%), mean $\\pm$ SD over 5 folds")
+    axes[0].legend(fontsize=8.5, loc="lower right")
+    fig.suptitle("Resolution sensitivity by family: gains concentrate on MMoRWaD", y=1.02)
+    return _save(fig, "fig_resolution_slopes.pdf")
+
+
 def build_figures() -> list[Path]:
     apply_pub_style()
     ensure_dirs()
@@ -2052,6 +2155,7 @@ def build_figures() -> list[Path]:
         _fig_class_distribution,
         _fig_architecture,
         _fig_pareto,
+        _fig_model_dataset_heatmap,
         _fig_split_consistency,
         lambda: _fig_training_curves("acc"),
         lambda: _fig_training_curves("loss"),
@@ -2062,6 +2166,8 @@ def build_figures() -> list[Path]:
         _fig_error_categories,
         _fig_latency_breakdown,
         _fig_sensitivity_ablations,
+        _fig_leakage_dumbbell,
+        _fig_resolution_slopes,
         _fig_crossdataset,
     ]
     for builder in builders:
