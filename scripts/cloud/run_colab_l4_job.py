@@ -36,7 +36,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts" / "train"))
 from model_registry import MODEL_REGISTRY, PRIMARY_SPLIT_REGIME  # noqa: E402
 
 COLAB_EXE = REPO_ROOT / ".venv" / "Scripts" / "colab.exe"
-REPO_URL = "https://github.com/WhoCares258/WasteSense.git"
+REPO_URL = "https://github.com/UmerDanka/WasteSense.git"
 CHUNK_BYTES = 24 * 1024 * 1024  # 24 MB (~32 MB base64 JSON — safely under Jupyter proxy limit)
 
 ES_CONTINUOUS = 0x80000000

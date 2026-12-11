@@ -5,7 +5,7 @@ This repository implements the revised **WasteSense** research study: a leakage-
 ## Environment & Hardware
 - **Workspace root:** `C:\Users\Umer\repository\waste`
 - **Python venv:** `.venv\Scripts\python.exe` (PyTorch `2.6.0+cu126`, CUDA available on NVIDIA GeForce RTX 3060 Laptop GPU)
-- **GitHub remote:** `https://github.com/WhoCares258/WasteSense` (`main` branch, **public repository**)
+- **GitHub remote:** `https://github.com/UmerDanka/WasteSense` (`main` branch, **public repository**)
 - Always run scripts from the repository root.
 
 ## Non-Negotiable Data & Repo Rules

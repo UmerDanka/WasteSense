@@ -61,7 +61,7 @@ Ignore the confidence % — not evidence.
 - TrashNet — MIT Licence (Thung & Yang)
 - RealWaste — CC BY 4.0
 - MMoRWaD — CC BY 4.0
-Source project: https://github.com/WhoCares258/WasteSense — this temporary site
+Source project: https://github.com/UmerDanka/WasteSense — this temporary site
 exists only to collect two independent annotations, then it is deleted.
 """
 
