@@ -14,7 +14,7 @@ from typing import Iterable
 
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -882,31 +882,247 @@ def _build_fig_dataset_rep() -> Path:
     return out
 
 
-def _fig_study_overview() -> Path:
-    fig, ax = plt.subplots(figsize=(7.15, 2.7))
-    ax.set(xlim=(0, 10), ylim=(0, 4))
+def _rbox(
+    ax: plt.Axes,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    *,
+    fc: str = "#f8fbfb",
+    ec: str = "#9fb6bc",
+    lw: float = 0.9,
+    r: float = 0.10,
+    ls: str = "-",
+    zorder: float = 2,
+) -> FancyBboxPatch:
+    patch = FancyBboxPatch(
+        (x, y),
+        w,
+        h,
+        boxstyle=f"round,pad=0.0,rounding_size={r}",
+        facecolor=fc,
+        edgecolor=ec,
+        linewidth=lw,
+        linestyle=ls,
+        zorder=zorder,
+    )
+    ax.add_patch(patch)
+    return patch
+
+
+def _arrow(
+    ax: plt.Axes,
+    p0: tuple[float, float],
+    p1: tuple[float, float],
+    *,
+    color: str = "#2a5760",
+    lw: float = 1.25,
+    rad: float = 0.0,
+    ls: str = "-",
+    zorder: float = 4,
+) -> None:
+    arr = FancyArrowPatch(
+        p0,
+        p1,
+        arrowstyle="-|>,head_length=4.5,head_width=2.8",
+        connectionstyle=f"arc3,rad={rad}",
+        color=color,
+        linewidth=lw,
+        linestyle=ls,
+        zorder=zorder,
+    )
+    ax.add_patch(arr)
+
+
+def _crop_square(path: Path, size: int = 220) -> np.ndarray:
+    with Image.open(path) as im:
+        im = im.convert("RGB")
+        side = min(im.size)
+        x0 = (im.width - side) // 2
+        y0 = (im.height - side) // 2
+        return np.asarray(im.crop((x0, y0, x0 + side, y0 + side)).resize((size, size), Image.Resampling.LANCZOS))
+
+
+def _fig_teaser() -> Path:
+    """Introduction teaser summarizing domains, controlled protocol, and headline findings."""
+    fig, ax = plt.subplots(figsize=(7.4, 3.85))
+    ax.set(xlim=(0, 12.0), ylim=(0, 6.2))
     ax.axis("off")
-    ax.text(0, 3.65, "Keep related views together", weight="bold", fontsize=12)
-    ax.text(5.0, 3.65, "Rotate the held-out groups", weight="bold", fontsize=12)
-    ax.plot([4.64, 4.64], [.2, 3.7], color="#bac6c8", lw=.8)
-    for y, name, basis in [(2.7, "TrashNet and RealWaste", "Linked images form one group"),
-                            (1.55, "MMoRWaD", "All views of an item form one group")]:
-        ax.text(.04, y, name, fontsize=10, weight="bold", color="#195e63")
-        ax.text(.04, y-.39, basis, fontsize=9)
-    ax.text(.04, .48, "Each group stays in a single fold.", fontsize=9)
-    roles = [("Train", "#dbe7e7"), ("Val", "#f8dfad"), ("Test", "#15616a")]
+
+    # Column headers (numbered pills)
+    col_specs = [
+        (0.08, 3.62, "1", "Three Domains & Risks", "#15616a"),
+        (4.12, 3.68, "2", "WasteSense Protocol", "#0f4c5c"),
+        (8.22, 3.70, "3", "Key Findings (RQ1–RQ5)", "#15616a"),
+    ]
+    for cx, cw, num, title, col in col_specs:
+        _rbox(ax, cx, 5.56, cw, 0.50, fc=col, ec=col, lw=0.0, r=0.10)
+        ax.add_patch(Circle((cx + 0.28, 5.81), 0.16, fc="white", ec="none", zorder=3))
+        ax.text(cx + 0.28, 5.81, num, ha="center", va="center", fontsize=7.6, weight="bold", color=col, zorder=4)
+        ax.text(cx + 0.54, 5.81, title, ha="left", va="center", fontsize=7.6, weight="bold", color="white", zorder=4)
+
+    # Column 1: 3 dataset cards with real thumbnails
+    ds_cards = [
+        ("trashnet", "trash", "TrashNet (Studio)", "2,524 imgs · 6 classes", "7.4% random leak · 137 Trash"),
+        ("realwaste", "Miscellaneous Trash", "RealWaste (Landfill)", "4,752 imgs · 9 classes", "11.4% random leak · cluttered"),
+        ("mmorwad", "composite", "MMoRWaD (RVM)", "3,300 imgs · 721 items", "89.9% item leak · small items"),
+    ]
+    for idx, (ds, cls_name, title, meta, risk) in enumerate(ds_cards):
+        y = 3.84 - idx * 1.82
+        _rbox(ax, 0.08, y, 3.62, 1.56, fc="#f7fbfb", ec="#b9cdd2", lw=0.85, r=0.10)
+        df = pd.read_csv(SPLITS_DIR / ds / PRIMARY_REGIME[ds] / "fold_0.csv")
+        sample_path = REPO_ROOT / df.loc[df.label == cls_name, "path"].sort_values().iloc[0]
+        img = _crop_square(sample_path, 180)
+        ax.imshow(img, extent=(0.18, 1.24, y + 0.25, y + 1.31), aspect="auto", zorder=3)
+        ax.add_patch(Rectangle((0.18, y + 0.25), 1.06, 1.06, fill=False, ec="#7d9aa1", lw=0.6, zorder=4))
+        ax.text(1.36, y + 1.26, title, fontsize=7.4, weight="bold", color="#183238", va="top")
+        ax.text(1.36, y + 0.92, meta, fontsize=6.4, color="#395258", va="top")
+        _rbox(ax, 1.36, y + 0.22, 2.22, 0.42, fc="#fef2f2", ec="#e5a3a3", lw=0.6, r=0.07, zorder=3)
+        ax.text(2.47, y + 0.43, risk, fontsize=5.3, color="#991b1b", weight="bold", ha="center", va="center", zorder=4)
+
+    # Column 2: Controlled WasteSense Protocol (3 stacked stages)
+    proto_steps = [
+        (3.84, 1.56, "Three-Stage Integrity Audit",
+         "• Exact file & RGB pixel SHA-256\n• pHash + 124 manual pair reviews\n• SSCD ≥ 0.60 ∧ DINOv2 ≥ 0.84\n• MMoRWaD 721 Item IDs → 0% leak",
+         "#eaf4f5", "#5a979f"),
+        (2.02, 1.56, "Cyclic 5-Fold Group CV",
+         "• Groups locked to single folds\n• 60% train / 20% val / 20% test\n• Every audited image tested once\n• Seed 42 fixed (+ 3-seed Fold 0)",
+         "#f2f7f8", "#80aeb4"),
+        (0.20, 1.56, "6 Families · 10 Configs (150 Runs)",
+         "• MobileNetV4, ConvNeXt V2, ViT-B/16\n• DINOv3, SigLIP 2, EVA-02 (224–512px)\n• Uniform 20-ep full FT, unsmoothed CE\n• Matched RTX 3060 BF16 profile",
+         "#eaf4f5", "#5a979f"),
+    ]
+    for y, h, title, body, fc, ec in proto_steps:
+        _rbox(ax, 4.12, y, 3.68, h, fc=fc, ec=ec, lw=0.95, r=0.10)
+        ax.text(4.26, y + h - 0.16, title, fontsize=7.4, weight="bold", color="#0f4c5c", va="top")
+        ax.text(4.26, y + h - 0.45, body, fontsize=6.1, color="#243a40", va="top", linespacing=1.34)
+    _arrow(ax, (5.96, 3.84), (5.96, 3.58), color="#15616a", lw=1.2)
+    _arrow(ax, (5.96, 2.02), (5.96, 1.76), color="#15616a", lw=1.2)
+
+    # Arrows between Column 1 -> Column 2 -> Column 3
+    for ay in [4.62, 2.80, 0.98]:
+        _arrow(ax, (3.73, ay), (4.09, ay), color="#356870", lw=1.25)
+    for ay in [4.70, 3.38, 2.08, 0.78]:
+        _arrow(ax, (7.83, ay), (8.19, ay), color="#356870", lw=1.25)
+
+    # Column 3: 4 empirical finding cards
+    findings = [
+        (4.15, 1.25, "Model Spread by Setting (RQ4)",
+         "TrashNet & RealWaste: top-9 within 1.5 pp F1.\nMMoRWaD: 66.4% → 88.7% F1 (+22.3 pp).",
+         "#ecfdf5", "#6bb39b", "#0f5132"),
+        (2.83, 1.25, "Residual & Composite Gap (RQ3)",
+         "High accuracy masks lowest-class recall:\nTrash 88.3% · Misc. 89.3% · Comp. 67.5%.",
+         "#fffbeb", "#e2b25c", "#92400e"),
+        (1.51, 1.25, "Resolution & Leakage (RQ1, RQ4)",
+         "EVA-02 224→448: +0.19 pp (TN) vs. +9.03 pp\n(MMoRWaD). Group CV removes 7.4–89.9% leak.",
+         "#f0f7fa", "#7ba7b8", "#155163"),
+        (0.20, 1.25, "Asymmetric Domain Shift (RQ5)",
+         "RealWaste→TrashNet reaches 86.0% F1;\nclose-up→MMoRWaD drops to 6.6–52.5% F1.",
+         "#fef2f2", "#e29595", "#991b1b"),
+    ]
+    for y, h, title, body, fc, ec, tc in findings:
+        _rbox(ax, 8.22, y, 3.70, h, fc=fc, ec=ec, lw=0.90, r=0.10)
+        ax.text(8.35, y + h - 0.16, title, fontsize=7.0, weight="bold", color=tc, va="top")
+        ax.text(8.35, y + h - 0.46, body, fontsize=5.9, color="#243a40", va="top", linespacing=1.34)
+
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    fig.savefig(FIGURE_DIR / "fig_teaser.svg", bbox_inches="tight")
+    return _save(fig, "fig_teaser.pdf")
+
+
+def _fig_study_overview() -> Path:
+    """End-to-end WasteSense methodology pipeline and cyclic 5-fold group-CV diagram."""
+    fig, ax = plt.subplots(figsize=(7.4, 4.10))
+    ax.set(xlim=(0, 12.0), ylim=(0, 6.65))
+    ax.axis("off")
+
+    # Top banner title
+    ax.text(0.08, 6.42, "(a) End-to-End Leakage-Conscious Evaluation Pipeline", fontsize=9.2, weight="bold", color="#143238")
+
+    # 4 horizontal stage cards
+    stages = [
+        (0.08, 2.74, "Stage 1 · Integrity Audit",
+         "10,579 raw images\n• File & pixel SHA-256\n  (3 TrashNet fixes)\n• pHash + 124 reviews\n• SSCD ≥ 0.60 ∧ DINOv2\n  ≥ 0.84; 721 Item IDs\n→ 10,576 audited imgs",
+         "#eaf4f5", "#4c8c94"),
+        (3.12, 2.74, "Stage 2 · Group Splitting",
+         "Disjoint group assignment\n• Connected components\n  (TrashNet, RealWaste)\n• Physical Item IDs\n  (MMoRWaD)\n• 0.00% group overlap\n• Frozen seed-42 folds",
+         "#f2f8f8", "#6da2a9"),
+        (6.16, 2.74, "Stage 3 · Matched Training",
+         "10 configs · 6 families\n• 150 primary group runs\n• 20-ep immediate full FT\n• AdamW, 2-ep warm-up,\n  cosine decay, BF16\n• Unsmoothed CE loss\n• Val Macro-F1 select",
+         "#eaf4f5", "#4c8c94"),
+        (9.20, 2.74, "Stage 4 · Multi-Axis Eval",
+         "Same-fold diagnostics\n• Macro-F1 & min recall\n• OOF ECE & risk–cov.\n• 60-item A/B review\n• 4-stage RTX 3060\n• Split, seed, resolution\n  & cross-dataset probes",
+         "#f2f8f8", "#6da2a9"),
+    ]
+    for x, w, title, body, fc, ec in stages:
+        _rbox(ax, x, 3.68, w, 2.52, fc=fc, ec=ec, lw=0.95, r=0.12)
+        _rbox(ax, x, 5.74, w, 0.46, fc="#15616a", ec="#15616a", lw=0.0, r=0.10, zorder=3)
+        ax.text(x + w / 2, 5.97, title, ha="center", va="center", fontsize=7.6, weight="bold", color="white", zorder=4)
+        ax.text(x + 0.14, 5.58, body, ha="left", va="top", fontsize=6.6, color="#1f3439", linespacing=1.34, zorder=4)
+
+    for x0, x1 in [(2.84, 3.10), (5.88, 6.14), (8.92, 9.18)]:
+        _arrow(ax, (x0, 4.94), (x1, 4.94), color="#15616a", lw=1.35)
+
+    # Divider line
+    ax.plot([0.08, 11.94], [3.38, 3.38], color="#cdd9dc", lw=0.9)
+
+    # Bottom-left: Group Isolation Visual
+    ax.text(0.08, 3.12, "(b) Group Isolation Principle (0% Overlap)", fontsize=8.8, weight="bold", color="#143238")
+    _rbox(ax, 0.08, 0.16, 4.65, 2.78, fc="#f9fbfb", ec="#b9cdd2", lw=0.85, r=0.10)
+
+    # Left mini-box: Random split (leaks)
+    _rbox(ax, 0.24, 1.58, 4.33, 1.20, fc="#fef2f2", ec="#e4a5a5", lw=0.75, r=0.08)
+    ax.text(0.36, 2.66, "Random Image Split (Leaked)", fontsize=6.9, weight="bold", color="#991b1b", va="top")
+    ax.text(0.36, 2.38, "Views of one object split across Train & Test\n(7.4% TrashNet · 11.4% RealWaste · 89.9% MMoRWaD)", fontsize=5.6, color="#5c2323", va="top", linespacing=1.24)
+    # Visual nodes crossing boundary
+    ax.plot([2.52, 2.52], [1.66, 1.98], color="#b91c1c", ls="--", lw=0.9)
+    for nx, ny, lbl in [(1.52, 1.82, "v1"), (2.10, 1.82, "v2"), (2.92, 1.82, "v3")]:
+        ax.add_patch(Circle((nx, ny), 0.13, fc="#ef4444", ec="#7f1d1d", lw=0.7, zorder=4))
+        ax.text(nx, ny, lbl, ha="center", va="center", fontsize=5.8, color="white", weight="bold", zorder=5)
+    ax.plot([1.65, 1.97], [1.82, 1.82], color="#991b1b", lw=1.0, zorder=3)
+    ax.plot([2.23, 2.79], [1.82, 1.82], color="#991b1b", lw=1.0, ls=":", zorder=3)
+    ax.text(0.96, 1.82, "Train", fontsize=6.0, color="#7f1d1d", ha="center", va="center")
+    ax.text(3.72, 1.82, "Test (Leak!)", fontsize=6.0, color="#991b1b", weight="bold", ha="center", va="center")
+
+    # Right/bottom mini-box: Group-disjoint split (clean)
+    _rbox(ax, 0.24, 0.28, 4.33, 1.18, fc="#ecfdf5", ec="#78bba3", lw=0.75, r=0.08)
+    ax.text(0.36, 1.35, "Group-Disjoint Split (0.00% Leak)", fontsize=6.9, weight="bold", color="#0f5132", va="top")
+    ax.text(0.36, 1.08, "Entire similarity component or physical item ID\nlocked inside a single fold", fontsize=5.6, color="#194d36", va="top", linespacing=1.22)
+    _rbox(ax, 0.78, 0.36, 1.48, 0.36, fc="#d1fae5", ec="#0f766e", lw=0.8, r=0.08, zorder=3)
+    for nx, lbl in [(1.04, "v1"), (1.52, "v2"), (2.00, "v3")]:
+        ax.add_patch(Circle((nx, 0.54), 0.11, fc="#0f766e", ec="#064e3b", lw=0.7, zorder=4))
+        ax.text(nx, 0.54, lbl, ha="center", va="center", fontsize=5.6, color="white", weight="bold", zorder=5)
+    ax.plot([2.50, 2.50], [0.36, 0.72], color="#0f766e", ls="-", lw=1.0)
+    ax.text(3.48, 0.54, "Unseen Group → Test", fontsize=6.0, color="#0f5132", weight="bold", ha="center", va="center")
+
+    # Bottom-right: Cyclic 5-fold rotation matrix
+    ax.text(5.05, 3.12, "(c) Cyclic 5-Fold Stratified Group CV (60% Train / 20% Val / 20% Test)", fontsize=8.8, weight="bold", color="#143238")
+    _rbox(ax, 5.05, 0.16, 6.89, 2.78, fc="#f9fbfb", ec="#b9cdd2", lw=0.85, r=0.10)
+
+    # Column headers F0..F4
+    col_x0 = 6.18
+    col_w = 1.06
+    for j in range(5):
+        ax.text(col_x0 + j * (col_w + 0.06) + col_w / 2, 2.72, f"Fold $F_{j}$", ha="center", va="center", fontsize=7.3, weight="bold", color="#1f3439")
+
+    roles = [("Train", "#d7e6e8", "#1f3439"), ("Val", "#f8dfa8", "#613f07"), ("Test", "#15616a", "white")]
     for k in range(5):
-        y = 2.9 - .49*k
-        ax.text(5.02, y+.14, f"Run {k+1}", va="center", fontsize=9)
+        ry = 2.18 - k * 0.40
+        ax.text(5.60, ry + 0.15, f"Split {k}", ha="center", va="center", fontsize=7.2, weight="bold", color="#203236")
         for j in range(5):
-            label, colour = roles[2 if j == k else 1 if j == (k+1)%5 else 0]
-            x = 5.94 + .78*j
-            ax.add_patch(Rectangle((x,y-.05), .75,.41, color=colour, lw=0))
-            ax.text(x+.375,y+.145,label,va="center",ha="center",fontsize=8,
-                    color="white" if label=="Test" else "#203236")
-    ax.text(5.02,.43, "Same five folds for every configuration", fontsize=9)
-    fig.subplots_adjust(left=.015,right=.995,top=.995,bottom=.01)
-    return _save(fig,"fig_study_overview.pdf")
+            role_idx = 2 if j == k else (1 if j == (k + 1) % 5 else 0)
+            lbl, fc, tc = roles[role_idx]
+            rx = col_x0 + j * (col_w + 0.06)
+            _rbox(ax, rx, ry, col_w, 0.32, fc=fc, ec="#8aa5ab" if role_idx == 0 else fc, lw=0.5, r=0.06, zorder=3)
+            ax.text(rx + col_w / 2, ry + 0.16, lbl, ha="center", va="center", fontsize=6.9, weight="bold" if role_idx == 2 else "normal", color=tc, zorder=4)
+
+    ax.text(8.49, 0.34, "Every audited image is tested & validated once across identical folds (all 10 configs).",
+            ha="center", va="center", fontsize=5.8, color="#334c52", style="italic")
+
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    fig.savefig(FIGURE_DIR / "fig_study_overview.svg", bbox_inches="tight")
+    return _save(fig, "fig_study_overview.pdf")
 
 
 def _fig_class_distribution() -> Path:
@@ -928,39 +1144,142 @@ def _fig_class_distribution() -> Path:
 
 
 def _fig_architecture() -> Path:
-    fig, ax = plt.subplots(figsize=(7.2, 2.55))
-    ax.set(xlim=(0, 10), ylim=(0, 3.6))
+    """Landscape vector schematic of the reference EVA-02 Base (448px) encoder and 6-family benchmark interface."""
+    fig, ax = plt.subplots(figsize=(7.4, 4.35))
+    ax.set(xlim=(0, 12.0), ylim=(0, 7.05))
     ax.axis("off")
-    # Draw the patch lattice on a sample of the actual evaluation domain.
+
+    # Section (a) header
+    ax.text(0.08, 6.84, "(a) Reference EVA-02 Base (448px) Classification Pipeline", fontsize=9.0, weight="bold", color="#143238")
+
+    # 1. Input image with 14x14 patch lattice
+    _rbox(ax, 0.08, 4.35, 1.98, 2.30, fc="#f8fbfb", ec="#9fb6bc", lw=0.85, r=0.10)
+    ax.text(1.07, 6.50, "Input & Crop", ha="center", va="top", fontsize=7.6, weight="bold", color="#0f4c5c")
     manifest = pd.read_csv(AUDIT_DIR / "trashnet" / "images.csv")
-    sample = manifest.loc[manifest.label == "metal", "path"].iloc[0]
-    with Image.open(REPO_ROOT / sample) as im:
-        im = im.convert("RGB")
-        side = min(im.size)
-        x, y = (im.width-side)//2, (im.height-side)//2
-        ax.imshow(im.crop((x,y,x+side,y+side)).resize((250,250)),
-                  extent=(.05,1.67,1.13,2.75), aspect="auto")
-    for t in np.linspace(0,1.62,9):
-        ax.plot([.05+t,.05+t],[1.13,2.75],color="white",lw=.45)
-        ax.plot([.05,1.67],[1.13+t,1.13+t],color="white",lw=.45)
-    ax.text(.05,3.16,"Image patches",weight="bold",fontsize=11)
-    ax.text(.05,.76,"448 \u00d7 448 input",fontsize=9)
-    ax.text(.05,.40,"14 \u00d7 14 patches",fontsize=9)
-    for start, end in [(1.78,2.33),(6.11,6.75)]:
-        ax.annotate("",(end,1.95),(start,1.95),arrowprops=dict(arrowstyle="->",lw=1.3,color="#355960"))
-    ax.add_patch(Rectangle((2.43,1.13),3.52,1.62,fc="#e2eeee",ec="#47838a",lw=1))
-    ax.text(2.64,2.24,"Self-attention + RoPE",fontsize=10)
-    ax.text(2.64,1.59,"SwiGLU feed-forward",fontsize=10)
-    ax.text(2.43,3.16,"Transformer block \u00d7 12",weight="bold",fontsize=11)
-    ax.text(2.43,.76,"1,024 patch tokens + class token",fontsize=9)
-    ax.text(2.43,.40,"768 channels per token",fontsize=9)
-    ax.text(6.86,3.16,"Material classifier",weight="bold",fontsize=11)
-    ax.text(6.86,2.37,"Average patch tokens",fontsize=10)
-    ax.text(6.86,1.93,"Layer norm",fontsize=10)
-    ax.text(6.86,1.49,"Linear head",fontsize=10)
-    ax.text(6.86,.76,"6, 9 or 5 outputs",fontsize=9)
-    ax.text(6.86,.40,"One head per dataset",fontsize=9)
-    fig.subplots_adjust(left=.015,right=.99,top=.99,bottom=.01)
+    sample = REPO_ROOT / manifest.loc[manifest.label == "metal", "path"].iloc[0]
+    img = _crop_square(sample, 240)
+    ix0, ix1, iy0, iy1 = 0.44, 1.70, 5.04, 6.30
+    ax.imshow(img, extent=(ix0, ix1, iy0, iy1), aspect="auto", zorder=3)
+    for t in np.linspace(0, ix1 - ix0, 9):
+        ax.plot([ix0 + t, ix0 + t], [iy0, iy1], color="white", lw=0.45, alpha=0.85, zorder=4)
+        ax.plot([ix0, ix1], [iy0 + t, iy0 + t], color="white", lw=0.45, alpha=0.85, zorder=4)
+    ax.add_patch(Rectangle((ix0, iy0), ix1 - ix0, iy1 - iy0, fill=False, ec="#15616a", lw=0.8, zorder=5))
+    ax.text(1.07, 4.92, "Resize(512)→Crop(448)\n0.875 ratio · CLIP norm\n448×448×3 RGB", ha="center", va="top", fontsize=6.1, color="#2b4248", linespacing=1.22)
+
+    # 2. Patch Projection & Token Sequence
+    _rbox(ax, 2.34, 4.35, 2.15, 2.30, fc="#edf5f6", ec="#5d969e", lw=0.90, r=0.10)
+    ax.text(3.415, 6.50, "Patch Embedding", ha="center", va="top", fontsize=7.6, weight="bold", color="#0f4c5c")
+    _rbox(ax, 2.48, 5.66, 1.87, 0.56, fc="white", ec="#7eaeb5", lw=0.7, r=0.07, zorder=3)
+    ax.text(3.415, 5.94, "14×14 Conv Proj\n588 → 768 dims", ha="center", va="center", fontsize=6.4, color="#1f3439", zorder=4)
+    _rbox(ax, 2.48, 4.90, 1.87, 0.58, fc="#d7eaec", ec="#4c8c94", lw=0.7, r=0.07, zorder=3)
+    ax.text(3.415, 5.19, "[CLS] + 1,024 Patches\n+ Learned Abs. Pos.", ha="center", va="center", fontsize=6.3, weight="bold", color="#0f4c5c", zorder=4)
+    ax.text(3.415, 4.74, "Sequence: 1,025 × 768", ha="center", va="top", fontsize=6.2, color="#2b4248")
+
+    # 3. 12x Transformer Encoder (main stack)
+    _rbox(ax, 4.77, 4.35, 2.58, 2.30, fc="#e2f0f2", ec="#15616a", lw=1.15, r=0.10)
+    ax.text(6.06, 6.50, "EVA-02 Encoder (×12)", ha="center", va="top", fontsize=7.8, weight="bold", color="#0f4c5c")
+    # Stacked mini-blocks visual
+    for b_idx, b_lbl in enumerate(["Block 1", "Block 2", "...", "Block 12"]):
+        bx = 4.93 + b_idx * 0.58
+        is_dots = b_lbl == "..."
+        if is_dots:
+            ax.text(bx + 0.24, 5.68, "···", ha="center", va="center", fontsize=11, weight="bold", color="#15616a", zorder=4)
+        else:
+            _rbox(ax, bx, 5.20, 0.50, 0.96, fc="#15616a" if b_idx == 3 else "#317780", ec="#0f4c5c", lw=0.6, r=0.06, zorder=3)
+            ax.text(bx + 0.25, 5.68, b_lbl.replace(" ", "\n"), ha="center", va="center", fontsize=5.8, color="white", weight="bold", zorder=4)
+    ax.text(6.06, 5.02, "12 Pre-LN Transformer Blocks\n12 heads (d_k = 64) · 2D RoPE\nSwiGLU MLP · 86.35M params",
+            ha="center", va="top", fontsize=6.2, color="#1f3439", linespacing=1.26)
+
+    # 4. Spatial Pooling & LayerNorm
+    _rbox(ax, 7.63, 4.35, 1.88, 2.30, fc="#edf5f6", ec="#5d969e", lw=0.90, r=0.10)
+    ax.text(8.57, 6.50, "Pooling & Norm", ha="center", va="top", fontsize=7.6, weight="bold", color="#0f4c5c")
+    _rbox(ax, 7.77, 5.56, 1.60, 0.66, fc="white", ec="#7eaeb5", lw=0.7, r=0.07, zorder=3)
+    ax.text(8.57, 5.89, "Global Mean Pool\n1,024 patch tokens\n(excl. [CLS])", ha="center", va="center", fontsize=6.1, color="#1f3439", zorder=4)
+    _rbox(ax, 7.77, 4.92, 1.60, 0.44, fc="#d7eaec", ec="#4c8c94", lw=0.7, r=0.07, zorder=3)
+    ax.text(8.57, 5.14, "LayerNorm (768-d)", ha="center", va="center", fontsize=6.3, weight="bold", color="#0f4c5c", zorder=4)
+    ax.text(8.57, 4.74, "Image repr. h ∈ R⁷⁶⁸", ha="center", va="top", fontsize=6.1, color="#2b4248")
+
+    # 5. Task-Specific Linear Head & Output
+    _rbox(ax, 9.79, 4.35, 2.13, 2.30, fc="#f8fbfb", ec="#15616a", lw=1.0, r=0.10)
+    ax.text(10.855, 6.50, "Dataset Head", ha="center", va="top", fontsize=7.6, weight="bold", color="#0f4c5c")
+    _rbox(ax, 9.93, 5.72, 1.85, 0.50, fc="#15616a", ec="#15616a", lw=0.6, r=0.07, zorder=3)
+    ax.text(10.855, 5.97, "Linear (768 → K)\n+ Softmax Probabilities", ha="center", va="center", fontsize=5.8, color="white", weight="bold", zorder=4)
+    _rbox(ax, 9.93, 4.54, 1.85, 1.02, fc="#ecfdf5", ec="#78bba3", lw=0.65, r=0.07, zorder=3)
+    ax.text(10.855, 5.05, "TrashNet: K = 6\nRealWaste: K = 9\nMMoRWaD: K = 5\n(Independent heads)",
+            ha="center", va="center", fontsize=6.1, color="#0f5132", linespacing=1.28, zorder=4)
+
+    # Top-tier flow arrows
+    for x0, x1 in [(2.08, 2.32), (4.51, 4.75), (7.37, 7.61), (9.53, 9.77)]:
+        _arrow(ax, (x0, 5.55), (x1, 5.55), color="#15616a", lw=1.35)
+
+    # Section (b): Zoom-in Transformer Block detail
+    _rbox(ax, 0.08, 2.15, 11.84, 1.86, fc="#f6fafa", ec="#6ea3aa", lw=0.95, ls="--", r=0.10)
+    ax.text(0.24, 3.86, "(b) Internal Pre-LN Transformer Block (Repeated ×12)", fontsize=8.0, weight="bold", color="#0f4c5c", va="top")
+    # Dashed connector from Encoder box down to zoom box
+    ax.plot([5.10, 4.40], [4.35, 4.01], color="#6ea3aa", ls=":", lw=0.95)
+    ax.plot([7.02, 7.72], [4.35, 4.01], color="#6ea3aa", ls=":", lw=0.95)
+
+    # Inside block diagram: T_in -> LN -> MHA+2D RoPE -> (+) -> LN -> SwiGLU+SubLN -> (+) -> T_out
+    by = 2.66
+    bh = 0.68
+    nodes = [
+        (0.28, 1.25, "Tokens\n1,025×768", "#e2eeee", "#4c8c94", "#143238"),
+        (1.86, 1.00, "LayerNorm\n(Pre-LN)", "#fef3c7", "#d97706", "#78350f"),
+        (3.18, 2.18, "Multi-Head Self-Attention\n12 heads · $d_k$=64 · 2D RoPE", "#d8ecf0", "#15616a", "#0f4c5c"),
+        (6.46, 1.00, "LayerNorm\n(Pre-LN)", "#fef3c7", "#d97706", "#78350f"),
+        (7.78, 2.14, "SwiGLU Feed-Forward\nwith Intermediate Sub-LN", "#e2f3ea", "#0f766e", "#064e3b"),
+        (10.82, 0.94, "Output\n1,025×768", "#e2eeee", "#4c8c94", "#143238"),
+    ]
+    for nx, nw, ntxt, nfc, nec, ntc in nodes:
+        _rbox(ax, nx, by, nw, bh, fc=nfc, ec=nec, lw=0.85, r=0.08, zorder=3)
+        ax.text(nx + nw / 2, by + bh / 2, ntxt, ha="center", va="center", fontsize=5.8, weight="bold", color=ntc, zorder=4)
+
+    # Residual addition circles (+)
+    add1_x, add2_x = 5.88, 10.36
+    mid_y = by + bh / 2
+    for ax_c in (add1_x, add2_x):
+        ax.add_patch(Circle((ax_c, mid_y), 0.17, fc="white", ec="#15616a", lw=1.1, zorder=4))
+        ax.text(ax_c, mid_y, "+", ha="center", va="center", fontsize=10, weight="bold", color="#15616a", zorder=5)
+
+    # Horizontal arrows inside block
+    for p0, p1 in [
+        ((1.54, mid_y), (1.84, mid_y)),
+        ((2.88, mid_y), (3.16, mid_y)),
+        ((5.38, mid_y), (5.70, mid_y)),
+        ((6.06, mid_y), (6.44, mid_y)),
+        ((7.48, mid_y), (7.76, mid_y)),
+        ((9.94, mid_y), (10.18, mid_y)),
+        ((10.54, mid_y), (10.80, mid_y)),
+    ]:
+        _arrow(ax, p0, p1, color="#25545c", lw=1.15)
+
+    # Residual skip connections (clean orthogonal arcs below boxes)
+    skip_y = 2.34
+    ax.plot([1.68, 1.68, add1_x, add1_x], [mid_y, skip_y, skip_y, mid_y - 0.17], color="#4c8c94", lw=1.0, zorder=3)
+    ax.plot([6.24, 6.24, add2_x, add2_x], [mid_y, skip_y, skip_y, mid_y - 0.17], color="#4c8c94", lw=1.0, zorder=3)
+    ax.text(3.78, 2.22, "Residual skip", ha="center", va="center", fontsize=5.8, color="#3a6a72", style="italic")
+    ax.text(8.30, 2.22, "Residual skip", ha="center", va="center", fontsize=5.8, color="#3a6a72", style="italic")
+
+    # Section (c): Multi-Backbone Benchmark Strip (6 families sharing same interface)
+    ax.text(0.08, 1.88, "(c) Controlled Multi-Backbone Benchmark Interface (6 Pretrained Families · 10 Configurations · Identical Splits & Heads)",
+            fontsize=8.2, weight="bold", color="#143238")
+    fams = [
+        ("MobileNetV4-Conv-M", "Compact CNN · 256px\n8.4M · ImageNet", "#f1f5f9", "#64748b"),
+        ("ConvNeXt V2-Base", "FCMAE CNN · 224/384px\n87.7M · IN-22K→1K", "#fef9eb", "#b45309"),
+        ("ViT-B/16", "Standard ViT · 224px\n85.8M · AugReg 21K", "#f5f3ff", "#6d28d9"),
+        ("DINOv3-Base", "Self-Sup. ViT · 256px\n85.7M · LVD-1689M", "#ecfdf5", "#047857"),
+        ("SigLIP 2-Base", "VLM ViT · 256/384/512\n92.9–93.5M · WebLI", "#eff6ff", "#1d4ed8"),
+        ("EVA-02 Base (Ref.)", "MIM ViT · 224/448px\n85.8–86.4M · EVA-CLIP", "#e2f0f2", "#15616a"),
+    ]
+    fw = 1.87
+    gap = 0.12
+    for idx, (fname, fsub, ffc, fec) in enumerate(fams):
+        fx = 0.08 + idx * (fw + gap)
+        _rbox(ax, fx, 0.24, fw, 1.44, fc=ffc, ec=fec, lw=1.15 if idx == 5 else 0.85, r=0.09)
+        ax.text(fx + fw / 2, 1.48, fname, ha="center", va="top", fontsize=6.1, weight="bold", color=fec)
+        ax.text(fx + fw / 2, 1.06, fsub, ha="center", va="top", fontsize=5.5, color="#243a40", linespacing=1.32)
+
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
     fig.savefig(FIGURE_DIR / "fig_architecture.svg", bbox_inches="tight")
     return _save(fig, "fig_architecture.pdf")
 
@@ -1187,6 +1506,7 @@ def build_figures() -> list[Path]:
     ensure_dirs()
     written: list[Path] = []
     builders = [
+        _fig_teaser,
         _build_fig_dataset_rep,
         _fig_study_overview,
         _fig_class_distribution,
