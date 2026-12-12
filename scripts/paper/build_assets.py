@@ -863,7 +863,7 @@ def _save(fig: plt.Figure, name: str, **kwargs) -> Path:
 def _build_fig_dataset_rep() -> Path:
     labels = [("metal", "plastic", "trash"), ("Metal", "Plastic", "Miscellaneous Trash"),
               ("metal", "plastic", "composite")]
-    fig, axes = plt.subplots(3, 3, figsize=(6.5, 4.95))
+    fig, axes = plt.subplots(3, 3, figsize=(6.5, 5.15))
     for row, (ds, classes) in enumerate(zip(DATASET_ORDER, labels)):
         df = pd.read_csv(SPLITS_DIR / ds / PRIMARY_REGIME[ds] / "fold_0.csv")
         for j, cls in enumerate(classes):
@@ -873,9 +873,9 @@ def _build_fig_dataset_rep() -> Path:
                 photo.thumbnail((590,440), Image.Resampling.LANCZOS)
                 axes[row,j].imshow(photo)
             axes[row,j].axis("off")
-            axes[row,j].set_title(_cls(cls), fontsize=10, pad=3)
-        fig.text(.015,.837-.326*row,_ds(ds),fontsize=11,weight="bold",va="center")
-    fig.subplots_adjust(left=.195,right=.995,top=.95,bottom=.015,wspace=.02,hspace=.36)
+            axes[row,j].set_title(_cls(cls), fontsize=11, pad=10)
+        fig.text(.008,.837-.326*row,_ds(ds),fontsize=11.5,weight="bold",va="center")
+    fig.subplots_adjust(left=.125,right=.995,top=.96,bottom=.015,wspace=.02,hspace=.55)
     out = FIGURE_DIR / "dataset_rep.jpg"
     fig.savefig(out,dpi=175,pil_kwargs={"quality":86,"optimize":True})
     plt.close(fig)
@@ -960,13 +960,13 @@ def _fig_teaser() -> Path:
         _rbox(ax, cx, 5.56, cw, 0.50, fc=col, ec=col, lw=0.0, r=0.10)
         ax.add_patch(Circle((cx + 0.28, 5.81), 0.16, fc="white", ec="none", zorder=3))
         ax.text(cx + 0.28, 5.81, num, ha="center", va="center", fontsize=7.6, weight="bold", color=col, zorder=4)
-        ax.text(cx + 0.54, 5.81, title, ha="left", va="center", fontsize=7.6, weight="bold", color="white", zorder=4)
+        ax.text(cx + 0.54, 5.81, title, ha="left", va="center", fontsize=9.0, weight="bold", color="white", zorder=4)
 
     # Column 1: 3 dataset cards with real thumbnails
     ds_cards = [
-        ("trashnet", "trash", "TrashNet (Studio)", "2,524 imgs · 6 classes", "7.4% random leak · 137 Trash"),
-        ("realwaste", "Miscellaneous Trash", "RealWaste (Landfill)", "4,752 imgs · 9 classes", "11.4% random leak · cluttered"),
-        ("mmorwad", "composite", "MMoRWaD (RVM)", "3,300 imgs · 721 items", "89.9% item leak · small items"),
+        ("trashnet", "trash", "TrashNet (Studio)", "2,524 imgs · 6 classes", "7.4% leak"),
+        ("realwaste", "Miscellaneous Trash", "RealWaste (Landfill)", "4,752 imgs · 9 classes", "11.4% leak"),
+        ("mmorwad", "composite", "MMoRWaD (RVM)", "3,300 imgs · 721 items", "89.9% leak"),
     ]
     for idx, (ds, cls_name, title, meta, risk) in enumerate(ds_cards):
         y = 3.84 - idx * 1.82
@@ -976,27 +976,27 @@ def _fig_teaser() -> Path:
         img = _crop_square(sample_path, 180)
         ax.imshow(img, extent=(0.18, 1.24, y + 0.25, y + 1.31), aspect="auto", zorder=3)
         ax.add_patch(Rectangle((0.18, y + 0.25), 1.06, 1.06, fill=False, ec="#7d9aa1", lw=0.6, zorder=4))
-        ax.text(1.36, y + 1.26, title, fontsize=7.4, weight="bold", color="#183238", va="top")
-        ax.text(1.36, y + 0.92, meta, fontsize=6.4, color="#395258", va="top")
+        ax.text(1.36, y + 1.26, title, fontsize=8.6, weight="bold", color="#183238", va="top")
+        ax.text(1.36, y + 0.92, meta, fontsize=7.4, color="#395258", va="top")
         _rbox(ax, 1.36, y + 0.22, 2.22, 0.42, fc="#fef2f2", ec="#e5a3a3", lw=0.6, r=0.07, zorder=3)
-        ax.text(2.47, y + 0.43, risk, fontsize=5.3, color="#991b1b", weight="bold", ha="center", va="center", zorder=4)
+        ax.text(2.47, y + 0.43, risk, fontsize=6.6, color="#991b1b", weight="bold", ha="center", va="center", zorder=4)
 
     # Column 2: Controlled WasteSense Protocol (3 stacked stages)
     proto_steps = [
         (3.84, 1.56, "Three-Stage Integrity Audit",
-         "• Exact file & RGB pixel SHA-256\n• pHash + 124 manual pair reviews\n• SSCD ≥ 0.60 ∧ DINOv2 ≥ 0.84\n• MMoRWaD 721 Item IDs → 0% leak",
+         "SHA-256 · pHash · SSCD/DINOv2\n124 manual pairs · 721 item IDs",
          "#eaf4f5", "#5a979f"),
         (2.02, 1.56, "Cyclic 5-Fold Group CV",
-         "• Groups locked to single folds\n• 60% train / 20% val / 20% test\n• Every audited image tested once\n• Seed 42 fixed (+ 3-seed Fold 0)",
+         "60 / 20 / 20 · seed 42\n0% cross-fold duplicates",
          "#f2f7f8", "#80aeb4"),
-        (0.20, 1.56, "6 Families · 10 Configs (150 Runs)",
-         "• MobileNetV4, ConvNeXt V2, ViT-B/16\n• DINOv3, SigLIP 2, EVA-02 (224–512px)\n• Uniform 20-ep full FT, unsmoothed CE\n• Matched RTX 3060 BF16 profile",
+        (0.20, 1.56, "6 Families · 10 Configs",
+         "Uniform 20-ep full FT\nRTX 3060 BF16 profile",
          "#eaf4f5", "#5a979f"),
     ]
     for y, h, title, body, fc, ec in proto_steps:
         _rbox(ax, 4.12, y, 3.68, h, fc=fc, ec=ec, lw=0.95, r=0.10)
-        ax.text(4.26, y + h - 0.16, title, fontsize=7.4, weight="bold", color="#0f4c5c", va="top")
-        ax.text(4.26, y + h - 0.45, body, fontsize=6.1, color="#243a40", va="top", linespacing=1.34)
+        ax.text(4.26, y + h - 0.22, title, fontsize=8.8, weight="bold", color="#0f4c5c", va="top")
+        ax.text(4.26, y + h - 0.62, body, fontsize=7.6, color="#243a40", va="top", linespacing=1.4)
     _arrow(ax, (5.96, 3.84), (5.96, 3.58), color="#15616a", lw=1.2)
     _arrow(ax, (5.96, 2.02), (5.96, 1.76), color="#15616a", lw=1.2)
 
@@ -1008,23 +1008,23 @@ def _fig_teaser() -> Path:
 
     # Column 3: 4 empirical finding cards
     findings = [
-        (4.15, 1.25, "Model Spread by Setting (RQ4)",
-         "TrashNet & RealWaste: top-9 within 1.5 pp F1.\nMMoRWaD: 66.4% → 88.7% F1 (+22.3 pp).",
+        (4.15, 1.25, "Model spread by setting (RQ4)",
+         "Top-9 within 1.5 pp on TrashNet;\nMMoRWaD spans 66.4--88.7% F1.",
          "#ecfdf5", "#6bb39b", "#0f5132"),
-        (2.83, 1.25, "Residual & Composite Gap (RQ3)",
-         "High accuracy masks lowest-class recall:\nTrash 88.3% · Misc. 89.3% · Comp. 67.5%.",
+        (2.83, 1.25, "Residual / composite gap (RQ3)",
+         "Trash 88.3% · Misc. 89.3% · Comp. 67.5%\nrecall behind high accuracy.",
          "#fffbeb", "#e2b25c", "#92400e"),
-        (1.51, 1.25, "Resolution & Leakage (RQ1, RQ4)",
-         "EVA-02 224→448: +0.19 pp (TN) vs. +9.03 pp\n(MMoRWaD). Group CV removes 7.4–89.9% leak.",
+        (1.51, 1.25, "Resolution & leakage (RQ1, RQ4)",
+         "EVA-02 224→448: +0.2 pp vs. +9.0 pp\non MMoRWaD; group CV removes leaks.",
          "#f0f7fa", "#7ba7b8", "#155163"),
-        (0.20, 1.25, "Asymmetric Domain Shift (RQ5)",
-         "RealWaste→TrashNet reaches 86.0% F1;\nclose-up→MMoRWaD drops to 6.6–52.5% F1.",
+        (0.20, 1.25, "Transfer is asymmetric (RQ5)",
+         "86.0% F1 into TrashNet;\n6.6--52.5% into MMoRWaD.",
          "#fef2f2", "#e29595", "#991b1b"),
     ]
     for y, h, title, body, fc, ec, tc in findings:
         _rbox(ax, 8.22, y, 3.70, h, fc=fc, ec=ec, lw=0.90, r=0.10)
-        ax.text(8.35, y + h - 0.16, title, fontsize=7.0, weight="bold", color=tc, va="top")
-        ax.text(8.35, y + h - 0.46, body, fontsize=5.9, color="#243a40", va="top", linespacing=1.34)
+        ax.text(8.35, y + h - 0.20, title, fontsize=8.4, weight="bold", color=tc, va="top")
+        ax.text(8.35, y + h - 0.55, body, fontsize=7.2, color="#243a40", va="top", linespacing=1.35)
 
     fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
     fig.savefig(FIGURE_DIR / "fig_teaser.svg", bbox_inches="tight")
@@ -1042,24 +1042,24 @@ def _fig_study_overview() -> Path:
 
     # 4 horizontal stage cards
     stages = [
-        (0.08, 2.74, "Stage 1 · Integrity Audit",
-         "10,579 raw images\n• File & pixel SHA-256\n  (3 TrashNet fixes)\n• pHash + 124 reviews\n• SSCD ≥ 0.60 ∧ DINOv2\n  ≥ 0.84; 721 Item IDs\n→ 10,576 audited imgs",
+        (0.08, 2.74, "1 · Audit",
+         "10,579 raw images\nSHA-256 · pHash\nSSCD + DINOv2\n\u2192 10,576 audited",
          "#eaf4f5", "#4c8c94"),
-        (3.12, 2.74, "Stage 2 · Group Splitting",
-         "Disjoint group assignment\n• Connected components\n  (TrashNet, RealWaste)\n• Physical Item IDs\n  (MMoRWaD)\n• 0.00% group overlap\n• Frozen seed-42 folds",
+        (3.12, 2.74, "2 · Group splits",
+         "Components / item IDs\n0.00% cross-fold overlap\nfrozen seed-42 folds",
          "#f2f8f8", "#6da2a9"),
-        (6.16, 2.74, "Stage 3 · Matched Training",
-         "10 configs · 6 families\n• 150 primary group runs\n• 20-ep immediate full FT\n• AdamW, 2-ep warm-up,\n  cosine decay, BF16\n• Unsmoothed CE loss\n• Val Macro-F1 select",
+        (6.16, 2.74, "3 · Training",
+         "10 configs · 6 families\n150 runs · 20-ep full FT\nval macro-F1 selection",
          "#eaf4f5", "#4c8c94"),
-        (9.20, 2.74, "Stage 4 · Multi-Axis Eval",
-         "Same-fold diagnostics\n• Macro-F1 & min recall\n• OOF ECE & risk–cov.\n• 60-item A/B review\n• 4-stage RTX 3060\n• Split, seed, resolution\n  & cross-dataset probes",
+        (9.20, 2.74, "4 · Evaluation",
+         "accuracy · calibration\nerror review · profiling\nsplit / seed / resolution\ncross-dataset transfer",
          "#f2f8f8", "#6da2a9"),
     ]
     for x, w, title, body, fc, ec in stages:
         _rbox(ax, x, 3.68, w, 2.52, fc=fc, ec=ec, lw=0.95, r=0.12)
         _rbox(ax, x, 5.74, w, 0.46, fc="#15616a", ec="#15616a", lw=0.0, r=0.10, zorder=3)
-        ax.text(x + w / 2, 5.97, title, ha="center", va="center", fontsize=7.6, weight="bold", color="white", zorder=4)
-        ax.text(x + 0.14, 5.58, body, ha="left", va="top", fontsize=6.6, color="#1f3439", linespacing=1.34, zorder=4)
+        ax.text(x + w / 2, 5.97, title, ha="center", va="center", fontsize=8.6, weight="bold", color="white", zorder=4)
+        ax.text(x + w / 2, 5.32, body, ha="center", va="top", fontsize=7.8, color="#1f3439", linespacing=1.45, zorder=4)
 
     for x0, x1 in [(2.84, 3.10), (5.88, 6.14), (8.92, 9.18)]:
         _arrow(ax, (x0, 4.94), (x1, 4.94), color="#15616a", lw=1.35)
@@ -1073,8 +1073,8 @@ def _fig_study_overview() -> Path:
 
     # Left mini-box: Random split (leaks)
     _rbox(ax, 0.24, 1.58, 4.33, 1.20, fc="#fef2f2", ec="#e4a5a5", lw=0.75, r=0.08)
-    ax.text(0.36, 2.66, "Random Image Split (Leaked)", fontsize=6.9, weight="bold", color="#991b1b", va="top")
-    ax.text(0.36, 2.38, "Views of one object split across Train & Test\n(7.4% TrashNet · 11.4% RealWaste · 89.9% MMoRWaD)", fontsize=5.6, color="#5c2323", va="top", linespacing=1.24)
+    ax.text(0.36, 2.64, "Random split (leaked)", fontsize=8.0, weight="bold", color="#991b1b", va="top")
+    ax.text(0.36, 2.34, "one object in Train and Test", fontsize=7.0, color="#5c2323", va="top")
     # Visual nodes crossing boundary
     ax.plot([2.52, 2.52], [1.66, 1.98], color="#b91c1c", ls="--", lw=0.9)
     for nx, ny, lbl in [(1.52, 1.82, "v1"), (2.10, 1.82, "v2"), (2.92, 1.82, "v3")]:
@@ -1087,8 +1087,8 @@ def _fig_study_overview() -> Path:
 
     # Right/bottom mini-box: Group-disjoint split (clean)
     _rbox(ax, 0.24, 0.28, 4.33, 1.18, fc="#ecfdf5", ec="#78bba3", lw=0.75, r=0.08)
-    ax.text(0.36, 1.35, "Group-Disjoint Split (0.00% Leak)", fontsize=6.9, weight="bold", color="#0f5132", va="top")
-    ax.text(0.36, 1.08, "Entire similarity component or physical item ID\nlocked inside a single fold", fontsize=5.6, color="#194d36", va="top", linespacing=1.22)
+    ax.text(0.36, 1.32, "Group split (0% leak)", fontsize=8.0, weight="bold", color="#0f5132", va="top")
+    ax.text(0.36, 1.04, "whole group in one fold", fontsize=7.0, color="#194d36", va="top")
     _rbox(ax, 0.78, 0.36, 1.48, 0.36, fc="#d1fae5", ec="#0f766e", lw=0.8, r=0.08, zorder=3)
     for nx, lbl in [(1.04, "v1"), (1.52, "v2"), (2.00, "v3")]:
         ax.add_patch(Circle((nx, 0.54), 0.11, fc="#0f766e", ec="#064e3b", lw=0.7, zorder=4))
@@ -1117,8 +1117,8 @@ def _fig_study_overview() -> Path:
             _rbox(ax, rx, ry, col_w, 0.32, fc=fc, ec="#8aa5ab" if role_idx == 0 else fc, lw=0.5, r=0.06, zorder=3)
             ax.text(rx + col_w / 2, ry + 0.16, lbl, ha="center", va="center", fontsize=6.9, weight="bold" if role_idx == 2 else "normal", color=tc, zorder=4)
 
-    ax.text(8.49, 0.34, "Every audited image is tested & validated once across identical folds (all 10 configs).",
-            ha="center", va="center", fontsize=5.8, color="#334c52", style="italic")
+    ax.text(8.49, 0.34, "every image tested & validated once",
+            ha="center", va="center", fontsize=7.0, color="#334c52", style="italic")
 
     fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
     fig.savefig(FIGURE_DIR / "fig_study_overview.svg", bbox_inches="tight")
@@ -1145,16 +1145,16 @@ def _fig_class_distribution() -> Path:
 
 def _fig_architecture() -> Path:
     """Landscape vector schematic of the reference EVA-02 Base (448px) encoder and 6-family benchmark interface."""
-    fig, ax = plt.subplots(figsize=(7.4, 4.35))
-    ax.set(xlim=(0, 12.0), ylim=(0, 7.05))
+    fig, ax = plt.subplots(figsize=(7.4, 3.55))
+    ax.set(xlim=(0, 12.0), ylim=(1.95, 7.05))
     ax.axis("off")
 
     # Section (a) header
-    ax.text(0.08, 6.84, "(a) Reference EVA-02 Base (448px) Classification Pipeline", fontsize=9.0, weight="bold", color="#143238")
+    ax.text(0.08, 6.84, "(a) Reference EVA-02 Base (448px) Classification Pipeline", fontsize=10.5, weight="bold", color="#143238")
 
     # 1. Input image with 14x14 patch lattice
     _rbox(ax, 0.08, 4.35, 1.98, 2.30, fc="#f8fbfb", ec="#9fb6bc", lw=0.85, r=0.10)
-    ax.text(1.07, 6.50, "Input & Crop", ha="center", va="top", fontsize=7.6, weight="bold", color="#0f4c5c")
+    ax.text(1.07, 6.50, "Input & Crop", ha="center", va="top", fontsize=9.0, weight="bold", color="#0f4c5c")
     manifest = pd.read_csv(AUDIT_DIR / "trashnet" / "images.csv")
     sample = REPO_ROOT / manifest.loc[manifest.label == "metal", "path"].iloc[0]
     img = _crop_square(sample, 240)
@@ -1164,20 +1164,20 @@ def _fig_architecture() -> Path:
         ax.plot([ix0 + t, ix0 + t], [iy0, iy1], color="white", lw=0.45, alpha=0.85, zorder=4)
         ax.plot([ix0, ix1], [iy0 + t, iy0 + t], color="white", lw=0.45, alpha=0.85, zorder=4)
     ax.add_patch(Rectangle((ix0, iy0), ix1 - ix0, iy1 - iy0, fill=False, ec="#15616a", lw=0.8, zorder=5))
-    ax.text(1.07, 4.92, "Resize(512)→Crop(448)\n0.875 ratio · CLIP norm\n448×448×3 RGB", ha="center", va="top", fontsize=6.1, color="#2b4248", linespacing=1.22)
+    ax.text(1.07, 4.92, "Resize→Crop 448\nCLIP norm", ha="center", va="top", fontsize=7.4, color="#2b4248", linespacing=1.25)
 
     # 2. Patch Projection & Token Sequence
     _rbox(ax, 2.34, 4.35, 2.15, 2.30, fc="#edf5f6", ec="#5d969e", lw=0.90, r=0.10)
-    ax.text(3.415, 6.50, "Patch Embedding", ha="center", va="top", fontsize=7.6, weight="bold", color="#0f4c5c")
+    ax.text(3.415, 6.50, "Patch Embedding", ha="center", va="top", fontsize=9.0, weight="bold", color="#0f4c5c")
     _rbox(ax, 2.48, 5.66, 1.87, 0.56, fc="white", ec="#7eaeb5", lw=0.7, r=0.07, zorder=3)
-    ax.text(3.415, 5.94, "14×14 Conv Proj\n588 → 768 dims", ha="center", va="center", fontsize=6.4, color="#1f3439", zorder=4)
+    ax.text(3.415, 5.94, "14×14 Conv Proj\n588 → 768 dims", ha="center", va="center", fontsize=7.6, color="#1f3439", zorder=4)
     _rbox(ax, 2.48, 4.90, 1.87, 0.58, fc="#d7eaec", ec="#4c8c94", lw=0.7, r=0.07, zorder=3)
-    ax.text(3.415, 5.19, "[CLS] + 1,024 Patches\n+ Learned Abs. Pos.", ha="center", va="center", fontsize=6.3, weight="bold", color="#0f4c5c", zorder=4)
-    ax.text(3.415, 4.74, "Sequence: 1,025 × 768", ha="center", va="top", fontsize=6.2, color="#2b4248")
+    ax.text(3.415, 5.19, "[CLS] + patches\n+ pos. embedding", ha="center", va="center", fontsize=7.2, weight="bold", color="#0f4c5c", zorder=4)
+    ax.text(3.415, 4.74, "Sequence: 1,025 × 768", ha="center", va="top", fontsize=7.4, color="#2b4248")
 
     # 3. 12x Transformer Encoder (main stack)
     _rbox(ax, 4.77, 4.35, 2.58, 2.30, fc="#e2f0f2", ec="#15616a", lw=1.15, r=0.10)
-    ax.text(6.06, 6.50, "EVA-02 Encoder (×12)", ha="center", va="top", fontsize=7.8, weight="bold", color="#0f4c5c")
+    ax.text(6.06, 6.50, "Encoder (×12)", ha="center", va="top", fontsize=8.8, weight="bold", color="#0f4c5c")
     # Stacked mini-blocks visual
     for b_idx, b_lbl in enumerate(["Block 1", "Block 2", "...", "Block 12"]):
         bx = 4.93 + b_idx * 0.58
@@ -1186,27 +1186,27 @@ def _fig_architecture() -> Path:
             ax.text(bx + 0.24, 5.68, "···", ha="center", va="center", fontsize=11, weight="bold", color="#15616a", zorder=4)
         else:
             _rbox(ax, bx, 5.20, 0.50, 0.96, fc="#15616a" if b_idx == 3 else "#317780", ec="#0f4c5c", lw=0.6, r=0.06, zorder=3)
-            ax.text(bx + 0.25, 5.68, b_lbl.replace(" ", "\n"), ha="center", va="center", fontsize=5.8, color="white", weight="bold", zorder=4)
-    ax.text(6.06, 5.02, "12 Pre-LN Transformer Blocks\n12 heads (d_k = 64) · 2D RoPE\nSwiGLU MLP · 86.35M params",
-            ha="center", va="top", fontsize=6.2, color="#1f3439", linespacing=1.26)
+            ax.text(bx + 0.25, 5.68, b_lbl.replace(" ", "\n"), ha="center", va="center", fontsize=7.0, color="white", weight="bold", zorder=4)
+    ax.text(6.06, 5.02, "12 Pre-LN blocks\n12 heads · 2D RoPE\nSwiGLU · 86.35M",
+            ha="center", va="top", fontsize=7.4, color="#1f3439", linespacing=1.3)
 
     # 4. Spatial Pooling & LayerNorm
     _rbox(ax, 7.63, 4.35, 1.88, 2.30, fc="#edf5f6", ec="#5d969e", lw=0.90, r=0.10)
-    ax.text(8.57, 6.50, "Pooling & Norm", ha="center", va="top", fontsize=7.6, weight="bold", color="#0f4c5c")
+    ax.text(8.57, 6.50, "Pooling & Norm", ha="center", va="top", fontsize=9.0, weight="bold", color="#0f4c5c")
     _rbox(ax, 7.77, 5.56, 1.60, 0.66, fc="white", ec="#7eaeb5", lw=0.7, r=0.07, zorder=3)
-    ax.text(8.57, 5.89, "Global Mean Pool\n1,024 patch tokens\n(excl. [CLS])", ha="center", va="center", fontsize=6.1, color="#1f3439", zorder=4)
+    ax.text(8.57, 5.89, "Global mean pool\n1,024 tokens", ha="center", va="center", fontsize=7.4, color="#1f3439", zorder=4)
     _rbox(ax, 7.77, 4.92, 1.60, 0.44, fc="#d7eaec", ec="#4c8c94", lw=0.7, r=0.07, zorder=3)
-    ax.text(8.57, 5.14, "LayerNorm (768-d)", ha="center", va="center", fontsize=6.3, weight="bold", color="#0f4c5c", zorder=4)
-    ax.text(8.57, 4.74, "Image repr. h ∈ R⁷⁶⁸", ha="center", va="top", fontsize=6.1, color="#2b4248")
+    ax.text(8.57, 5.14, "LayerNorm", ha="center", va="center", fontsize=7.5, weight="bold", color="#0f4c5c", zorder=4)
+    ax.text(8.57, 4.74, "Image repr. h ∈ R⁷⁶⁸", ha="center", va="top", fontsize=7.4, color="#2b4248")
 
     # 5. Task-Specific Linear Head & Output
     _rbox(ax, 9.79, 4.35, 2.13, 2.30, fc="#f8fbfb", ec="#15616a", lw=1.0, r=0.10)
-    ax.text(10.855, 6.50, "Dataset Head", ha="center", va="top", fontsize=7.6, weight="bold", color="#0f4c5c")
+    ax.text(10.855, 6.50, "Dataset Head", ha="center", va="top", fontsize=9.0, weight="bold", color="#0f4c5c")
     _rbox(ax, 9.93, 5.72, 1.85, 0.50, fc="#15616a", ec="#15616a", lw=0.6, r=0.07, zorder=3)
-    ax.text(10.855, 5.97, "Linear (768 → K)\n+ Softmax Probabilities", ha="center", va="center", fontsize=5.8, color="white", weight="bold", zorder=4)
+    ax.text(10.855, 5.97, "Linear → K\nSoftmax", ha="center", va="center", fontsize=7.2, color="white", weight="bold", zorder=4)
     _rbox(ax, 9.93, 4.54, 1.85, 1.02, fc="#ecfdf5", ec="#78bba3", lw=0.65, r=0.07, zorder=3)
     ax.text(10.855, 5.05, "TrashNet: K = 6\nRealWaste: K = 9\nMMoRWaD: K = 5\n(Independent heads)",
-            ha="center", va="center", fontsize=6.1, color="#0f5132", linespacing=1.28, zorder=4)
+            ha="center", va="center", fontsize=7.4, color="#0f5132", linespacing=1.3, zorder=4)
 
     # Top-tier flow arrows
     for x0, x1 in [(2.08, 2.32), (4.51, 4.75), (7.37, 7.61), (9.53, 9.77)]:
@@ -1214,7 +1214,7 @@ def _fig_architecture() -> Path:
 
     # Section (b): Zoom-in Transformer Block detail
     _rbox(ax, 0.08, 2.15, 11.84, 1.86, fc="#f6fafa", ec="#6ea3aa", lw=0.95, ls="--", r=0.10)
-    ax.text(0.24, 3.86, "(b) Internal Pre-LN Transformer Block (Repeated ×12)", fontsize=8.0, weight="bold", color="#0f4c5c", va="top")
+    ax.text(0.24, 3.86, "(b) Internal Pre-LN Transformer Block (Repeated ×12)", fontsize=9.4, weight="bold", color="#0f4c5c", va="top")
     # Dashed connector from Encoder box down to zoom box
     ax.plot([5.10, 4.40], [4.35, 4.01], color="#6ea3aa", ls=":", lw=0.95)
     ax.plot([7.02, 7.72], [4.35, 4.01], color="#6ea3aa", ls=":", lw=0.95)
@@ -1225,14 +1225,14 @@ def _fig_architecture() -> Path:
     nodes = [
         (0.28, 1.25, "Tokens\n1,025×768", "#e2eeee", "#4c8c94", "#143238"),
         (1.86, 1.00, "LayerNorm\n(Pre-LN)", "#fef3c7", "#d97706", "#78350f"),
-        (3.18, 2.18, "Multi-Head Self-Attention\n12 heads · $d_k$=64 · 2D RoPE", "#d8ecf0", "#15616a", "#0f4c5c"),
+        (3.18, 2.18, "Attention\n12 heads · RoPE", "#d8ecf0", "#15616a", "#0f4c5c"),
         (6.46, 1.00, "LayerNorm\n(Pre-LN)", "#fef3c7", "#d97706", "#78350f"),
-        (7.78, 2.14, "SwiGLU Feed-Forward\nwith Intermediate Sub-LN", "#e2f3ea", "#0f766e", "#064e3b"),
+        (7.78, 2.14, "SwiGLU\n+ Sub-LN", "#e2f3ea", "#0f766e", "#064e3b"),
         (10.82, 0.94, "Output\n1,025×768", "#e2eeee", "#4c8c94", "#143238"),
     ]
     for nx, nw, ntxt, nfc, nec, ntc in nodes:
         _rbox(ax, nx, by, nw, bh, fc=nfc, ec=nec, lw=0.85, r=0.08, zorder=3)
-        ax.text(nx + nw / 2, by + bh / 2, ntxt, ha="center", va="center", fontsize=5.8, weight="bold", color=ntc, zorder=4)
+        ax.text(nx + nw / 2, by + bh / 2, ntxt, ha="center", va="center", fontsize=7.2, weight="bold", color=ntc, zorder=4)
 
     # Residual addition circles (+)
     add1_x, add2_x = 5.88, 10.36
@@ -1257,27 +1257,8 @@ def _fig_architecture() -> Path:
     skip_y = 2.34
     ax.plot([1.68, 1.68, add1_x, add1_x], [mid_y, skip_y, skip_y, mid_y - 0.17], color="#4c8c94", lw=1.0, zorder=3)
     ax.plot([6.24, 6.24, add2_x, add2_x], [mid_y, skip_y, skip_y, mid_y - 0.17], color="#4c8c94", lw=1.0, zorder=3)
-    ax.text(3.78, 2.22, "Residual skip", ha="center", va="center", fontsize=5.8, color="#3a6a72", style="italic")
-    ax.text(8.30, 2.22, "Residual skip", ha="center", va="center", fontsize=5.8, color="#3a6a72", style="italic")
-
-    # Section (c): Multi-Backbone Benchmark Strip (6 families sharing same interface)
-    ax.text(0.08, 1.88, "(c) Controlled Multi-Backbone Benchmark Interface (6 Pretrained Families · 10 Configurations · Identical Splits & Heads)",
-            fontsize=8.2, weight="bold", color="#143238")
-    fams = [
-        ("MobileNetV4-Conv-M", "Compact CNN · 256px\n8.4M · ImageNet", "#f1f5f9", "#64748b"),
-        ("ConvNeXt V2-Base", "FCMAE CNN · 224/384px\n87.7M · IN-22K→1K", "#fef9eb", "#b45309"),
-        ("ViT-B/16", "Standard ViT · 224px\n85.8M · AugReg 21K", "#f5f3ff", "#6d28d9"),
-        ("DINOv3-Base", "Self-Sup. ViT · 256px\n85.7M · LVD-1689M", "#ecfdf5", "#047857"),
-        ("SigLIP 2-Base", "VLM ViT · 256/384/512\n92.9–93.5M · WebLI", "#eff6ff", "#1d4ed8"),
-        ("EVA-02 Base (Ref.)", "MIM ViT · 224/448px\n85.8–86.4M · EVA-CLIP", "#e2f0f2", "#15616a"),
-    ]
-    fw = 1.87
-    gap = 0.12
-    for idx, (fname, fsub, ffc, fec) in enumerate(fams):
-        fx = 0.08 + idx * (fw + gap)
-        _rbox(ax, fx, 0.24, fw, 1.44, fc=ffc, ec=fec, lw=1.15 if idx == 5 else 0.85, r=0.09)
-        ax.text(fx + fw / 2, 1.48, fname, ha="center", va="top", fontsize=6.1, weight="bold", color=fec)
-        ax.text(fx + fw / 2, 1.06, fsub, ha="center", va="top", fontsize=5.5, color="#243a40", linespacing=1.32)
+    ax.text(3.78, 2.22, "Residual skip", ha="center", va="center", fontsize=7.0, color="#3a6a72", style="italic")
+    ax.text(8.30, 2.22, "Residual skip", ha="center", va="center", fontsize=7.0, color="#3a6a72", style="italic")
 
     fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
     fig.savefig(FIGURE_DIR / "fig_architecture.svg", bbox_inches="tight")
@@ -1292,13 +1273,32 @@ def _fig_pareto() -> Path:
         rows = summary[(summary.dataset == ds) & (summary.regime == PRIMARY_REGIME[ds])
                        & summary.run_name.isin(MODEL_ORDER)]
         points = []
+        leader_run = rows.loc[rows["macro_f1_mean"].idxmax(), "run_name"]
+        label_offsets = {
+            "trashnet": {"leader": (7, 10, "left"), "mobile": (7, -16, "left"), "eva": (7, -14, "left")},
+            "realwaste": {"leader": (7, -16, "left"), "mobile": (7, -15, "left"), "eva": (7, 9, "left")},
+            "mmorwad": {"leader": (7, 9, "left"), "mobile": (-7, 9, "right"), "eva": (7, -15, "left")},
+        }[ds]
         for row in rows.itertuples():
             latency = profiles[(row.model_key,int(row.img_size))]["total_end_to_end"]["median_ms"]
             score = row.macro_f1_mean
             family = _family_of(row.run_name)
             colour, marker = FAMILY_STYLE[family]
-            ax.scatter(latency, score, marker=marker, s=32, c=colour, edgecolors="white",linewidth=.35,zorder=3)
+            ax.scatter(latency, score, marker=marker, s=46, c=colour, edgecolors="white",linewidth=.5,zorder=3)
             points.append((latency,score))
+            role = None
+            if row.run_name == leader_run:
+                role = "leader"
+            elif row.run_name == PRIMARY_RUN:
+                role = "eva"
+            elif row.run_name.startswith("mobilenetv4"):
+                role = "mobile"
+            if role:
+                dx, dy, ha = label_offsets[role]
+                ax.annotate(RUN_SHORT[row.run_name], (latency, score), xytext=(dx, dy),
+                            textcoords="offset points", ha=ha, va="center", fontsize=8.2, weight="bold",
+                            color="#991B1B" if role == "eva" else "#1E293B",
+                            arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.7, shrinkA=0, shrinkB=4), zorder=5)
         best = -np.inf
         frontier = []
         for latency, score in sorted(points):
