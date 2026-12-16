@@ -1,11 +1,11 @@
-"""Canonical model registry for WasteSense Phase 2 controlled benchmarking.
+"""Canonical model registry for WasteSense controlled benchmarking.
 
 All six pretrained backbones are verified in ``timm==1.0.31`` and span
 compact CNNs, modern ConvNeXt, conventional ViT, self-supervised ViT,
 vision-language ViT, and MIM-pretrained EVA-02.
 
-Pre-fixed architecture-family learning rate rule (locked strictly before
-evaluating any of the 5 folds, per Supervisor Checklist #21):
+Pre-fixed architecture-family learning rate rule (locked before evaluating
+any of the 5 folds):
 - Vision Transformers (ViT-B/16, DINOv3-Base, SigLIP 2-Base, EVA-02 Base):
     backbone_lr = 3e-5, head_lr = 3e-4 (10x differential head LR)
 - Convolutional Backbones (MobileNetV4-Conv-M, ConvNeXt V2-Base):
@@ -101,7 +101,7 @@ MODEL_REGISTRY: dict[str, ModelSpec] = {
         default_head_lr=3e-4,
         citation_key="fang2023eva02",
     ),
-    # Official native high-resolution variants (Resolution Sensitivity Ablation #21)
+    # Official native high-resolution variants (resolution scaling probe)
     "eva02_base_448": ModelSpec(
         key="eva02_base_448",
         display_name="EVA-02 Base (448px)",

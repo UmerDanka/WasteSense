@@ -1,4 +1,4 @@
-"""Targeted zero-shot cross-dataset generalization evaluator (#66).
+"""Targeted zero-shot cross-dataset generalization evaluator.
 
 Evaluates a saved checkpoint (e.g., Fold-0 ``best_model.pt`` trained on Dataset A)
 directly on genuinely comparable classes of Dataset B with zero target-domain tuning.
@@ -182,7 +182,7 @@ def evaluate_cross_dataset(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Zero-shot cross-dataset evaluation on mapped comparable classes (#66).")
+    parser = argparse.ArgumentParser(description="Zero-shot cross-dataset evaluation on mapped comparable classes.")
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--target-dataset", required=True, choices=["trashnet", "realwaste", "mmorwad"])
     parser.add_argument("--target-split", default="all", choices=["all", "test"])

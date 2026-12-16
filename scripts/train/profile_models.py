@@ -1,9 +1,10 @@
 """Standardized per-stage latency and peak VRAM profiler for all WasteSense models.
 
-Addresses Prof. Jhanjhi's Section III-G protocol (#21) and Audit W3/B5/B6:
+Benchmark protocol highlights:
 - Warm-up includes the exact softmax + argmax readback kernel (zero cold p99 spike)
 - Supports ``model_key`` or ``model_key@img_size`` specs (e.g., ``eva02_base@224``
   alongside native ``eva02_base@448`` and ``dinov3_base@256``)
+- Supports direct profiling from saved Fold-0 ``.pt`` checkpoints via ``--from-checkpoints``
 - Logs sample image resolution, ``disk_decode_excluded=True``,
   ``param_scope="vision_encoder_plus_classifier_head"``, and full env/git versions.
 """

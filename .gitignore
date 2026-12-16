@@ -22,9 +22,15 @@ audit/grouping/sscd_band_samples_*.png
 *.onnx
 *.safetensors
 
-# Unpublished manuscript & supervisor review (kept local while repo is public)
+# Unpublished manuscript, LaTeX helpers & supervisor review (kept local while repo is public)
 /Paper/
 /Old Paper/
+AGENTS.md
+.agents/
+scripts/paper/build_supervisor_response_excel.py
+scripts/paper/build_standalone.py
+scripts/paper/compile_paper.ps1
+scripts/cloud/modal_runner.py
 
 # LaTeX build artifacts
 *.aux

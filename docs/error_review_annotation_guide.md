@@ -1,4 +1,4 @@
-# Error Review Annotation Guide (#57, #78)
+# Error Review Annotation Guide
 
 Two annotators independently classify each sampled model error into exactly
 one category. The goal is to explain *why* the error happened — model fault,

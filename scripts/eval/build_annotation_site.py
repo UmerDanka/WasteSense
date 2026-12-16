@@ -1,4 +1,4 @@
-"""Build a standalone, linkable 2-annotator error-review site (#57, #78).
+"""Build a standalone, linkable 2-annotator error-review site.
 
 Reads results/summary/error_review_sample60.csv, copies the 60 sample images
 (resized/compressed) into a self-contained static folder, and writes a simple

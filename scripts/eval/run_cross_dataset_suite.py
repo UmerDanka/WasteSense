@@ -1,4 +1,4 @@
-"""Run zero-shot cross-dataset generalization suite (#66) across representative models.
+"""Run zero-shot cross-dataset generalization suite across representative models.
 
 Evaluates Fold-0 checkpoints of 6 representative models spanning every evaluated
 architectural family and resolution tier across all 6 directed dataset pairs

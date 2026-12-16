@@ -1,11 +1,11 @@
-"""Two-annotator error review tool and inter-annotator agreement calculator (#57, #78, #80).
+"""Two-annotator error review tool and inter-annotator agreement calculator.
 
-Fixes Audit B10:
+Features:
 - Supports explicit ``--dataset``, ``--regime``, and ``--run-name`` filtering
 - Deduplicates by ``(dataset, regime, run_name, fold, sample_idx, path)``
 - Preserves full traceability fields (``regime``, ``run_name``, ``fold``, ``sample_idx``)
   with proper RFC-4180 CSV quoting in exported annotations
-- Safely merges Annotator A and Annotator B on unique sample keys without Cartesian products.
+- Safely merges Annotator A and Annotator B on unique sample keys.
 """
 
 from __future__ import annotations
@@ -81,7 +81,7 @@ def cmd_build(
         </div>""")
 
     page = f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>WasteSense 2-Annotator Error Review (#78)</title>
+<html><head><meta charset="utf-8"><title>WasteSense 2-Annotator Error Review</title>
 <style>
 body {{ font-family: system-ui, sans-serif; margin: 20px; background: #f7f7f9; }}
 .bar {{ position: sticky; top: 0; background: #fff; padding: 12px; border-bottom: 1px solid #ddd; display: flex; gap: 12px; align-items: center; z-index: 10; }}

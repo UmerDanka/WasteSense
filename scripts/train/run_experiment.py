@@ -1,23 +1,23 @@
-"""Unified, Q1-audited, RAM-cached training and evaluation engine for WasteSense.
+"""Unified, RAM-cached training and evaluation engine for WasteSense.
 
-Fixes all Phase 2 pre-GPU audit blockers & warnings:
-- B1/W5: RAM cache stores raw compressed file bytes (bit-identical to disk,
-  zero downscaling blur, ~200-400 MB RAM, zero Linux CoW amplification).
-- B2: Step-level linear LR warmup + cosine decay to 1% of peak LR (works cleanly
-  for full_ft, frozen_head, and both stages of two_stage); logs LRs per epoch.
-- B3: ``drop_last=True`` on train_loader (prevents BatchNorm 1-sample crash) and
+Design details:
+- RAM cache stores raw compressed file bytes (bit-identical to disk,
+  zero downscaling blur, ~200-400 MB RAM).
+- Step-level linear LR warmup + cosine decay to 1% of peak LR across
+  ``full_ft``, ``frozen_head``, and ``two_stage``; logs LRs per epoch.
+- ``drop_last=True`` on train_loader (prevents BatchNorm 1-sample crash) and
   exact micro-batch divisor on partial final accumulation windows.
-- B4 (#62): Logs both running ``train_loss`` and deterministic ``train_eval_loss``
+- Logs both running ``train_loss`` and deterministic ``train_eval_loss``
   using the exact same ``eval_tf`` and unsmoothed CrossEntropyLoss as ``val_loss``.
-- B5 (#21): Logs ``hf_hub_id``, resolved HuggingFace commit SHA, all package
+- Logs ``hf_hub_id``, resolved HuggingFace commit SHA, all package
   versions (torch, torchvision, timm, numpy, sklearn, pillow, huggingface_hub,
   python), GPU/CUDA info, and repo git commit hash.
-- B7: Atomic write order (test_predictions.csv -> best_model.pt -> metrics.json
-  last as completion sentinel) + ``shutil.copy2`` for Drive syncing.
-- W1: Excludes biases, 1D norm/LayerScale params, and ``model.no_weight_decay()``
+- Atomic write order (test_predictions.csv -> best_model.pt -> metrics.json
+  last as completion sentinel) + ``shutil.copy2`` for remote syncing.
+- Excludes biases, 1D norm/LayerScale params, and ``model.no_weight_decay()``
   tokens from weight decay.
-- W4: Exposes ``run_fold(...)`` imported directly by ``run_suite.py`` (zero drift).
-- W7/W8/P4: Logs ``best_stage``, passes explicit ``labels=`` to sklearn metrics,
+- Exposes ``run_fold(...)`` imported directly by ``run_suite.py`` (zero drift).
+- Logs ``best_stage``, passes explicit ``labels=`` to sklearn metrics,
   uses seeded DataLoader generator, and asserts 1:1 test_predictions alignment.
 """
 
@@ -702,7 +702,7 @@ def run_fold(
             train_loader_kw["prefetch_factor"] = 2
             train_loader_kw["worker_init_fn"] = seed_worker
         train_loader = DataLoader(train_ds, shuffle=True, **train_loader_kw)
-    # Deterministic precomputed datasets for comparable train_eval_loss (#62), val_loss, and test
+    # Deterministic precomputed datasets for comparable train_eval_loss, val_loss, and test
     train_eval_ds = PrecomputedEvalDataset(train_df, label_to_idx, eval_spatial_tf, eval_norm_tf, data_root, raw_cache)
     val_ds = PrecomputedEvalDataset(val_df, label_to_idx, eval_spatial_tf, eval_norm_tf, data_root, raw_cache)
     test_ds = PrecomputedEvalDataset(test_df, label_to_idx, eval_spatial_tf, eval_norm_tf, data_root, raw_cache)

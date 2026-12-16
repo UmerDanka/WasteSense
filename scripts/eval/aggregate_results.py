@@ -1,12 +1,12 @@
 """Aggregate multi-fold WasteSense results, per-class stats, paired deltas, calibration, and AURC.
 
-Addresses Audit B9 & W9 + Supervisor Checklist #21, #53, #56, #57, #58, #65, #70, #78:
+Computes:
 - Separates partition SD (across 5 folds, fixed seed 42) from training-seed SD
   (across independent seeds on a fixed fold) -> ``seed_variance_summary.csv``.
 - Aggregates per-class precision/recall/F1 (mean +/- SD), per-class test support
   (min-max across folds), and raw OOF error counts -> ``per_class_summary.csv``.
-- Computes paired per-fold differences (random vs. group, schedule ablations,
-  resolution 224 vs. 448) -> ``paired_deltas.csv``.
+- Computes paired per-fold differences (random vs. group-disjoint splits and
+  resolution scaling) -> ``paired_deltas.csv``.
 - Stable-sorted Risk-Coverage curve + AURC scalar -> ``calibration_and_risk_coverage.json``.
 - Filters ``error_review_candidates.csv`` strictly to primary group-CV ``full_ft``
   seed-42 runs (no mixing of random/ablation runs).
@@ -167,7 +167,7 @@ def main() -> None:
             row["item_macro_f1_mean"] = round(100 * im_m, 2)
             row["item_macro_f1_sd"] = round(100 * im_sd, 2)
 
-        # Per-class summary across folds (#53)
+        # Per-class summary across folds
         classes = meta0["test_metrics"]["classes"]
         pred_paths = [p.parent / "test_predictions.csv" for p in files if (p.parent / "test_predictions.csv").exists()]
         oof = (
@@ -234,7 +234,7 @@ def main() -> None:
                         "pct_of_true_class": round(100.0 * int(cr["error_count"]) / sup, 2),
                     })
 
-                # Filter error_review_candidates.csv strictly to primary group-CV full_ft seed-42 runs (B9)
+                # Filter error_review_candidates.csv strictly to primary group-CV full_ft seed-42 runs
                 if regime == PRIMARY_SPLIT_REGIME.get(dataset) and meta0["ft_mode"] == "full_ft" and int(meta0["seed"]) == 42:
                     top_errs = errs.sort_values("confidence", ascending=False).head(40).copy()
                     top_errs["dataset"] = dataset
@@ -254,7 +254,7 @@ def main() -> None:
     if error_frames:
         pd.concat(error_frames, ignore_index=True).to_csv(SUMMARY_DIR / "error_review_candidates.csv", index=False)
 
-    # Separate training-seed variance summary (#21): group runs sharing (dataset, regime, model_key, ft_mode, img_size, fold) across >=2 seeds
+    # Separate training-seed variance summary: group runs sharing (dataset, regime, model_key, ft_mode, img_size, fold) across >=2 seeds
     seed_buckets: dict[tuple[str, str, str, str, int, int], list[dict[str, object]]] = {}
     for (ds, reg, _), d_list in [(k, [fold_lookup[(k[0], k[1], k[2], int(p.parent.name.split("_")[1]))] for p in v]) for k, v in grouped.items()]:
         for d in d_list:
@@ -281,7 +281,7 @@ def main() -> None:
     if seed_rows:
         pd.DataFrame(seed_rows).to_csv(SUMMARY_DIR / "seed_variance_summary.csv", index=False)
 
-    # Paired per-fold deltas (#56, #58, #65): compare any two runs on identical (dataset, regime) or random vs primary
+    # Paired per-fold deltas: compare any two runs on identical (dataset, regime) or random vs primary
     paired_rows = []
     for ds in sorted(summary_df["dataset"].unique()):
         prim = PRIMARY_SPLIT_REGIME.get(ds)

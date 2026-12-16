@@ -1,4 +1,4 @@
-"""Select the defined 60-error sample for the 2-annotator review (#57, #78).
+"""Select the deterministic 60-error sample for the 2-annotator review.
 
 From the primary model (EVA-02@448, primary group-CV, seed 42) out-of-fold
 errors in each dataset, take 20 per dataset:
