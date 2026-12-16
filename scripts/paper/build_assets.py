@@ -1094,6 +1094,7 @@ def build_tables() -> list[Path]:
 
 def _save(fig: plt.Figure, name: str, **kwargs) -> Path:
     out = FIGURE_DIR / name
+    kwargs.setdefault("pad_inches", 0.02)
     fig.savefig(out, bbox_inches="tight", dpi=220, **kwargs)
     plt.close(fig)
     return out
@@ -1163,8 +1164,8 @@ def _crop_square(path: Path, size: int = 240) -> np.ndarray:
 
 def _fig_teaser() -> Path:
     """Clean, aesthetically simple smart-bin optical sorting pipeline without confusing error loops."""
-    fig, ax = plt.subplots(figsize=(7.4, 2.50))
-    ax.set(xlim=(0, 13.0), ylim=(0, 4.7))
+    fig, ax = plt.subplots(figsize=(7.4, 2.40))
+    ax.set(xlim=(0.05, 12.85), ylim=(0.18, 4.60))
     ax.axis("off")
 
     ax.text(1.75, 4.35, "Mixed Waste Stream", ha="center", va="center", fontsize=9.0, weight="bold", color=PALETTE["navy"])
@@ -1235,8 +1236,8 @@ def _fig_teaser() -> Path:
         _rbox(ax, 10.64, by + 0.06, 2.02, 0.44, fc=bg, ec=col, lw=0.95, r=0.09, zorder=3)
         ax.text(11.65, by + 0.28, lbl, ha="center", va="center", fontsize=8.2, weight="bold", color=col, zorder=4)
 
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.98, bottom=0.02)
-    fig.savefig(FIGURE_DIR / "fig_teaser.svg", bbox_inches="tight")
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    fig.savefig(FIGURE_DIR / "fig_teaser.svg", bbox_inches="tight", pad_inches=0.02)
     return _save(fig, "fig_teaser.pdf")
 
 
@@ -1265,15 +1266,15 @@ def _build_fig_dataset_rep() -> Path:
         axes[row, 0].set_ylabel(_ds(ds), fontsize=10.0, weight="bold", color=PALETTE["navy"], labelpad=8)
     fig.subplots_adjust(left=0.065, right=0.992, top=0.93, bottom=0.02, wspace=0.05, hspace=0.23)
     out = FIGURE_DIR / "dataset_rep.jpg"
-    fig.savefig(out, dpi=180, bbox_inches="tight", pil_kwargs={"quality": 88, "optimize": True})
+    fig.savefig(out, dpi=180, bbox_inches="tight", pad_inches=0.02, pil_kwargs={"quality": 88, "optimize": True})
     plt.close(fig)
     return out
 
 
 def _fig_methodology() -> Path:
     """Graphical 5-stage horizontal WasteSense workflow with embedded visual motifs."""
-    fig, ax = plt.subplots(figsize=(7.4, 2.22))
-    ax.set(xlim=(0, 15.6), ylim=(0, 4.35))
+    fig, ax = plt.subplots(figsize=(7.4, 2.15))
+    ax.set(xlim=(0.06, 15.52), ylim=(0.10, 4.22))
     ax.axis("off")
 
     df_tn = pd.read_csv(SPLITS_DIR / "trashnet" / PRIMARY_REGIME["trashnet"] / "fold_0.csv")
@@ -1357,15 +1358,15 @@ def _fig_methodology() -> Path:
         if i < len(cards) - 1:
             _arrow(ax, (x + w + 0.04, 2.20), (x + w + gap - 0.04, 2.20), color=PALETTE["navy"], lw=1.45)
 
-    fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
-    fig.savefig(FIGURE_DIR / "fig_methodology.svg", bbox_inches="tight")
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    fig.savefig(FIGURE_DIR / "fig_methodology.svg", bbox_inches="tight", pad_inches=0.02)
     return _save(fig, "fig_methodology.pdf")
 
 
 def _fig_audit_arch() -> Path:
     """High-craft Q1 IEEE diagram of 3-stage audit: real duplicate pair -> dual SSCD/DINOv2 embeddings -> group graph & RVM proof."""
-    fig, ax = plt.subplots(figsize=(7.4, 3.15))
-    ax.set(xlim=(0, 15.0), ylim=(0, 5.8))
+    fig, ax = plt.subplots(figsize=(7.4, 3.05))
+    ax.set(xlim=(0.04, 14.96), ylim=(0.08, 5.70))
     ax.axis("off")
 
     _rbox(ax, 0.12, 0.16, 10.08, 5.46, fc="#FFFFFF", ec=PALETTE["border"], lw=0.95, r=0.14, zorder=1)
@@ -1486,15 +1487,15 @@ def _fig_audit_arch() -> Path:
     ax.add_patch(Circle((11.80, 0.75), 0.10, fc=PALETTE["ochre"], zorder=4))
     ax.text(12.24, 0.75, "100% prec. · 0.00% leak", ha="left", va="center", fontsize=6.1, weight="bold", color=PALETTE["ink"])
 
-    fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
-    fig.savefig(FIGURE_DIR / "fig_audit_arch.svg", bbox_inches="tight")
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    fig.savefig(FIGURE_DIR / "fig_audit_arch.svg", bbox_inches="tight", pad_inches=0.02)
     return _save(fig, "fig_audit_arch.pdf")
 
 
 def _fig_group_cv() -> Path:
     """Real multi-view image capsules proving leakage vs group isolation alongside cyclic 5-fold schedule."""
-    fig, ax = plt.subplots(figsize=(7.4, 2.95))
-    ax.set(xlim=(0, 12.8), ylim=(0, 4.55))
+    fig, ax = plt.subplots(figsize=(7.4, 2.85))
+    ax.set(xlim=(0.04, 12.76), ylim=(0.08, 4.44))
     ax.axis("off")
 
     a_paths = [
@@ -1590,15 +1591,15 @@ def _fig_group_cv() -> Path:
     ax.text(9.20, 0.36, "60% Train / 20% Val / 20% Test  |  Every audited image tested once",
             ha="center", va="center", fontsize=6.8, color=PALETTE["muted"], style="italic")
 
-    fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
-    fig.savefig(FIGURE_DIR / "fig_group_cv.svg", bbox_inches="tight")
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    fig.savefig(FIGURE_DIR / "fig_group_cv.svg", bbox_inches="tight", pad_inches=0.02)
     return _save(fig, "fig_group_cv.pdf")
 
 
 def _fig_backbone_arch() -> Path:
     """High-craft Q1 IEEE architectural diagram: ConvNet pyramid + drawn micro-blocks vs Isotropic ViT encoder."""
-    fig, ax = plt.subplots(figsize=(7.4, 3.85))
-    ax.set(xlim=(0, 14.4), ylim=(0, 7.1))
+    fig, ax = plt.subplots(figsize=(7.4, 3.75))
+    ax.set(xlim=(0.04, 14.36), ylim=(0.06, 7.02))
     ax.axis("off")
 
     df_tn = pd.read_csv(SPLITS_DIR / "trashnet" / PRIMARY_REGIME["trashnet"] / "fold_0.csv")
@@ -1729,8 +1730,8 @@ def _fig_backbone_arch() -> Path:
         _rbox(ax, cx + 0.04, 0.72, 3.16, 0.08, fc=col, ec="none", lw=0, r=0.02, zorder=4)
         ax.text(cx + 1.62, 0.50, lbl, ha="center", va="center", fontsize=6.1, weight="bold", color=col, zorder=4)
 
-    fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
-    fig.savefig(FIGURE_DIR / "fig_backbone_arch.svg", bbox_inches="tight")
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    fig.savefig(FIGURE_DIR / "fig_backbone_arch.svg", bbox_inches="tight", pad_inches=0.02)
     return _save(fig, "fig_backbone_arch.pdf")
 
 
@@ -1739,7 +1740,7 @@ def _fig_class_distribution() -> Path:
     fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.95), layout="constrained")
     bottlenecks = {"trashnet": {"trash"}, "realwaste": {"Miscellaneous Trash", "Textile Trash"}, "mmorwad": {"glass", "composite"}}
     x_specs = {
-        "trashnet": (720, [0, 200, 400, 600], "TrashNet (2,527 -> 2,524)"),
+        "trashnet": (720, [0, 200, 400, 600], "TrashNet (2,527 \u2192 2,524)"),
         "realwaste": (1120, [0, 300, 600, 900], "RealWaste (4,752)"),
         "mmorwad": (2750, [0, 750, 1500, 2250], "MMoRWaD (3,300)"),
     }
@@ -2071,7 +2072,7 @@ def _fig_reliability() -> Path:
                     ylabel="Observed accuracy (%)")
     reliability.set_title("(a) Reliability (10 bins)", fontsize=10.0, color=PALETTE["navy"])
     risk.set(xlabel="Predictions retained (%)", ylabel="Error among retained (%)", ylim=(0, None))
-    risk.set_title("(b) Selective Risk--Coverage", fontsize=10.0, color=PALETTE["navy"])
+    risk.set_title("(b) Selective Risk\u2013Coverage", fontsize=10.0, color=PALETTE["navy"])
     for ax in (reliability, risk):
         ax.grid(axis="both", alpha=0.45)
     handles, labels = risk.get_legend_handles_labels()
@@ -2106,7 +2107,7 @@ def _fig_qualitative(extra_routes: bool = False) -> Path:
                     sp.set_edgecolor(frame_col)
                     sp.set_linewidth(2.1)
                 if j == 0:
-                    ax.set_title(f"Trash -> {_cls(prediction)}", fontsize=10.0, pad=6, color=PALETTE["navy"])
+                    ax.set_title(f"Trash \u2192 {_cls(prediction)}", fontsize=10.0, pad=6, color=PALETTE["navy"])
                 badge = "ERROR" if is_err else "CORRECT"
                 ax.text(0.5, -0.06, f"[{badge}] True: {_cls(rec.true_label)}",
                         transform=ax.transAxes, ha="center", va="top", fontsize=8.0,
@@ -2154,7 +2155,7 @@ def _fig_qualitative(extra_routes: bool = False) -> Path:
                              color=PALETTE["vermilion"] if c_i < 2 else PALETTE["sage"], weight="bold")
             tag = "ERR" if is_err else "OK"
             if is_err:
-                line1 = f"[{tag}] {_cls(rec.true_label)} -> {_cls(rec.pred_label)}"
+                line1 = f"[{tag}] {_cls(rec.true_label)} \u2192 {_cls(rec.pred_label)}"
             else:
                 line1 = f"[{tag}] {_cls(rec.true_label)}"
             ax.text(0.5, -0.05, line1, transform=ax.transAxes, ha="center", va="top",
@@ -2260,8 +2261,8 @@ def _fig_resolution_slopes() -> Path:
         if ds == "mmorwad":
             ax_f1.text(448, 81.8, "+9.0 pp", fontsize=7.0, weight="bold", color=PALETTE["vermilion"], ha="center")
             ax_f1.text(514, 93.0, "+8.4 pp", fontsize=7.0, weight="bold", color=PALETTE["navy"], ha="right")
-            ax_wr.text(448, 56.5, "+14.3 pp", fontsize=7.0, weight="bold", color=PALETTE["vermilion"], ha="center")
-            ax_wr.text(514, 79.8, "+10.6 pp", fontsize=7.0, weight="bold", color=PALETTE["navy"], ha="right")
+            ax_wr.text(448, 49.5, "+14.3 pp", fontsize=7.0, weight="bold", color=PALETTE["vermilion"], ha="center")
+            ax_wr.text(498, 81.2, "+10.6 pp", fontsize=7.0, weight="bold", color=PALETTE["navy"], ha="right")
         elif ds == "trashnet":
             ax_wr.text(448, 93.0, "+5.2 pp", fontsize=6.8, weight="bold", color=PALETTE["vermilion"], ha="center")
 
