@@ -14,7 +14,7 @@ from typing import Iterable
 
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -464,30 +464,30 @@ def _build_tab_literature_context() -> Path:
     """Protocol-annotated prior literature accuracies on TrashNet & RealWaste (no mixed local timings)."""
     bm = _summary_df()
     rows = [
-        (r"\multicolumn{4}{@{}l}{\emph{Convolutional and hybrid networks (external studies)}} \\"),
+        (r"\multicolumn{4}{@{}l}{\emph{CNNs and hybrids (external)}} \\"),
         (r"InceptionV3 \cite{alkilinc2025ensemble,single2023realwaste} & Supervised; 5-fold (TN) / 10\% test per class (RW) & 83.00 & 89.19 \\"),
         (r"MobileNetV2 \cite{aral2018trashnet,single2023realwaste} & Supervised; holdout (TN) / 10\% test per class (RW) & 84.00 & 88.15 \\"),
         (r"EfficientNet-B0 \cite{huynh2020sorting,shetty2026model} & Supervised; holdout (TN) / repeated splits (RW) & 90.02 & $91.30\pm1.11$ \\"),
         (r"ResNet50 \cite{meng2020garbage,shetty2026model} & Supervised; holdout (TN) / repeated splits (RW) & 91.40 & $90.04\pm1.22$ \\"),
-        (r"ResNet34 \cite{kumsetty2023augmentation} & Supervised with augmentation; holdout split & 93.10 & -- \\"),
-        (r"InceptionV4 \cite{aral2018trashnet} & Supervised; holdout split & 94.00 & -- \\"),
+        (r"ResNet34 \cite{kumsetty2023augmentation} & Supervised with augmentation; holdout & 93.10 & -- \\"),
+        (r"InceptionV4 \cite{aral2018trashnet} & Supervised; holdout & 94.00 & -- \\"),
         (r"DenseNet121 \cite{bircanoglu2018recyclenet,single2023realwaste} & Supervised; train/val/test (TN) / 10\% test (RW) & 95.00 & 89.19 \\"),
-        (r"DenseNet201 + MobileNetV2 \cite{hossen2024reliable} & Supervised dual-CNN fusion; holdout split & 95.00 & -- \\"),
-        (r"EfficientNet-B4 \cite{qohhar2026efficientnet} & Supervised; MD5 + pHash duplicate-screened split & -- & 93.26 \\"),
-        (r"DenseNet201 + Parallel SE \cite{islam2025solutions} & Supervised channel-attention CNN; holdout split & 95.06 & 93.17 \\"),
-        (r"EfficientNetV2 \cite{huang2021portable,younis2024landfill} & Supervised; holdout splits & 94.69 & 96.31 \\"),
-        (r"MobileNetV4 \cite{echchidmi2026compact} & Multi-student knowledge distillation; holdout split & 97.09 & -- \\"),
+        (r"DenseNet201 + MobileNetV2 \cite{hossen2024reliable} & Supervised dual-CNN fusion; holdout & 95.00 & -- \\"),
+        (r"EfficientNet-B4 \cite{qohhar2026efficientnet} & Supervised; MD5 + pHash duplicate-screened & -- & 93.26 \\"),
+        (r"DenseNet201 + Parallel SE \cite{islam2025solutions} & Supervised channel-attention CNN; holdout & 95.06 & 93.17 \\"),
+        (r"EfficientNetV2 \cite{huang2021portable,younis2024landfill} & Supervised; holdout & 94.69 & 96.31 \\"),
+        (r"MobileNetV4 \cite{echchidmi2026compact} & Multi-student distillation; holdout & 97.09 & -- \\"),
         (r"\midrule"),
-        (r"\multicolumn{4}{@{}l}{\emph{Vision Transformers and ensembles (external studies)}} \\"),
+        (r"\multicolumn{4}{@{}l}{\emph{Transformers and ensembles (external)}} \\"),
         (r"ConvNeXtLarge \cite{alkilinc2025ensemble} & Supervised; 5-fold evaluation & 92.90 & -- \\"),
         (r"Weighted CNN Ensemble \cite{alkilinc2025ensemble} & Supervised ensemble; 5-fold evaluation & 96.00 & -- \\"),
-        (r"ViT-B/16 \cite{huang2021portable} & Supervised; holdout split & 96.98 & -- \\"),
+        (r"ViT-B/16 \cite{huang2021portable} & Supervised; holdout & 96.98 & -- \\"),
         (r"\midrule"),
-        (r"\multicolumn{4}{@{}l}{\emph{Frozen vision--language nearest-neighbour baselines (external studies)}} \\"),
+        (r"\multicolumn{4}{@{}l}{\emph{Frozen vision--language baselines (external)}} \\"),
         (r"EVA-CLIP-8B \cite{funk2025fewshot} & Frozen 8.2B image $k$-NN; five 70/13/17 splits & $97.36\pm1.10$ & $95.25\pm0.39$ \\"),
         (r"EVA-CLIP-18B \cite{funk2025fewshot} & Frozen 18.3B image $k$-NN; five 70/13/17 splits & $97.74\pm0.70$ & $95.80\pm0.16$ \\"),
         (r"\midrule"),
-        (r"\multicolumn{4}{@{}l}{\emph{Controlled WasteSense references (this study; Table~\ref{tab:benchmark}, 85.7--93.5M active parameters)}} \\"),
+        (r"\multicolumn{4}{@{}l}{\emph{WasteSense references (this study; Table~\ref{tab:benchmark})}} \\"),
     ]
     for run, label in [
         ("dinov3_base_full_ft_r256_s42", r"\textbf{DINOv3-Base (256px)}"),
@@ -497,13 +497,13 @@ def _build_tab_literature_context() -> Path:
         tn = bm[(bm.dataset == "trashnet") & (bm.regime == PRIMARY_REGIME["trashnet"]) & (bm.run_name == run)].iloc[0]
         rw = bm[(bm.dataset == "realwaste") & (bm.regime == PRIMARY_REGIME["realwaste"]) & (bm.run_name == run)].iloc[0]
         rows.append(
-            f"{label} & Supervised full FT; 5-fold group-disjoint CV (60/20/20) & "
+            f"{label} & Supervised full FT; 5-fold group CV (60/20/20) & "
             f"${tn.acc_mean:.2f}\\pm{tn.acc_sd:.2f}$ & ${rw.acc_mean:.2f}\\pm{rw.acc_sd:.2f}$ \\\\"
         )
     lines = [
         "% Auto-generated by scripts/paper/build_assets.py — do not hand-edit.",
         r"\begin{table}[!htbp]\centering\scriptsize",
-        r"\caption{Published classification accuracy (\%) on TrashNet and RealWaste grouped by paradigm. External protocols, split fractions, and duplicate screening vary, so values provide historical context only with no local timings mixed in. Controlled multi-backbone comparisons appear in Table~\ref{tab:benchmark} and hardware timings in Table~\ref{tab:profile}.}\label{tab:literature_context}",
+        r"\caption{Published accuracy (\%) on TrashNet and RealWaste alongside our controlled references. External studies vary in split design and duplicate screening; hardware timings appear separately in Table~\ref{tab:profile}.}\label{tab:literature_context}",
         r"\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}",
         r"\begin{tabularx}{\linewidth}{@{}p{4.4cm}Xrr@{}}\toprule",
         r"\textbf{Model and Study} & \textbf{Supervision and Reported Split Protocol} & \textbf{TrashNet} & \textbf{RealWaste} \\\midrule",
@@ -561,17 +561,17 @@ def _build_tab_benchmark() -> Path:
 
 
 def _build_tab_hardest_classes() -> Path:
-    """Compact main-body summary of weakest/residual class performance for each dataset leader and EVA-02@448."""
+    """Compact 6-column summary of weakest-class recall, F1, and primary confusion route."""
     pc = pd.read_csv(RESULTS_DIR / "summary" / "per_class_summary.csv")
     tc = pd.read_csv(RESULTS_DIR / "summary" / "top_confusions.csv")
     lines = [
         "% Auto-generated by scripts/paper/build_assets.py — do not hand-edit.",
         r"\begin{table}[!htbp]\centering\footnotesize",
-        r"\caption{Worst-recall class performance and principal confusion destination for each dataset's macro-F1 leader alongside the EVA-02@448 continuity reference. Full 20-class tables appear in Table~\ref{tab:perclass}.}\label{tab:hardest_classes}",
-        r"\setlength{\tabcolsep}{4.0pt}\renewcommand{\arraystretch}{1.14}",
+        r"\caption{Worst-recall class performance and primary confusion destination for each dataset's macro-F1 leader alongside the EVA-02@448 continuity reference. Complete 20-class precision, recall, and error counts appear in Table~\ref{tab:perclass}.}\label{tab:hardest_classes}",
+        r"\setlength{\tabcolsep}{5.0pt}\renewcommand{\arraystretch}{1.14}",
         r"\resizebox{\linewidth}{!}{%",
-        r"\begin{tabular}{@{}lllcrrrll@{}}\toprule",
-        r"\textbf{Dataset} & \textbf{Model} & \textbf{Weakest Class} & \textbf{Support / Fold} & \textbf{Prec. (\%)} & \textbf{Rec. (\%)} & \textbf{F1 (\%)} & \textbf{OOF Err.} & \textbf{Top Confusion Route} \\\midrule",
+        r"\begin{tabular}{@{}lllrrl@{}}\toprule",
+        r"\textbf{Dataset} & \textbf{Model} & \textbf{Weakest Class (Fold Supp.)} & \textbf{Recall (\%)} & \textbf{F1 (\%)} & \textbf{Top Confusion Route} \\\midrule",
     ]
     for di, ds in enumerate(DATASET_ORDER):
         reg = PRIMARY_REGIME[ds]
@@ -582,7 +582,7 @@ def _build_tab_hardest_classes() -> Path:
             sub = pc[(pc.dataset == ds) & (pc.regime == reg) & (pc.run_name == run)].sort_values("recall_mean")
             w = sub.iloc[0]
             sup_str = f"{int(w['support_per_fold_min'])}--{int(w['support_per_fold_max'])}" if int(w["support_per_fold_min"]) != int(w["support_per_fold_max"]) else f"{int(w['support_per_fold_min'])}"
-            err_str = f"{int(w['oof_error_count'])} / {int(w['support_total_oof'])}"
+            cls_sup = f"{_cls(str(w['class_name']))} ({sup_str})"
             c = tc[(tc.dataset == ds) & (tc.regime == reg) & (tc.run_name == run) & (tc.true_label == w["class_name"])].sort_values("error_count", ascending=False)
             if len(c) > 0:
                 cr = c.iloc[0]
@@ -591,9 +591,8 @@ def _build_tab_hardest_classes() -> Path:
                 route = "--"
             role = f"{RUN_SHORT[run]} ({'Leader' if run == LEADER_RUN[ds] else 'Ref.'})"
             lines.append(
-                f"{_ds(ds)} & {role} & {_cls(str(w['class_name']))} & {sup_str} & "
-                f"{_ms(w, 'precision_mean', 'precision_sd', 1)} & {_ms(w, 'recall_mean', 'recall_sd', 1)} & "
-                f"{_ms(w, 'f1_mean', 'f1_sd', 1)} & {err_str} & {route} \\\\"
+                f"{_ds(ds)} & {role} & {cls_sup} & "
+                f"{_ms(w, 'recall_mean', 'recall_sd', 1)} & {_ms(w, 'f1_mean', 'f1_sd', 1)} & {route} \\\\"
             )
         if di < len(DATASET_ORDER) - 1:
             lines.append(r"\midrule")
@@ -813,19 +812,21 @@ def _build_tab_ablations() -> Path:
 
 
 def _build_tab_ablation_summary() -> Path:
-    """Compact main-body summary of split leakage sensitivity and training-seed vs partition SD."""
+    """Clean 3-panel sensitivity summary with zero missing cells."""
     paired = pd.read_csv(RESULTS_DIR / "summary" / "paired_deltas.csv")
     seeds = pd.read_csv(RESULTS_DIR / "summary" / "seed_variance_summary.csv").set_index("dataset")
     bm = _summary_df()
+    prof = _profile_lookup()
 
     lines = [
         "% Auto-generated by scripts/paper/build_assets.py — do not hand-edit.",
         r"\begin{table}[!htbp]\centering\footnotesize",
-        r"\caption{Partition-leakage sensitivity (group minus random splits, 5 paired fold indices) and DINOv3-Base training-seed SD on fixed Fold~0 (seeds 42--44) contrasted with 5-fold partition SD. Resolution contrasts appear in Fig.~\ref{fig:resolution_slopes} and Table~\ref{tab:ablations}.}\label{tab:split_probe}",
-        r"\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.14}",
+        r"\caption{Ablation summary separating (a) split-leakage deltas, (b) fixed-Fold~0 training-seed variance versus 5-fold partition SD, and (c) end-to-end input-resolution contrasts across identical test folds. Full 12-pair resolution contrasts appear in Table~\ref{tab:ablations}.}\label{tab:split_probe}",
+        r"\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.13}",
         r"\resizebox{\linewidth}{!}{%",
-        r"\begin{tabular}{@{}llrrrr@{}}\toprule",
-        r"\textbf{Model} & \textbf{Dataset} & \textbf{$\Delta$ Acc. (pp)} & \textbf{$\Delta$ Macro-F1 (pp)} & \textbf{5-Fold Part. F1 SD} & \textbf{3-Seed F1 SD (Fold 0)} \\\midrule",
+        r"\begin{tabular}{@{}llrrr@{}}\toprule",
+        r"\multicolumn{5}{@{}l@{}}{\textit{(a) Duplicate-Leakage Sensitivity (Group-Disjoint Minus Stratified Random, 5 paired fold indices)}} \\\midrule",
+        r"\textbf{Model} & \textbf{Dataset} & \textbf{$\Delta$ Acc. (pp)} & \textbf{$\Delta$ Macro-F1 (pp)} & \textbf{$\Delta$ Min Rec. (pp)} \\\midrule",
     ]
     order_pairs = [
         ("dinov3_base_full_ft_r256_s42", "trashnet"),
@@ -836,14 +837,52 @@ def _build_tab_ablation_summary() -> Path:
     ]
     for run, ds in order_pairs:
         pr = paired[(paired.dataset == ds) & (paired.lhs.str.endswith("/" + run))].iloc[0]
-        part = bm[(bm.dataset == ds) & (bm.run_name == run) & (bm.regime != "random_5fold")].iloc[0]
-        seed_col = f"{seeds.loc[ds, 'macro_f1_seed_sd']:.2f}" if run.startswith("dinov3") else "--"
+        lreg, lrun = str(pr["lhs"]).split("/")
+        rreg, rrun = str(pr["rhs"]).split("/")
+        lm = _fold_metrics(ds, lreg, lrun)
+        rm = _fold_metrics(ds, rreg, rrun)
+        dw, dws = _paired_delta([100 * m["worst_class_recall"] for m in rm], [100 * m["worst_class_recall"] for m in lm])
         lines.append(
             f"{RUN_SHORT[run]} & {_ds(ds)} & "
             f"{float(pr['delta_acc_mean']):+.2f} $\\pm$ {float(pr['delta_acc_sd']):.2f} & "
             f"{float(pr['delta_f1_mean']):+.2f} $\\pm$ {float(pr['delta_f1_sd']):.2f} & "
-            f"{float(part['macro_f1_sd']):.2f} & {seed_col} \\\\"
+            f"{dw:+.2f} $\\pm$ {dws:.2f} \\\\"
         )
+
+    lines += [
+        r"\midrule",
+        r"\multicolumn{5}{@{}l@{}}{\textit{(b) Training-Seed SD on Fixed Fold~0 (DINOv3@256, Seeds 42/43/44) vs.\ 5-Fold Partition SD}} \\\midrule",
+        r"\textbf{Model} & \textbf{Dataset} & \textbf{3-Seed Acc. SD} & \textbf{3-Seed F1 SD} & \textbf{5-Fold Part. F1 SD} \\\midrule",
+    ]
+    for ds in DATASET_ORDER:
+        sr = seeds.loc[ds]
+        part = bm[(bm.dataset == ds) & (bm.run_name == "dinov3_base_full_ft_r256_s42") & (bm.regime != "random_5fold")].iloc[0]
+        lines.append(
+            f"DINOv3@256 & {_ds(ds)} & {float(sr['acc_seed_sd']):.2f} & "
+            f"{float(sr['macro_f1_seed_sd']):.2f} & {float(part['macro_f1_sd']):.2f} \\\\"
+        )
+
+    lines += [
+        r"\midrule",
+        r"\multicolumn{5}{@{}l@{}}{\textit{(c) End-to-End Input-Resolution Upgrades Across Identical 5-Fold Test Partitions}} \\\midrule",
+        r"\textbf{Resolution Upgrade} & \textbf{Dataset} & \textbf{$\Delta$ Macro-F1 (pp)} & \textbf{$\Delta$ Min Rec. (pp)} & \textbf{Batch-32 Speed Ratio} \\\midrule",
+    ]
+    res_hi = [
+        ("eva02_base_full_ft_r224_s42", "eva02_base_448_full_ft_r448_s42", r"EVA-02: 224 $\rightarrow$ 448px", ("eva02_base", 224), ("eva02_base_448", 448)),
+        ("siglip2_base_full_ft_r256_s42", "siglip2_base_512_full_ft_r512_s42", r"SigLIP 2: 256 $\rightarrow$ 512px", ("siglip2_base", 256), ("siglip2_base_512", 512)),
+    ]
+    for ds in DATASET_ORDER:
+        reg = PRIMARY_REGIME[ds]
+        for lo_r, hi_r, label, plo, phi in res_hi:
+            lo, hi = _fold_metrics(ds, reg, lo_r), _fold_metrics(ds, reg, hi_r)
+            df1, df1s = _paired_delta([100 * m["macro_f1"] for m in lo], [100 * m["macro_f1"] for m in hi])
+            dw, dws = _paired_delta([100 * m["worst_class_recall"] for m in lo], [100 * m["worst_class_recall"] for m in hi])
+            spd_ratio = prof[phi]["throughput_batch_img_s"] / prof[plo]["throughput_batch_img_s"]
+            lines.append(
+                f"{label} & {_ds(ds)} & {df1:+.2f} $\\pm$ {df1s:.2f} & "
+                f"{dw:+.2f} $\\pm$ {dws:.2f} & {spd_ratio:.2f}$\\times$ \\\\"
+            )
+
     lines += [r"\bottomrule\end{tabular}}", r"\end{table}", ""]
     out = GENERATED_DIR / "tab_split_probe.tex"
     out.write_text("\n".join(lines), encoding="utf-8")
@@ -1119,109 +1158,117 @@ def _crop_square(path: Path, size: int = 240) -> np.ndarray:
 
 
 def _fig_teaser() -> Path:
-    """Crisp visual intro teaser: domains & leakage bars -> 4-step protocol -> 10-model Macro-F1 spread."""
-    summary = _summary_df()
-    splits = json.loads((SPLITS_DIR / "summary.json").read_text(encoding="utf-8"))
+    """Clean, minimal visual schematic of vision-based automated waste sorting and asymmetric routing risk."""
+    fig, ax = plt.subplots(figsize=(7.4, 2.35))
+    ax.set(xlim=(0, 14.0), ylim=(0, 4.4))
+    ax.axis("off")
 
-    fig = plt.figure(figsize=(7.55, 3.05))
-    gs = fig.add_gridspec(1, 3, width_ratios=[1.12, 0.88, 1.38], wspace=0.36)
+    # 1. Mixed Input Stream (conveyor + 4 real dataset item thumbnails)
+    ax.text(1.75, 4.10, "Mixed Waste Stream", ha="center", va="center", fontsize=8.8, weight="bold", color=PALETTE["navy"])
+    ax.add_patch(Rectangle((0.20, 0.72), 3.10, 0.24, fc="#CBD5E1", ec=PALETTE["slate"], lw=0.8, zorder=2))
+    for wx in [0.48, 1.33, 2.18, 3.02]:
+        ax.add_patch(Circle((wx, 0.84), 0.075, fc=PALETTE["slate"], ec="none", zorder=3))
 
-    # Panel A: Domains + thumbnails + leakage exposure bar
-    ax_a = fig.add_subplot(gs[0, 0])
-    ax_a.set(xlim=(0, 4.2), ylim=(0, 3.2))
-    ax_a.axis("off")
-    ax_a.set_title("1. Domains & Split Risk", fontsize=9.8, loc="left", color=PALETTE["navy"], pad=6)
-
-    doms = [
-        ("trashnet", "trash", "TrashNet", "Studio · 2,524", 0.0737),
-        ("realwaste", "Miscellaneous Trash", "RealWaste", "Landfill · 4,752", 0.1143),
-        ("mmorwad", "composite", "MMoRWaD", "RVM · 3,300 (721 items)", 0.8991),
+    df_tn = pd.read_csv(SPLITS_DIR / "trashnet" / PRIMARY_REGIME["trashnet"] / "fold_0.csv")
+    df_rw = pd.read_csv(SPLITS_DIR / "realwaste" / PRIMARY_REGIME["realwaste"] / "fold_0.csv")
+    sample_specs = [
+        (0.32, 1.05, df_tn, "glass"),
+        (1.06, 1.05, df_tn, "metal"),
+        (1.80, 1.05, df_tn, "plastic"),
+        (2.54, 1.05, df_rw, "Miscellaneous Trash"),
     ]
-    for i, (ds, cls_n, title, sub_s, leak) in enumerate(doms):
-        y = 2.15 - i * 1.02
-        df = pd.read_csv(SPLITS_DIR / ds / PRIMARY_REGIME[ds] / "fold_0.csv")
-        img_p = REPO_ROOT / df.loc[df.label == cls_n, "path"].sort_values().iloc[0]
-        ax_a.imshow(_crop_square(img_p, 160), extent=(0.05, 0.88, y + 0.06, y + 0.89), aspect="auto", zorder=3)
-        ax_a.add_patch(Rectangle((0.05, y + 0.06), 0.83, 0.83, fill=False, ec=PALETTE["slate"], lw=0.7, zorder=4))
-        ax_a.text(1.00, y + 0.84, title, fontsize=8.4, weight="bold", color=PALETTE["ink"], va="top")
-        ax_a.text(1.00, y + 0.56, sub_s, fontsize=7.0, color=PALETTE["muted"], va="top")
-        # Compact leak bar
-        bx, bw = 1.00, 2.35
-        ax_a.add_patch(Rectangle((bx, y + 0.14), bw, 0.22, fc="#FEE2E2", ec="#FCA5A5", lw=0.5, zorder=2))
-        ax_a.add_patch(Rectangle((bx, y + 0.14), bw * leak, 0.22, fc=PALETTE["vermilion"], ec="none", zorder=3))
-        ax_a.text(bx + bw + 0.08, y + 0.25, f"{100*leak:.1f}% leak", fontsize=6.7, weight="bold", color=PALETTE["vermilion"], va="center")
+    for sx, sy, df_src, cls_name in sample_specs:
+        p = REPO_ROOT / df_src.loc[df_src.label == cls_name, "path"].sort_values().iloc[0]
+        ax.imshow(_crop_square(p, 140), extent=(sx, sx + 0.66, sy, sy + 0.66), aspect="auto", zorder=3)
+        ax.add_patch(Rectangle((sx, sy), 0.66, 0.66, fill=False, ec=PALETTE["slate"], lw=0.75, zorder=4))
 
-    # Panel B: Minimal 4-step vertical protocol flow
-    ax_b = fig.add_subplot(gs[0, 1])
-    ax_b.set(xlim=(0, 3.0), ylim=(0, 3.2))
-    ax_b.axis("off")
-    ax_b.set_title("2. Benchmark Protocol", fontsize=9.8, loc="left", color=PALETTE["navy"], pad=6)
-    steps = [
-        ("Integrity Audit", "SHA-256 · SSCD/DINOv2 · IDs"),
-        ("5-Fold Group CV", "60/20/20 · 0% overlap"),
-        ("10 Configs (6 Fam.)", "Uniform 20-ep full FT"),
-        ("Multi-Axis Eval", "Error · Transfer · Cost"),
+    # Moving arrow onto scanner zone
+    _arrow(ax, (3.42, 1.38), (4.22, 1.38), color=PALETTE["navy"], lw=1.4)
+
+    # 2. Optical RGB Sensor above belt
+    _rbox(ax, 4.30, 2.78, 1.30, 0.85, fc="#F1F5F9", ec=PALETTE["teal"], lw=1.0, r=0.10, zorder=3)
+    ax.add_patch(Circle((4.95, 3.22), 0.23, fc=PALETTE["teal"], ec=PALETTE["navy"], lw=1.0, zorder=4))
+    ax.add_patch(Circle((4.95, 3.22), 0.10, fc="white", ec="none", zorder=5))
+    ax.text(4.95, 3.92, "RGB Sensor", ha="center", va="center", fontsize=8.4, weight="bold", color=PALETTE["navy"])
+    # FOV cone lines
+    ax.add_patch(Polygon([(4.72, 2.78), (5.18, 2.78), (5.55, 1.02), (4.35, 1.02)],
+                         closed=True, fc="#CCFBF1", ec=PALETTE["teal"], lw=0.7, ls=":", alpha=0.45, zorder=1))
+    _rbox(ax, 4.46, 1.05, 0.98, 0.72, fc="#FFFFFF", ec=PALETTE["teal"], lw=1.1, r=0.06, zorder=3)
+    ax.imshow(_crop_square(REPO_ROOT / df_tn.loc[df_tn.label == "plastic", "path"].sort_values().iloc[2], 140),
+              extent=(4.52, 5.38, 1.10, 1.72), aspect="auto", zorder=4)
+
+    _arrow(ax, (5.55, 1.85), (6.12, 2.20), color=PALETTE["navy"], lw=1.4)
+
+    # 3. Vision Classifier Block
+    _rbox(ax, 6.18, 1.15, 2.94, 2.15, fc=PALETTE["navy"], ec=PALETTE["navy"], lw=1.0, r=0.14, zorder=3)
+    ax.text(7.65, 2.95, "Vision Classifier", ha="center", va="center", fontsize=8.8, weight="bold", color="white", zorder=4)
+    for bi, (bt, bfc) in enumerate([("Pretrained Backbone", "#E2E8F0"), ("Linear Head", "#E0F2FE"), ("Confidence Gate", "#FEF3C7")]):
+        by = 2.28 - bi * 0.48
+        _rbox(ax, 6.34, by, 2.62, 0.36, fc=bfc, ec="none", lw=0, r=0.06, zorder=4)
+        ax.text(7.65, by + 0.18, bt, ha="center", va="center", fontsize=7.0, weight="bold", color=PALETTE["ink"], zorder=5)
+
+    # 4. Sorted Output Streams (4 Recyclables + 1 Residual/Reject)
+    ax.text(11.95, 4.10, "Sorted Output Streams", ha="center", va="center", fontsize=8.8, weight="bold", color=PALETTE["navy"])
+    streams = [
+        ("Glass", PALETTE["teal"], "#F0FDFA", 3.28),
+        ("Metal", PALETTE["slate"], "#F1F5F9", 2.60),
+        ("Paper / Card.", PALETTE["sage"], "#ECFDF5", 1.92),
+        ("Plastic", PALETTE["navy"], "#EFF6FF", 1.24),
+        ("Residual / Reject", PALETTE["vermilion"], "#FEF2F2", 0.44),
     ]
-    for i, (t, s) in enumerate(steps):
-        y = 2.34 - i * 0.74
-        _rbox(ax_b, 0.10, y, 2.80, 0.54, fc=PALETTE["bg_soft"], ec=PALETTE["teal"], lw=0.85, r=0.08)
-        ax_b.text(1.50, y + 0.36, t, ha="center", va="center", fontsize=8.0, weight="bold", color=PALETTE["navy"])
-        ax_b.text(1.50, y + 0.14, s, ha="center", va="center", fontsize=6.6, color=PALETTE["muted"])
-        if i < len(steps) - 1:
-            _arrow(ax_b, (1.50, y), (1.50, y - 0.19), color=PALETTE["teal"], lw=1.1)
+    for lbl, col, bg, sy in streams:
+        _arrow(ax, (9.16, 2.20), (10.35, sy + 0.24), color=col, lw=1.15)
+        _rbox(ax, 10.42, sy, 2.70, 0.48, fc=bg, ec=col, lw=1.0, r=0.08, zorder=3)
+        ax.text(11.77, sy + 0.24, lbl, ha="center", va="center", fontsize=7.8, weight="bold", color=col, zorder=4)
 
-    # Panel C: Actual data dot-range chart across 10 models per dataset
-    ax_c = fig.add_subplot(gs[0, 2])
-    ax_c.set_title("3. Macro-F1 Across 10 Configs", fontsize=9.8, loc="left", color=PALETTE["navy"], pad=6)
-    y_pos = [2, 1, 0]
-    for yi, ds in zip(y_pos, DATASET_ORDER):
-        sub = summary[(summary.dataset == ds) & (summary.regime == PRIMARY_REGIME[ds]) & summary.run_name.isin(MODEL_ORDER)]
-        vals = sub["macro_f1_mean"].values
-        ax_c.plot([vals.min(), vals.max()], [yi, yi], color="#CBD5E1", lw=3.0, solid_capstyle="round", zorder=1)
-        ax_c.scatter(vals, np.full_like(vals, yi), color=PALETTE["teal"], s=26, alpha=0.85, edgecolors="white", lw=0.5, zorder=3)
-        top = sub.loc[sub["macro_f1_mean"].idxmax()]
-        low = sub.loc[sub["macro_f1_mean"].idxmin()]
-        ax_c.scatter([top.macro_f1_mean], [yi], color=PALETTE["navy"], s=52, marker="D", edgecolors="white", lw=0.7, zorder=4)
-        ax_c.scatter([low.macro_f1_mean], [yi], color=PALETTE["vermilion"], s=40, marker="X", edgecolors="white", lw=0.5, zorder=4)
-        ax_c.text(top.macro_f1_mean, yi + 0.23, f"{RUN_SHORT[top.run_name]} ({top.macro_f1_mean:.1f}%)",
-                  ha="right", va="bottom", fontsize=7.0, weight="bold", color=PALETTE["navy"])
-        ax_c.text(low.macro_f1_mean, yi - 0.25, f"{low.macro_f1_mean:.1f}%",
-                  ha="center", va="top", fontsize=6.7, color=PALETTE["vermilion"])
-    ax_c.set_yticks(y_pos, [_ds(d) for d in DATASET_ORDER])
-    ax_c.set(xlim=(63, 99), ylim=(-0.65, 2.65), xlabel="5-fold mean macro-F1 (%)")
-    ax_c.tick_params(axis="y", length=0)
-    ax_c.spines["left"].set_visible(False)
-    ax_c.grid(axis="x", alpha=0.6)
+    # Minimal asymmetric error routing indicators between Plastic & Residual
+    arr_contam = FancyArrowPatch(
+        (13.18, 0.72), (13.18, 1.48),
+        connectionstyle="arc3,rad=0.45",
+        arrowstyle="-|>,head_length=4.0,head_width=2.4",
+        color=PALETTE["vermilion"], lw=1.2, ls="--", zorder=5,
+    )
+    ax.add_patch(arr_contam)
+    ax.text(13.52, 1.10, "Contam.", ha="left", va="center", fontsize=6.6, weight="bold", color=PALETTE["vermilion"])
 
-    fig.subplots_adjust(left=0.01, right=0.99, top=0.88, bottom=0.17)
+    arr_loss = FancyArrowPatch(
+        (10.36, 1.42), (10.36, 0.68),
+        connectionstyle="arc3,rad=0.42",
+        arrowstyle="-|>,head_length=4.0,head_width=2.4",
+        color=PALETTE["ochre"], lw=1.1, ls=":", zorder=5,
+    )
+    ax.add_patch(arr_loss)
+    ax.text(9.45, 0.92, "Recovery\nloss", ha="center", va="center", fontsize=6.4, weight="bold", color=PALETTE["ochre"])
+
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.98, bottom=0.02)
     fig.savefig(FIGURE_DIR / "fig_teaser.svg", bbox_inches="tight")
     return _save(fig, "fig_teaser.pdf")
 
 
 def _build_fig_dataset_rep() -> Path:
-    """3x3 dataset sample montage with clean non-clipped column/row headings."""
+    """3x5 dataset sample montage with tight horizontal spacing and 5 common material/residual columns."""
     labels = [
-        ("metal", "plastic", "trash"),
-        ("Metal", "Plastic", "Miscellaneous Trash"),
-        ("metal", "plastic", "composite"),
+        ("glass", "metal", "paper", "plastic", "trash"),
+        ("Glass", "Metal", "Paper", "Plastic", "Miscellaneous Trash"),
+        ("glass", "metal", "paper_cardboard", "plastic", "composite"),
     ]
-    fig, axes = plt.subplots(3, 3, figsize=(6.8, 5.35))
-    col_titles = ["Metal", "Plastic", "Residual / Composite"]
+    fig, axes = plt.subplots(3, 5, figsize=(7.45, 4.75))
+    col_titles = ["Glass", "Metal", "Paper / Cardboard", "Plastic", "Residual / Composite"]
     for row, (ds, classes) in enumerate(zip(DATASET_ORDER, labels)):
         df = pd.read_csv(SPLITS_DIR / ds / PRIMARY_REGIME[ds] / "fold_0.csv")
         for j, cls in enumerate(classes):
             path = df.loc[df.label == cls, "path"].sort_values().iloc[0]
-            axes[row, j].imshow(_crop_square(REPO_ROOT / path, 300))
+            axes[row, j].imshow(_crop_square(REPO_ROOT / path, 280))
             axes[row, j].set_xticks([])
             axes[row, j].set_yticks([])
             for sp in axes[row, j].spines.values():
                 sp.set_visible(True)
                 sp.set_edgecolor("#CBD5E1")
                 sp.set_linewidth(0.8)
-            axes[row, j].set_title(f"{col_titles[j]} ({_cls(cls)})" if row == 0 else _cls(cls),
-                                   fontsize=9.2, pad=5, weight="bold" if row == 0 else "normal", color=PALETTE["ink"])
-        axes[row, 0].set_ylabel(_ds(ds), fontsize=10.5, weight="bold", color=PALETTE["navy"], labelpad=10)
-    fig.subplots_adjust(left=0.09, right=0.985, top=0.92, bottom=0.02, wspace=0.10, hspace=0.26)
+            title_txt = col_titles[j] if row == 0 else _cls(cls)
+            axes[row, j].set_title(title_txt, fontsize=8.6, pad=4, weight="bold" if row == 0 else "normal", color=PALETTE["ink"])
+        axes[row, 0].set_ylabel(_ds(ds), fontsize=10.0, weight="bold", color=PALETTE["navy"], labelpad=8)
+    fig.subplots_adjust(left=0.065, right=0.992, top=0.93, bottom=0.02, wspace=0.05, hspace=0.23)
     out = FIGURE_DIR / "dataset_rep.jpg"
     fig.savefig(out, dpi=180, bbox_inches="tight", pil_kwargs={"quality": 88, "optimize": True})
     plt.close(fig)
@@ -1229,148 +1276,302 @@ def _build_fig_dataset_rep() -> Path:
 
 
 def _fig_methodology() -> Path:
-    """Landscape IEEE engineering schematic replacing separate study_overview & single-backbone architecture figs."""
-    fig, ax = plt.subplots(figsize=(7.5, 4.15))
-    ax.set(xlim=(0, 12.0), ylim=(0, 6.8))
+    """Crisp, uncluttered 5-step horizontal overview of the WasteSense study workflow."""
+    fig, ax = plt.subplots(figsize=(7.4, 1.55))
+    ax.set(xlim=(0, 15.0), ylim=(0, 3.0))
     ax.axis("off")
 
-    # (a) Top tier: 4-Stage Pipeline with multi-backbone schematic
-    ax.text(0.08, 6.62, "(a) End-to-End Leakage-Conscious Multi-Backbone Methodology", fontsize=9.6, weight="bold", color=PALETTE["navy"])
-
-    # Stage 1: Audit
-    _rbox(ax, 0.08, 3.85, 2.52, 2.55, fc="#FFFFFF", ec=PALETTE["navy"], lw=0.9, r=0.08)
-    _rbox(ax, 0.08, 5.96, 2.52, 0.44, fc=PALETTE["navy"], ec=PALETTE["navy"], lw=0.0, r=0.06, zorder=3)
-    ax.text(1.34, 6.18, "1. Integrity Audit", ha="center", va="center", fontsize=8.2, weight="bold", color="white", zorder=4)
-    for dy, (lbl, fc_b, ec_b) in enumerate([
-        ("SHA-256 & Pixel Check\n10,579 → 10,576", "#F1F5F9", "#94A3B8"),
-        ("SSCD ≥ 0.60 & DINOv2 ≥ 0.84\n(TrashNet & RealWaste)", "#EFF6FF", "#93C5FD"),
-        ("721 Physical Item IDs\n(MMoRWaD RVM)", "#ECFDF5", "#6EE7B7"),
-    ]):
-        by = 5.26 - dy * 0.65
-        _rbox(ax, 0.22, by, 2.24, 0.54, fc=fc_b, ec=ec_b, lw=0.7, r=0.06, zorder=3)
-        ax.text(1.34, by + 0.27, lbl, ha="center", va="center", fontsize=6.5, color=PALETTE["ink"], zorder=4)
-
-    # Stage 2: Splitting & Preprocessing
-    _rbox(ax, 2.88, 3.85, 2.42, 2.55, fc="#FFFFFF", ec=PALETTE["teal"], lw=0.9, r=0.08)
-    _rbox(ax, 2.88, 5.96, 2.42, 0.44, fc=PALETTE["teal"], ec=PALETTE["teal"], lw=0.0, r=0.06, zorder=3)
-    ax.text(4.09, 6.18, "2. Split & Preprocess", ha="center", va="center", fontsize=8.0, weight="bold", color="white", zorder=4)
-    _rbox(ax, 3.02, 5.14, 2.14, 0.68, fc="#F0FDFA", ec="#5EEAD4", lw=0.7, r=0.06, zorder=3)
-    ax.text(4.09, 5.48, "Cyclic 5-Fold Group CV\n60 / 20 / 20 · Seed 42\n0.00% Cross-Fold Leak", ha="center", va="center", fontsize=6.6, color=PALETTE["ink"], zorder=4)
-    _rbox(ax, 3.02, 4.02, 2.14, 0.96, fc="#F8FAFC", ec="#CBD5E1", lw=0.7, r=0.06, zorder=3)
-    ax.text(4.09, 4.50, "Train: RRCrop + Flip + Jitter\nEval: Resize(S/0.875)\n+ CenterCrop(S) · Norm", ha="center", va="center", fontsize=6.4, color=PALETTE["ink"], zorder=4)
-
-    # Stage 3: Unified 6-Family Fine-Tuning
-    _rbox(ax, 5.58, 3.85, 3.60, 2.55, fc="#FFFFFF", ec=PALETTE["navy"], lw=1.0, r=0.08)
-    _rbox(ax, 5.58, 5.96, 3.60, 0.44, fc=PALETTE["navy"], ec=PALETTE["navy"], lw=0.0, r=0.06, zorder=3)
-    ax.text(7.38, 6.18, "3. Controlled Adaptation", ha="center", va="center", fontsize=8.0, weight="bold", color="white", zorder=4)
-    fams = [
-        ("MobileNetV4 (256)", PALETTE["slate"]),
-        ("ConvNeXt V2 (224, 384)", PALETTE["ochre"]),
-        ("ViT-B/16 (224)", PALETTE["teal"]),
-        ("DINOv3 (256)", PALETTE["sage"]),
-        ("SigLIP 2 (256, 384, 512)", PALETTE["navy"]),
-        ("EVA-02 (224, 448)", PALETTE["vermilion"]),
+    steps = [
+        ("01", "Datasets", "3 Domains\n10,579 Raw", PALETTE["slate"]),
+        ("02", "Integrity Audit", "Exact & Visual\nGrouping + IDs", PALETTE["teal"]),
+        ("03", "Group 5-Fold CV", "60/20/20 Splits\n0% Overlap", PALETTE["navy"]),
+        ("04", "Uniform Training", "10 Configs (6 Fam.)\n20-Ep Full FT", PALETTE["ochre"]),
+        ("05", "Multi-Axis Eval", "Acc · Error · Transfer\nCost & Scaling", PALETTE["sage"]),
     ]
-    for fi, (fn, fc_f) in enumerate(fams):
-        fy = 5.56 - fi * 0.27
-        _rbox(ax, 5.72, fy, 1.88, 0.22, fc="#F8FAFC", ec=fc_f, lw=0.8, r=0.04, zorder=3)
-        ax.text(6.66, fy + 0.11, fn, ha="center", va="center", fontsize=6.1, weight="bold", color=fc_f, zorder=4)
-        _arrow(ax, (7.61, fy + 0.11), (7.86, 4.92), color="#94A3B8", lw=0.75)
-    _rbox(ax, 7.86, 4.62, 1.18, 0.94, fc="#EFF6FF", ec=PALETTE["navy"], lw=0.85, r=0.06, zorder=4)
-    ax.text(8.45, 5.09, "Linear Head\n" + r"$\mathbf{W}_c\mathbf{h}+\mathbf{b}_c$" + "\n" + r"$K\in\{6,9,5\}$", ha="center", va="center", fontsize=6.4, weight="bold", color=PALETTE["navy"], zorder=5)
-    ax.text(8.45, 4.24, "20 ep Full FT\n2-ep Warmup + Cosine\nSel: Val Macro-F1", ha="center", va="center", fontsize=5.8, color=PALETTE["muted"], zorder=4)
+    w = 2.58
+    gap = 0.44
+    for i, (num, title, sub, col) in enumerate(steps):
+        x = 0.18 + i * (w + gap)
+        _rbox(ax, x, 0.25, w, 2.35, fc="#FFFFFF", ec=col, lw=1.1, r=0.14, zorder=2)
+        _rbox(ax, x, 2.02, w, 0.58, fc=col, ec=col, lw=0.0, r=0.10, zorder=3)
+        ax.text(x + 0.26, 2.31, num, ha="center", va="center", fontsize=7.6, weight="bold", color="#CBD5E1", zorder=4)
+        ax.text(x + 0.52, 2.31, title, ha="left", va="center", fontsize=7.1, weight="bold", color="white", zorder=4)
+        ax.text(x + w / 2, 1.12, sub, ha="center", va="center", fontsize=7.2, color=PALETTE["ink"], linespacing=1.35, zorder=4)
+        if i < len(steps) - 1:
+            _arrow(ax, (x + w + 0.04, 1.42), (x + w + gap - 0.04, 1.42), color=PALETTE["navy"], lw=1.35)
 
-    # Stage 4: Evaluation Axes
-    _rbox(ax, 9.46, 3.85, 2.46, 2.55, fc="#FFFFFF", ec=PALETTE["teal"], lw=0.9, r=0.08)
-    _rbox(ax, 9.46, 5.96, 2.46, 0.44, fc=PALETTE["teal"], ec=PALETTE["teal"], lw=0.0, r=0.06, zorder=3)
-    ax.text(10.69, 6.18, "4. Multi-Axis Evaluation", ha="center", va="center", fontsize=8.2, weight="bold", color="white", zorder=4)
-    evals = [
-        "150 Primary Group Folds",
-        "Error, Calibration & Review",
-        "36 Zero-Shot Transfer Pairs",
-        "RTX 3060 Stage Latency",
-        "Split / Seed / Res. Probes",
-    ]
-    for ei, ev in enumerate(evals):
-        ey = 5.52 - ei * 0.36
-        _rbox(ax, 9.60, ey, 2.18, 0.28, fc="#F8FAFC", ec="#CBD5E1", lw=0.6, r=0.05, zorder=3)
-        ax.text(10.69, ey + 0.14, ev, ha="center", va="center", fontsize=6.4, color=PALETTE["ink"], zorder=4)
-
-    for x0, x1 in [(2.61, 2.86), (5.31, 5.56), (9.19, 9.44)]:
-        _arrow(ax, (x0, 5.15), (x1, 5.15), color=PALETTE["navy"], lw=1.3)
-
-    # Divider
-    ax.plot([0.08, 11.92], [3.55, 3.55], color="#E2E8F0", lw=1.0)
-
-    # (b) Bottom-left: Group Isolation Visual
-    ax.text(0.08, 3.26, "(b) Group Isolation (0% Object Overlap)", fontsize=9.2, weight="bold", color=PALETTE["navy"])
-    _rbox(ax, 0.08, 0.16, 4.75, 2.92, fc="#FFFFFF", ec="#CBD5E1", lw=0.8, r=0.08)
-
-    # Random split (leaks)
-    _rbox(ax, 0.24, 1.66, 4.43, 1.26, fc="#FEF2F2", ec="#FECACA", lw=0.75, r=0.07)
-    ax.text(0.38, 2.78, "Random split (leaks same object)", fontsize=7.6, weight="bold", color=PALETTE["vermilion"], va="top")
-    ax.plot([2.55, 2.55], [1.78, 2.40], color=PALETTE["vermilion"], ls="--", lw=1.1)
-    for nx, lbl in [(1.48, "v1"), (2.06, "v2"), (3.04, "v3")]:
-        ax.add_patch(Circle((nx, 2.08), 0.14, fc=PALETTE["vermilion"], ec="#7F1D1D", lw=0.7, zorder=4))
-        ax.text(nx, 2.08, lbl, ha="center", va="center", fontsize=6.0, color="white", weight="bold", zorder=5)
-    ax.plot([1.62, 1.92], [2.08, 2.08], color=PALETTE["vermilion"], lw=1.1, zorder=3)
-    ax.plot([2.20, 2.90], [2.08, 2.08], color=PALETTE["vermilion"], lw=1.1, ls=":", zorder=3)
-    ax.text(0.85, 2.08, "Train", fontsize=7.0, color="#7F1D1D", ha="center", va="center")
-    ax.text(3.88, 2.08, "Test (Leak)", fontsize=7.0, color=PALETTE["vermilion"], weight="bold", ha="center", va="center")
-
-    # Group split (clean)
-    _rbox(ax, 0.24, 0.28, 4.43, 1.24, fc="#ECFDF5", ec="#A7F3D0", lw=0.75, r=0.07)
-    ax.text(0.38, 1.38, "Group split (component / item kept intact)", fontsize=7.6, weight="bold", color=PALETTE["sage"], va="top")
-    _rbox(ax, 0.68, 0.42, 1.56, 0.44, fc="#D1FAE5", ec=PALETTE["sage"], lw=0.85, r=0.07, zorder=3)
-    for nx, lbl in [(0.96, "v1"), (1.46, "v2"), (1.96, "v3")]:
-        ax.add_patch(Circle((nx, 0.64), 0.13, fc=PALETTE["sage"], ec="#14532D", lw=0.7, zorder=4))
-        ax.text(nx, 0.64, lbl, ha="center", va="center", fontsize=6.0, color="white", weight="bold", zorder=5)
-    ax.plot([2.55, 2.55], [0.38, 0.96], color=PALETTE["sage"], lw=1.1)
-    ax.text(3.62, 0.64, "Unseen Item → Test", fontsize=7.0, color=PALETTE["sage"], weight="bold", ha="center", va="center")
-
-    # (c) Bottom-right: Cyclic 5-Fold Matrix
-    ax.text(5.12, 3.26, "(c) Cyclic 5-Fold Stratified Group Cross-Validation", fontsize=9.2, weight="bold", color=PALETTE["navy"])
-    _rbox(ax, 5.12, 0.16, 6.80, 2.92, fc="#FFFFFF", ec="#CBD5E1", lw=0.8, r=0.08)
-
-    col_x0, col_w = 6.26, 1.06
-    for j in range(5):
-        ax.text(col_x0 + j * (col_w + 0.06) + col_w / 2, 2.82, f"Fold $F_{j}$", ha="center", va="center", fontsize=7.5, weight="bold", color=PALETTE["ink"])
-
-    roles = [("Train", "#E2E8F0", PALETTE["ink"]), ("Val", "#FEF3C7", "#92400E"), ("Test", PALETTE["navy"], "white")]
-    for k in range(5):
-        ry = 2.26 - k * 0.41
-        ax.text(5.68, ry + 0.16, f"Split {k}", ha="center", va="center", fontsize=7.3, weight="bold", color=PALETTE["ink"])
-        for j in range(5):
-            role_idx = 2 if j == k else (1 if j == (k + 1) % 5 else 0)
-            lbl, fc_c, tc_c = roles[role_idx]
-            rx = col_x0 + j * (col_w + 0.06)
-            _rbox(ax, rx, ry, col_w, 0.33, fc=fc_c, ec=fc_c, lw=0.5, r=0.05, zorder=3)
-            ax.text(rx + col_w / 2, ry + 0.165, lbl, ha="center", va="center", fontsize=7.0, weight="bold" if role_idx == 2 else "normal", color=tc_c, zorder=4)
-    ax.text(8.60, 0.32, "60% Train / 20% Val / 20% Test  |  Every audited image evaluated once",
-            ha="center", va="center", fontsize=6.9, color=PALETTE["muted"], style="italic")
-
-    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
     fig.savefig(FIGURE_DIR / "fig_methodology.svg", bbox_inches="tight")
     return _save(fig, "fig_methodology.pdf")
 
 
+def _fig_audit_arch() -> Path:
+    """Purely visual schematic of exact-copy resolution, SSCD + DINOv2 similarity grouping, and MMoRWaD ID validation."""
+    fig, ax = plt.subplots(figsize=(7.3, 2.30))
+    ax.set(xlim=(0, 14.2), ylim=(0, 4.4))
+    ax.axis("off")
+
+    # Left panel: Dual-Embedding Graph Grouping (TrashNet & RealWaste)
+    _rbox(ax, 0.12, 0.18, 9.75, 4.00, fc="#FFFFFF", ec=PALETTE["border"], lw=0.9, r=0.14, zorder=1)
+    ax.text(0.38, 3.88, "(a) Visual Similarity Grouping (TrashNet & RealWaste)", fontsize=8.8, weight="bold", color=PALETTE["navy"])
+
+    # Two sample pair frames
+    df_tn = pd.read_csv(SPLITS_DIR / "trashnet" / PRIMARY_REGIME["trashnet"] / "fold_0.csv")
+    img1 = _crop_square(REPO_ROOT / df_tn.loc[df_tn.label == "plastic", "path"].sort_values().iloc[0], 120)
+    img2 = _crop_square(REPO_ROOT / df_tn.loc[df_tn.label == "plastic", "path"].sort_values().iloc[1], 120)
+    ax.imshow(img1, extent=(0.45, 1.35, 2.25, 3.15), aspect="auto", zorder=3)
+    ax.imshow(img2, extent=(0.45, 1.35, 0.85, 1.75), aspect="auto", zorder=3)
+    ax.add_patch(Rectangle((0.45, 2.25), 0.90, 0.90, fill=False, ec=PALETTE["navy"], lw=0.8, zorder=4))
+    ax.add_patch(Rectangle((0.45, 0.85), 0.90, 0.90, fill=False, ec=PALETTE["navy"], lw=0.8, zorder=4))
+    ax.text(0.90, 3.30, r"Image $i$", ha="center", va="bottom", fontsize=7.2, weight="bold", color=PALETTE["ink"])
+    ax.text(0.90, 0.68, r"Image $j$", ha="center", va="top", fontsize=7.2, weight="bold", color=PALETTE["ink"])
+
+    # Arrows to frozen dual encoders
+    _arrow(ax, (1.42, 2.70), (2.25, 2.78), color=PALETTE["navy"], lw=1.1)
+    _arrow(ax, (1.42, 1.30), (2.25, 1.22), color=PALETTE["teal"], lw=1.1)
+    _arrow(ax, (1.42, 2.55), (2.25, 1.38), color=PALETTE["teal"], lw=0.8, ls=":")
+    _arrow(ax, (1.42, 1.45), (2.25, 2.62), color=PALETTE["navy"], lw=0.8, ls=":")
+
+    # Top encoder: SSCD
+    _rbox(ax, 2.30, 2.32, 2.15, 0.95, fc="#EFF6FF", ec=PALETTE["navy"], lw=1.0, r=0.10, zorder=3)
+    ax.text(3.38, 2.94, "SSCD Encoder", ha="center", va="center", fontsize=8.0, weight="bold", color=PALETTE["navy"], zorder=4)
+    ax.text(3.38, 2.56, "cos \u2265 0.60", ha="center", va="center", fontsize=7.6, color=PALETTE["ink"], zorder=4)
+
+    # Bottom encoder: DINOv2-Small
+    _rbox(ax, 2.30, 0.72, 2.15, 0.95, fc="#F0FDFA", ec=PALETTE["teal"], lw=1.0, r=0.10, zorder=3)
+    ax.text(3.38, 1.34, "DINOv2-Small", ha="center", va="center", fontsize=8.0, weight="bold", color=PALETTE["teal"], zorder=4)
+    ax.text(3.38, 0.96, "cos \u2265 0.84", ha="center", va="center", fontsize=7.6, color=PALETTE["ink"], zorder=4)
+
+    # Conjunction + Manual gate
+    _arrow(ax, (4.50, 2.78), (5.35, 2.15), color=PALETTE["navy"], lw=1.1)
+    _arrow(ax, (4.50, 1.22), (5.35, 1.85), color=PALETTE["teal"], lw=1.1)
+    ax.add_patch(Circle((5.75, 2.00), 0.42, fc="#FFFFFF", ec=PALETTE["navy"], lw=1.1, zorder=4))
+    ax.text(5.75, 2.00, "AND", ha="center", va="center", fontsize=8.5, weight="bold", color=PALETTE["navy"], zorder=5)
+
+    # Manual Keep chip
+    _rbox(ax, 4.92, 0.42, 1.66, 0.50, fc="#FEF3C7", ec=PALETTE["ochre"], lw=0.85, r=0.08, zorder=3)
+    ax.text(5.75, 0.67, "OR M_keep (110 rev.)", ha="center", va="center", fontsize=6.9, weight="bold", color="#92400E", zorder=4)
+    _arrow(ax, (5.75, 0.96), (5.75, 1.54), color=PALETTE["ochre"], lw=1.0)
+
+    # Connected Component Graph output
+    _arrow(ax, (6.22, 2.00), (7.05, 2.00), color=PALETTE["sage"], lw=1.3)
+    _rbox(ax, 7.12, 0.62, 2.52, 2.80, fc="#ECFDF5", ec=PALETTE["sage"], lw=1.0, r=0.12, zorder=3)
+    ax.text(8.38, 3.12, "Group Graph", ha="center", va="center", fontsize=8.0, weight="bold", color=PALETTE["sage"], zorder=4)
+    # Cluster 1 (linked)
+    nodes_c1 = [(7.62, 2.40), (8.22, 2.68), (8.04, 1.86)]
+    for u, v in [(0, 1), (1, 2), (0, 2)]:
+        ax.plot([nodes_c1[u][0], nodes_c1[v][0]], [nodes_c1[u][1], nodes_c1[v][1]], color=PALETTE["sage"], lw=1.4, zorder=4)
+    for nx, ny in nodes_c1:
+        ax.add_patch(Circle((nx, ny), 0.14, fc=PALETTE["sage"], ec="#14532D", lw=0.7, zorder=5))
+    # Cluster 2 (pair)
+    ax.plot([8.88, 9.25], [2.25, 1.68], color=PALETTE["teal"], lw=1.4, zorder=4)
+    for nx, ny in [(8.88, 2.25), (9.25, 1.68)]:
+        ax.add_patch(Circle((nx, ny), 0.14, fc=PALETTE["teal"], ec=PALETTE["navy"], lw=0.7, zorder=5))
+    # Singleton
+    ax.add_patch(Circle((7.85, 1.12), 0.13, fc=PALETTE["slate"], ec="none", zorder=5))
+    ax.text(8.38, 0.80, "118 TN / 290 RW clusters", ha="center", va="center", fontsize=6.6, color=PALETTE["ink"], zorder=4)
+
+    # Right panel: MMoRWaD chamber ground-truth ID validation
+    _rbox(ax, 10.12, 0.18, 3.96, 4.00, fc="#FFFFFF", ec=PALETTE["border"], lw=0.9, r=0.14, zorder=1)
+    ax.text(12.10, 3.88, "(b) MMoRWaD Chamber Check", ha="center", fontsize=8.8, weight="bold", color=PALETTE["navy"])
+    _rbox(ax, 10.42, 2.48, 3.36, 1.02, fc="#FEF2F2", ec="#FCA5A5", lw=0.85, r=0.08, zorder=3)
+    ax.text(12.10, 3.16, "Visual Hash / Raw Emb.", ha="center", va="center", fontsize=7.6, weight="bold", color=PALETTE["vermilion"], zorder=4)
+    ax.text(12.10, 2.76, "pHash 0.92% prec.\nStatic wall collapses components", ha="center", va="center", fontsize=6.6, color=PALETTE["ink"], zorder=4)
+
+    _arrow(ax, (12.10, 2.42), (12.10, 1.78), color=PALETTE["sage"], lw=1.2)
+    _rbox(ax, 10.42, 0.56, 3.36, 1.15, fc="#ECFDF5", ec=PALETTE["sage"], lw=1.0, r=0.08, zorder=3)
+    ax.text(12.10, 1.38, "721 Physical Item IDs", ha="center", va="center", fontsize=8.0, weight="bold", color=PALETTE["sage"], zorder=4)
+    ax.text(12.10, 0.90, "100% same-item isolation\n0.00% fold exposure", ha="center", va="center", fontsize=6.8, color=PALETTE["ink"], zorder=4)
+
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
+    fig.savefig(FIGURE_DIR / "fig_audit_arch.svg", bbox_inches="tight")
+    return _save(fig, "fig_audit_arch.pdf")
+
+
+def _fig_group_cv() -> Path:
+    """Dedicated visual figure for object-group isolation and cyclic 5-fold cross-validation."""
+    fig, ax = plt.subplots(figsize=(7.4, 2.50))
+    ax.set(xlim=(0, 12.2), ylim=(0, 3.9))
+    ax.axis("off")
+
+    # (a) Left: Group Isolation Visual
+    ax.text(0.10, 3.62, "(a) Group Isolation (0% Cross-Fold Exposure)", fontsize=8.5, weight="bold", color=PALETTE["navy"])
+    _rbox(ax, 0.10, 0.15, 4.90, 3.22, fc="#FFFFFF", ec="#CBD5E1", lw=0.85, r=0.10)
+
+    # Random split (leaks)
+    _rbox(ax, 0.28, 1.85, 4.54, 1.34, fc="#FEF2F2", ec="#FECACA", lw=0.8, r=0.08)
+    ax.text(0.44, 3.05, "Image-level random split (leaks views)", fontsize=7.6, weight="bold", color=PALETTE["vermilion"], va="top")
+    ax.plot([2.65, 2.65], [1.96, 2.62], color=PALETTE["vermilion"], ls="--", lw=1.2)
+    for nx, lbl in [(1.55, "v1"), (2.15, "v2"), (3.18, "v3")]:
+        ax.add_patch(Circle((nx, 2.28), 0.15, fc=PALETTE["vermilion"], ec="#7F1D1D", lw=0.7, zorder=4))
+        ax.text(nx, 2.28, lbl, ha="center", va="center", fontsize=6.2, color="white", weight="bold", zorder=5)
+    ax.plot([1.70, 2.00], [2.28, 2.28], color=PALETTE["vermilion"], lw=1.2, zorder=3)
+    ax.plot([2.30, 3.03], [2.28, 2.28], color=PALETTE["vermilion"], lw=1.2, ls=":", zorder=3)
+    ax.text(0.88, 2.28, "Train", fontsize=7.3, color="#7F1D1D", ha="center", va="center")
+    ax.text(4.02, 2.28, "Test (Leak)", fontsize=7.3, color=PALETTE["vermilion"], weight="bold", ha="center", va="center")
+
+    # Group split (clean)
+    _rbox(ax, 0.28, 0.30, 4.54, 1.36, fc="#ECFDF5", ec="#A7F3D0", lw=0.8, r=0.08)
+    ax.text(0.44, 1.52, "Group-disjoint split (item kept intact)", fontsize=7.6, weight="bold", color=PALETTE["sage"], va="top")
+    _rbox(ax, 0.68, 0.48, 1.66, 0.48, fc="#D1FAE5", ec=PALETTE["sage"], lw=0.9, r=0.08, zorder=3)
+    for nx, lbl in [(0.98, "v1"), (1.51, "v2"), (2.04, "v3")]:
+        ax.add_patch(Circle((nx, 0.72), 0.14, fc=PALETTE["sage"], ec="#14532D", lw=0.7, zorder=4))
+        ax.text(nx, 0.72, lbl, ha="center", va="center", fontsize=6.2, color="white", weight="bold", zorder=5)
+    ax.plot([2.65, 2.65], [0.42, 1.08], color=PALETTE["sage"], lw=1.2)
+    ax.text(3.75, 0.72, "Unseen Item → Test", fontsize=7.3, color=PALETTE["sage"], weight="bold", ha="center", va="center")
+
+    # (b) Right: Cyclic 5-Fold Matrix
+    ax.text(5.26, 3.62, "(b) Cyclic 5-Fold Stratified Group CV", fontsize=8.5, weight="bold", color=PALETTE["navy"])
+    _rbox(ax, 5.26, 0.15, 6.84, 3.22, fc="#FFFFFF", ec="#CBD5E1", lw=0.85, r=0.10)
+
+    col_x0, col_w = 6.38, 1.06
+    for j in range(5):
+        ax.text(col_x0 + j * (col_w + 0.06) + col_w / 2, 3.08, f"Fold $F_{j}$", ha="center", va="center", fontsize=7.6, weight="bold", color=PALETTE["ink"])
+
+    roles = [("Train", "#E2E8F0", PALETTE["ink"]), ("Val", "#FEF3C7", "#92400E"), ("Test", PALETTE["navy"], "white")]
+    for k in range(5):
+        ry = 2.44 - k * 0.46
+        ax.text(5.80, ry + 0.18, f"Split {k}", ha="center", va="center", fontsize=7.5, weight="bold", color=PALETTE["ink"])
+        for j in range(5):
+            role_idx = 2 if j == k else (1 if j == (k + 1) % 5 else 0)
+            lbl, fc_c, tc_c = roles[role_idx]
+            rx = col_x0 + j * (col_w + 0.06)
+            _rbox(ax, rx, ry, col_w, 0.36, fc=fc_c, ec=fc_c, lw=0.5, r=0.06, zorder=3)
+            ax.text(rx + col_w / 2, ry + 0.18, lbl, ha="center", va="center", fontsize=7.2, weight="bold" if role_idx == 2 else "normal", color=tc_c, zorder=4)
+    ax.text(8.70, 0.32, "60% Train / 20% Val / 20% Test  |  Every audited image evaluated once",
+            ha="center", va="center", fontsize=7.0, color=PALETTE["muted"], style="italic")
+
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
+    fig.savefig(FIGURE_DIR / "fig_group_cv.svg", bbox_inches="tight")
+    return _save(fig, "fig_group_cv.pdf")
+
+
+def _fig_backbone_arch() -> Path:
+    """Purely visual comparison of Convolutional Hierarchy vs. Patch-Based Vision Transformers."""
+    fig, ax = plt.subplots(figsize=(7.4, 2.95))
+    ax.set(xlim=(0, 14.0), ylim=(0, 5.4))
+    ax.axis("off")
+
+    # Track A: Convolutional Hierarchy
+    _rbox(ax, 0.12, 3.02, 13.76, 2.20, fc="#FFFFFF", ec=PALETTE["border"], lw=0.9, r=0.14, zorder=1)
+    ax.text(0.36, 4.92, "(a) Convolutional Hierarchy (MobileNetV4 · ConvNeXt V2)", fontsize=8.8, weight="bold", color=PALETTE["navy"])
+
+    # Input RGB square
+    df_tn = pd.read_csv(SPLITS_DIR / "trashnet" / PRIMARY_REGIME["trashnet"] / "fold_0.csv")
+    img_in = _crop_square(REPO_ROOT / df_tn.loc[df_tn.label == "metal", "path"].sort_values().iloc[0], 140)
+    ax.imshow(img_in, extent=(0.50, 1.55, 3.45, 4.50), aspect="auto", zorder=3)
+    ax.add_patch(Rectangle((0.50, 3.45), 1.05, 1.05, fill=False, ec=PALETTE["ink"], lw=0.9, zorder=4))
+    ax.text(1.02, 3.22, r"RGB $S\!\times\!S$", ha="center", va="center", fontsize=6.9, color=PALETTE["ink"])
+
+    _arrow(ax, (1.65, 3.98), (2.40, 3.98), color=PALETTE["slate"], lw=1.1)
+
+    # 4 progressive feature map pyramids
+    stages = [
+        (2.48, 1.15, 0.72, "S/4", "#DBEAFE", PALETTE["navy"]),
+        (3.85, 0.92, 0.72, "S/8", "#BFDBFE", PALETTE["navy"]),
+        (5.22, 0.70, 0.72, "S/16", "#93C5FD", PALETTE["navy"]),
+        (6.58, 0.50, 0.72, "S/32", "#60A5FA", PALETTE["navy"]),
+    ]
+    for si, (sx, bh, bw, lbl, fc_s, ec_s) in enumerate(stages):
+        by = 3.98 - bh / 2
+        # depth shadow box
+        _rbox(ax, sx + 0.08, by + 0.08, bw, bh, fc="#E2E8F0", ec=PALETTE["slate"], lw=0.5, r=0.05, zorder=2)
+        _rbox(ax, sx, by, bw, bh, fc=fc_s, ec=ec_s, lw=0.85, r=0.05, zorder=3)
+        ax.text(sx + bw / 2, 3.22, lbl, ha="center", va="center", fontsize=6.8, weight="bold", color=PALETTE["ink"])
+        if si < len(stages) - 1:
+            _arrow(ax, (sx + bw + 0.10, 3.98), (stages[si + 1][0] - 0.06, 3.98), color=PALETTE["slate"], lw=1.0)
+
+    # Micro-motif callout
+    _rbox(ax, 7.72, 3.44, 2.25, 1.08, fc="#FFFBEB", ec=PALETTE["ochre"], lw=0.9, r=0.08, zorder=3)
+    ax.text(8.84, 4.18, "Depthwise Conv", ha="center", va="center", fontsize=7.3, weight="bold", color="#92400E", zorder=4)
+    ax.text(8.84, 3.74, "UIB / FCMAE + GRN", ha="center", va="center", fontsize=6.8, color=PALETTE["ink"], zorder=4)
+
+    _arrow(ax, (7.38, 3.98), (7.68, 3.98), color=PALETTE["ochre"], lw=1.0)
+    _arrow(ax, (10.02, 3.98), (10.65, 3.98), color=PALETTE["navy"], lw=1.1)
+
+    _rbox(ax, 10.70, 3.58, 0.92, 0.80, fc="#F1F5F9", ec=PALETTE["slate"], lw=0.9, r=0.08, zorder=3)
+    ax.text(11.16, 3.98, "GAP", ha="center", va="center", fontsize=7.6, weight="bold", color=PALETTE["ink"], zorder=4)
+    _arrow(ax, (11.66, 3.98), (12.15, 3.98), color=PALETTE["navy"], lw=1.1)
+    _rbox(ax, 12.20, 3.50, 1.38, 0.96, fc=PALETTE["navy"], ec=PALETTE["navy"], lw=0.0, r=0.09, zorder=3)
+    ax.text(12.89, 3.98, "Linear\nHead (K)", ha="center", va="center", fontsize=7.3, weight="bold", color="white", zorder=4)
+
+    # Track B: Vision Transformer Architecture + 4 Paradigms
+    _rbox(ax, 0.12, 0.14, 13.76, 2.68, fc="#FFFFFF", ec=PALETTE["border"], lw=0.9, r=0.14, zorder=1)
+    ax.text(0.36, 2.52, "(b) Patch-Based Vision Transformers (ViT-B/16 · DINOv3 · SigLIP 2 · EVA-02)", fontsize=8.8, weight="bold", color=PALETTE["navy"])
+
+    # Patchified image grid
+    ax.imshow(img_in, extent=(0.50, 1.55, 1.15, 2.20), aspect="auto", zorder=3)
+    for g in range(1, 4):
+        gx = 0.50 + g * (1.05 / 4)
+        gy = 1.15 + g * (1.05 / 4)
+        ax.plot([gx, gx], [1.15, 2.20], color="white", lw=0.9, zorder=4)
+        ax.plot([0.50, 1.55], [gy, gy], color="white", lw=0.9, zorder=4)
+    ax.add_patch(Rectangle((0.50, 1.15), 1.05, 1.05, fill=False, ec=PALETTE["vermilion"], lw=0.95, zorder=5))
+    ax.text(1.02, 0.92, "Patch Grid", ha="center", va="center", fontsize=6.9, color=PALETTE["ink"])
+
+    _arrow(ax, (1.65, 1.68), (2.35, 1.68), color=PALETTE["navy"], lw=1.1)
+
+    # Token sequence squares
+    _rbox(ax, 2.34, 1.22, 1.80, 0.92, fc="#F0FDFA", ec=PALETTE["teal"], lw=0.95, r=0.08, zorder=3)
+    ax.text(3.24, 1.86, "Patch Embed", ha="center", va="center", fontsize=7.3, weight="bold", color=PALETTE["teal"], zorder=4)
+    tok_colors = [PALETTE["navy"], PALETTE["teal"], PALETTE["sage"], PALETTE["ochre"], PALETTE["vermilion"]]
+    for ti, tc in enumerate(tok_colors):
+        _rbox(ax, 2.48 + ti * 0.30, 1.34, 0.24, 0.28, fc=tc, ec="none", lw=0, r=0.03, zorder=4)
+
+    _arrow(ax, (4.18, 1.68), (4.72, 1.68), color=PALETTE["navy"], lw=1.1)
+
+    # Pos / RoPE + 12x Transformer Encoder
+    _rbox(ax, 4.78, 1.16, 5.24, 1.06, fc="#EFF6FF", ec=PALETTE["navy"], lw=1.0, r=0.10, zorder=3)
+    ax.text(7.40, 1.92, "12 Transformer Blocks (MHSA + FFN / SwiGLU)", ha="center", va="center", fontsize=7.2, weight="bold", color=PALETTE["navy"], zorder=4)
+    ax.text(7.40, 1.44, "Abs. Pos. / 2D RoPE   ->   MHSA   ->   LayerNorm + Residual", ha="center", va="center", fontsize=6.7, color=PALETTE["ink"], zorder=4)
+
+    _arrow(ax, (10.06, 1.68), (10.65, 1.68), color=PALETTE["navy"], lw=1.1)
+    _rbox(ax, 10.70, 1.28, 0.92, 0.80, fc="#F1F5F9", ec=PALETTE["slate"], lw=0.9, r=0.08, zorder=3)
+    ax.text(11.16, 1.68, "Pool", ha="center", va="center", fontsize=7.6, weight="bold", color=PALETTE["ink"], zorder=4)
+    _arrow(ax, (11.66, 1.68), (12.15, 1.68), color=PALETTE["navy"], lw=1.1)
+    _rbox(ax, 12.20, 1.20, 1.38, 0.96, fc=PALETTE["navy"], ec=PALETTE["navy"], lw=0.0, r=0.09, zorder=3)
+    ax.text(12.89, 1.68, "Linear\nHead (K)", ha="center", va="center", fontsize=7.3, weight="bold", color="white", zorder=4)
+
+    # 4 ViT pretraining paradigm chips along bottom of Track B
+    chips = [
+        ("Supervised (ViT-B/16)", PALETTE["teal"], "#F0FDFA"),
+        ("Self-Supervised (DINOv3)", PALETTE["sage"], "#ECFDF5"),
+        ("Vision-Language (SigLIP 2)", PALETTE["navy"], "#EFF6FF"),
+        ("MIM-Distilled (EVA-02)", PALETTE["vermilion"], "#FEF2F2"),
+    ]
+    for ci, (lbl, col, bg) in enumerate(chips):
+        cx = 0.50 + ci * 3.30
+        _rbox(ax, cx, 0.30, 3.05, 0.44, fc=bg, ec=col, lw=0.85, r=0.07, zorder=3)
+        ax.text(cx + 1.525, 0.52, lbl, ha="center", va="center", fontsize=6.9, weight="bold", color=col, zorder=4)
+
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.98, bottom=0.02)
+    fig.savefig(FIGURE_DIR / "fig_backbone_arch.svg", bbox_inches="tight")
+    return _save(fig, "fig_backbone_arch.pdf")
+
+
 def _fig_class_distribution() -> Path:
-    fig, axes = plt.subplots(1, 3, figsize=(7.3, 2.95), layout="constrained")
+    """Post-audit class distribution by image count (following deduplication)."""
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.95), layout="constrained")
     bottlenecks = {"trashnet": {"trash"}, "realwaste": {"Miscellaneous Trash", "Textile Trash"}, "mmorwad": {"glass", "composite"}}
+    x_specs = {
+        "trashnet": (720, [0, 200, 400, 600], "TrashNet (2,527 -> 2,524)"),
+        "realwaste": (1120, [0, 300, 600, 900], "RealWaste (4,752)"),
+        "mmorwad": (2750, [0, 750, 1500, 2250], "MMoRWaD (3,300)"),
+    }
     for ds, ax in zip(DATASET_ORDER, axes):
         manifest = pd.read_csv(SPLITS_DIR / ds / PRIMARY_REGIME[ds] / "fold_0.csv")
         counts = manifest.label.value_counts()
+        xmax, xticks, title = x_specs[ds]
         for i, (label, n) in enumerate(counts.items()):
-            percent = 100.0 * n / len(manifest)
             col = PALETTE["vermilion"] if label in bottlenecks[ds] else PALETTE["teal"]
-            ax.barh(i, percent, height=0.55, color=col)
-            ax.text(percent + 1.2, i, f"{n:,}", va="center", fontsize=7.8,
+            ax.barh(i, n, height=0.55, color=col)
+            ax.text(n + xmax * 0.02, i, f"{n:,}", va="center", fontsize=7.6,
                     weight="bold" if label in bottlenecks[ds] else "normal",
                     color=PALETTE["vermilion"] if label in bottlenecks[ds] else PALETTE["ink"])
         ax.set(yticks=range(len(counts)), yticklabels=[_cls(x) for x in counts.index],
-               xlim=(0, 92), xticks=[0, 40, 80], ylim=(8.6, -0.8))
-        ax.set_title(f"{_ds(ds)} ({len(manifest):,})", fontsize=10.2, color=PALETTE["navy"])
-        ax.set_xlabel("Class Share (%)")
+               xlim=(0, xmax), xticks=xticks, ylim=(8.6, -0.8))
+        ax.set_title(title, fontsize=9.8, color=PALETTE["navy"])
+        ax.set_xlabel("Audited image count")
         ax.tick_params(axis="y", length=0, labelsize=8)
         ax.spines["left"].set_visible(False)
         ax.grid(axis="x", alpha=0.5)
@@ -1378,73 +1579,85 @@ def _fig_class_distribution() -> Path:
 
 
 def _fig_pareto() -> Path:
-    """3-panel Macro-F1 vs RTX 3060 median latency with independent tight y-axes and zero label overlap."""
+    """Clean 3-panel Macro-F1 vs RTX 3060 median latency highlighting Pareto-optimal frontiers only."""
     summary = _summary_df()
     profiles = _profile_lookup()
-    fig, axes = plt.subplots(1, 3, figsize=(7.35, 3.25), sharex=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.15), sharex=True)
 
-    ylims = {"trashnet": (84.0, 97.8), "realwaste": (89.0, 97.2), "mmorwad": (64.0, 91.5)}
+    ylims = {"trashnet": (84.0, 97.6), "realwaste": (89.0, 97.2), "mmorwad": (64.0, 91.5)}
     yticks = {"trashnet": [85, 89, 93, 97], "realwaste": [90, 92, 94, 96], "mmorwad": [65, 73, 81, 89]}
-    label_specs = {
+
+    # Manually spaced non-overlapping offsets strictly for Pareto-optimal points
+    pareto_offsets = {
         "trashnet": {
-            "dinov3_base_full_ft_r256_s42": (4, 14, "left"),
-            "siglip2_base_384_full_ft_r384_s42": (4, -18, "left"),
-            "eva02_base_448_full_ft_r448_s42": (5, -13, "left"),
-            "mobilenetv4_full_ft_r256_s42": (6, 4, "left"),
+            "vit_b16_full_ft_r224_s42": (4, -20, "left"),
+            "siglip2_base_384_full_ft_r384_s42": (-3, 20, "left"),
+            "siglip2_base_512_full_ft_r512_s42": (6, -15, "left"),
+            "dinov3_base_full_ft_r256_s42": (8, 3, "left"),
         },
         "realwaste": {
-            "siglip2_base_384_full_ft_r384_s42": (5, 7, "left"),
-            "dinov3_base_full_ft_r256_s42": (5, 8, "left"),
-            "eva02_base_448_full_ft_r448_s42": (6, -10, "left"),
-            "mobilenetv4_full_ft_r256_s42": (6, 4, "left"),
+            "vit_b16_full_ft_r224_s42": (4, -13, "left"),
+            "siglip2_base_384_full_ft_r384_s42": (6, 7, "left"),
         },
         "mmorwad": {
+            "vit_b16_full_ft_r224_s42": (5, -11, "left"),
+            "siglip2_base_384_full_ft_r384_s42": (8, -6, "left"),
             "siglip2_base_512_full_ft_r512_s42": (6, 6, "left"),
-            "siglip2_base_384_full_ft_r384_s42": (6, 11, "left"),
-            "eva02_base_448_full_ft_r448_s42": (6, -8, "left"),
-            "mobilenetv4_full_ft_r256_s42": (6, 4, "left"),
         },
     }
 
     for ax, ds in zip(axes, DATASET_ORDER):
         rows = summary[(summary.dataset == ds) & (summary.regime == PRIMARY_REGIME[ds]) & summary.run_name.isin(MODEL_ORDER)]
-        points = []
+        pts = []
         for row in rows.itertuples():
-            latency = profiles[(row.model_key, int(row.img_size))]["total_end_to_end"]["median_ms"]
-            score = row.macro_f1_mean
-            family = _family_of(row.run_name)
-            colour, marker = FAMILY_STYLE[family]
-            ax.scatter(latency, score, marker=marker, s=46, c=colour, edgecolors="white", linewidth=0.5, zorder=4)
-            points.append((latency, score))
-            if row.run_name in label_specs[ds]:
-                dx, dy, ha = label_specs[ds][row.run_name]
-                is_leader = row.run_name == LEADER_RUN[ds]
-                ax.annotate(
-                    RUN_SHORT[row.run_name],
-                    (latency, score),
-                    xytext=(dx, dy),
-                    textcoords="offset points",
-                    ha=ha,
-                    va="center",
-                    fontsize=7.1,
-                    weight="bold" if is_leader else "normal",
-                    color=PALETTE["navy"] if is_leader else PALETTE["ink"],
-                    arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.65, shrinkA=0, shrinkB=4),
-                    zorder=5,
-                )
+            lat = profiles[(row.model_key, int(row.img_size))]["total_end_to_end"]["median_ms"]
+            pts.append((lat, float(row.macro_f1_mean), row.run_name))
+
+        # Identify non-dominated Pareto points cleanly
         best = -np.inf
         frontier = []
-        for latency, score in sorted(points):
-            if score > best:
-                frontier.append((latency, score))
+        pareto_runs = set()
+        for lat, score, rname in sorted(pts, key=lambda t: (t[0], -t[1])):
+            if score > best + 1e-9:
+                frontier.append((lat, score, rname))
+                pareto_runs.add(rname)
                 best = score
-        ax.plot(*zip(*frontier), color=PALETTE["slate"], linestyle=":", lw=1.2, zorder=2)
+
+        # Plot dominated points quietly without text clutter
+        for lat, score, rname in pts:
+            colour, marker = FAMILY_STYLE[_family_of(rname)]
+            if rname not in pareto_runs:
+                ax.scatter(lat, score, marker=marker, s=34, c=colour, alpha=0.42, edgecolors="white", linewidth=0.4, zorder=3)
+
+        # Draw frontier staircase/polyline and emphasized Pareto points
+        fx, fy, _ = zip(*frontier)
+        ax.plot(fx, fy, color=PALETTE["navy"], linestyle="--", lw=1.35, zorder=4)
+        for lat, score, rname in frontier:
+            colour, marker = FAMILY_STYLE[_family_of(rname)]
+            ax.scatter(lat, score, marker=marker, s=64, c=colour, edgecolors="#0F172A", linewidth=0.95, zorder=5)
+            dx, dy, ha = pareto_offsets[ds].get(rname, (5, 5, "left"))
+            is_top = (rname == frontier[-1][2])
+            ax.annotate(
+                RUN_SHORT[rname],
+                (lat, score),
+                xytext=(dx, dy),
+                textcoords="offset points",
+                ha=ha,
+                va="center",
+                fontsize=7.2,
+                weight="bold" if is_top else "normal",
+                color=PALETTE["navy"] if is_top else PALETTE["ink"],
+                arrowprops=dict(arrowstyle="-", color="#64748B", lw=0.65, shrinkA=0, shrinkB=4),
+                zorder=6,
+            )
+
         ax.set_title(_ds(ds), fontsize=10.2, color=PALETTE["navy"])
         ax.grid(axis="both", alpha=0.5)
         ax.set(xlim=(65, 105), ylim=ylims[ds], xticks=[70, 80, 90, 100], yticks=yticks[ds])
     axes[0].set_ylabel("Mean macro-F1 (%)")
     handles = [Line2D([], [], marker=m, color=c, lw=0, markersize=6, label=f) for f, (c, m) in FAMILY_STYLE.items()]
-    fig.legend(handles=handles, loc="lower center", ncol=6, frameon=False, fontsize=7.6, columnspacing=1.0, handletextpad=0.3)
+    handles.append(Line2D([], [], color=PALETTE["navy"], ls="--", lw=1.35, label="Pareto frontier"))
+    fig.legend(handles=handles, loc="lower center", ncol=7, frameon=False, fontsize=7.2, columnspacing=0.9, handletextpad=0.3)
     fig.text(0.54, 0.145, "Median single-image end-to-end latency on RTX 3060 (ms)", ha="center", fontsize=9.0)
     fig.subplots_adjust(left=0.075, right=0.985, top=0.89, bottom=0.28, wspace=0.22)
     return _save(fig, "fig_pareto.pdf")
@@ -1528,26 +1741,38 @@ def _fig_training_curves(metric_kind: str) -> Path:
 
 
 def _fig_confusions_stacked(run_map: dict[str, str], filename: str, show_model_tag: bool = False) -> Path:
-    fig, axes = plt.subplots(3, 1, figsize=(6.7, 7.65),
-                             gridspec_kw={"height_ratios": [6, 9, 5]}, layout="constrained")
+    fig, axes = plt.subplots(
+        3, 1, figsize=(6.45, 7.85),
+        gridspec_kw={"height_ratios": [6, 9, 5]},
+    )
     for ax, ds in zip(axes, DATASET_ORDER):
         run = run_map[ds]
         folds = _fold_metrics(ds, PRIMARY_REGIME[ds], run)
         labels = folds[0]["classes"]
+        n_cls = len(labels)
         matrix = np.sum([m["confusion_matrix"] for m in folds], axis=0)
         support = matrix.sum(axis=1)
         pct = 100 * matrix / support[:, None]
         ax.imshow(pct, cmap="Blues", vmin=0, vmax=100, aspect="auto")
         title = f"{_ds(ds)} — {RUN_SHORT[run]}" if show_model_tag else _ds(ds)
-        ax.set_title(title, fontsize=10.5, loc="left", color=PALETTE["navy"])
-        ax.set_yticks(range(len(labels)), [f"{i+1}  {_cls(c)} ({n:,})" for i, (c, n) in enumerate(zip(labels, support))])
-        ax.set_xticks(range(len(labels)), range(1, len(labels) + 1))
+        ax.set_title(title, fontsize=10.2, loc="left", color=PALETTE["navy"], pad=6)
+        ax.set_yticks(range(n_cls), [f"{i+1}  {_cls(c)} ({n:,})" for i, (c, n) in enumerate(zip(labels, support))])
+        ax.set_xticks(range(n_cls), range(1, n_cls + 1))
+        ax.set_xticks(np.arange(-0.5, n_cls, 1), minor=True)
+        ax.set_yticks(np.arange(-0.5, n_cls, 1), minor=True)
+        ax.grid(which="minor", color="#FFFFFF", linestyle="-", linewidth=1.1)
+        ax.tick_params(which="minor", bottom=False, left=False)
         ax.tick_params(length=0, labelsize=8.2)
+        for sp in ax.spines.values():
+            sp.set_visible(True)
+            sp.set_edgecolor("#CBD5E1")
+            sp.set_linewidth(0.7)
         for i, j in np.ndindex(matrix.shape):
             if pct[i, j] >= 0.5:
-                ax.text(j, i, f"{pct[i, j]:.1f}", ha="center", va="center", fontsize=8.3,
+                ax.text(j, i, f"{pct[i, j]:.1f}", ha="center", va="center", fontsize=8.2,
                         color="white" if pct[i, j] >= 55 else PALETTE["ink"],
                         weight="bold" if i == j else "normal")
+    fig.subplots_adjust(left=0.28, right=0.97, top=0.95, bottom=0.04, hspace=0.32)
     return _save(fig, filename)
 
 
@@ -1588,62 +1813,113 @@ def _fig_reliability() -> Path:
 
 
 def _fig_qualitative(extra_routes: bool = False) -> Path:
-    """Traceable qualitative error/correct image grid with uniform square frames + red/green visual badges."""
-    routes = [("trash", "plastic"), ("Miscellaneous Trash", "Plastic"), ("composite", "plastic")]
-    datasets = DATASET_ORDER
-    filename = "fig_qualitative.pdf"
+    """Traceable qualitative panels: 3x4 main (6 errors + 6 matched controls) or 2x2 Trash->Metal/Paper supp."""
     if extra_routes:
         datasets = ["trashnet", "trashnet"]
         routes = [("trash", "metal"), ("trash", "paper")]
-        filename = "fig_trash_routes.pdf"
-    fig, axes = plt.subplots(2, len(routes), figsize=(2.45 * len(routes), 4.75))
-    for col, (ds, (truth, prediction)) in enumerate(zip(datasets, routes)):
+        fig, axes = plt.subplots(2, 2, figsize=(4.95, 4.75))
+        for col, (ds, (truth, prediction)) in enumerate(zip(datasets, routes)):
+            folder = RESULTS_DIR / ds / PRIMARY_REGIME[ds] / PRIMARY_RUN
+            records = pd.concat([pd.read_csv(folder / f"fold_{f}" / "test_predictions.csv").assign(fold=f)
+                                 for f in range(5)], ignore_index=True)
+            ranked = records.sort_values(["confidence", "sample_idx"], ascending=[False, True])
+            error = ranked[(ranked.true_label == truth) & (ranked.pred_label == prediction)].iloc[0]
+            control = ranked[(ranked.fold == error.fold) & (ranked.true_label == prediction)
+                             & (ranked.pred_label == prediction)].iloc[0]
+            for j, rec in enumerate([error, control]):
+                ax = axes[j, col]
+                ax.imshow(_crop_square(REPO_ROOT / rec.path, 340))
+                ax.set_xticks([])
+                ax.set_yticks([])
+                is_err = (j == 0)
+                frame_col = PALETTE["vermilion"] if is_err else PALETTE["sage"]
+                for sp in ax.spines.values():
+                    sp.set_visible(True)
+                    sp.set_edgecolor(frame_col)
+                    sp.set_linewidth(2.1)
+                if j == 0:
+                    ax.set_title(f"Trash -> {_cls(prediction)}", fontsize=10.0, pad=6, color=PALETTE["navy"])
+                badge = "ERROR" if is_err else "CORRECT"
+                ax.text(0.5, -0.06, f"[{badge}] True: {_cls(rec.true_label)}",
+                        transform=ax.transAxes, ha="center", va="top", fontsize=8.0,
+                        weight="bold", color=frame_col)
+                ax.text(0.5, -0.20, f"Pred: {_cls(rec.pred_label)} ({100 * rec.confidence:.1f}%)",
+                        transform=ax.transAxes, ha="center", va="top", fontsize=7.9, color=PALETTE["ink"])
+                ax.text(0.5, -0.34, f"Fold {rec.fold} · ID {rec.sample_idx}",
+                        transform=ax.transAxes, ha="center", va="top", fontsize=7.2, color=PALETTE["muted"])
+        fig.subplots_adjust(top=0.92, bottom=0.14, hspace=0.58, wspace=0.18)
+        return _save(fig, "fig_trash_routes.pdf")
+
+    # Main Figure: 3 rows (TrashNet, RealWaste, MMoRWaD) x 4 cols (2 errors + 2 matched same-fold controls)
+    spec_rows = [
+        ("trashnet", [("trash", "plastic"), ("trash", "paper")]),
+        ("realwaste", [("Miscellaneous Trash", "Plastic"), ("Miscellaneous Trash", "Textile Trash")]),
+        ("mmorwad", [("composite", "plastic"), ("composite", "paper_cardboard")]),
+    ]
+    fig, axes = plt.subplots(3, 4, figsize=(7.45, 6.65))
+    for r_i, (ds, pairs) in enumerate(spec_rows):
         folder = RESULTS_DIR / ds / PRIMARY_REGIME[ds] / PRIMARY_RUN
         records = pd.concat([pd.read_csv(folder / f"fold_{f}" / "test_predictions.csv").assign(fold=f)
                              for f in range(5)], ignore_index=True)
         ranked = records.sort_values(["confidence", "sample_idx"], ascending=[False, True])
-        error = ranked[(ranked.true_label == truth) & (ranked.pred_label == prediction)].iloc[0]
-        control = ranked[(ranked.fold == error.fold) & (ranked.true_label == prediction)
-                         & (ranked.pred_label == prediction)].iloc[0]
-        for j, rec in enumerate([error, control]):
-            ax = axes[j, col]
-            ax.imshow(_crop_square(REPO_ROOT / rec.path, 340))
+
+        errors = [ranked[(ranked.true_label == t) & (ranked.pred_label == p)].iloc[0] for t, p in pairs]
+        controls = [
+            ranked[(ranked.fold == err.fold) & (ranked.true_label == p) & (ranked.pred_label == p)].iloc[0]
+            for err, (_, p) in zip(errors, pairs)
+        ]
+
+        row_recs = [(errors[0], True), (errors[1], True), (controls[0], False), (controls[1], False)]
+        for c_i, (rec, is_err) in enumerate(row_recs):
+            ax = axes[r_i, c_i]
+            ax.imshow(_crop_square(REPO_ROOT / rec.path, 300))
             ax.set_xticks([])
             ax.set_yticks([])
-            is_err = (j == 0)
             frame_col = PALETTE["vermilion"] if is_err else PALETTE["sage"]
             for sp in ax.spines.values():
                 sp.set_visible(True)
                 sp.set_edgecolor(frame_col)
-                sp.set_linewidth(2.2)
-            heading = f"Trash -> {_cls(prediction)}" if extra_routes else _ds(ds)
-            if j == 0:
-                ax.set_title(heading, fontsize=10.5, pad=6, color=PALETTE["navy"])
-            badge_text = "ERROR" if is_err else "CORRECT"
-            ax.text(0.5, -0.06, f"[{badge_text}] True: {_cls(rec.true_label)}",
-                    transform=ax.transAxes, ha="center", va="top", fontsize=8.3,
-                    weight="bold", color=frame_col)
-            ax.text(0.5, -0.20, f"Pred: {_cls(rec.pred_label)} ({100 * rec.confidence:.1f}%)",
-                    transform=ax.transAxes, ha="center", va="top", fontsize=8.2, color=PALETTE["ink"])
-            ax.text(0.5, -0.34, f"Fold {rec.fold} · Sample ID {rec.sample_idx}",
-                    transform=ax.transAxes, ha="center", va="top", fontsize=7.5, color=PALETTE["muted"])
-    fig.subplots_adjust(top=0.92, bottom=0.14, hspace=0.58, wspace=0.18)
-    return _save(fig, filename)
+                sp.set_linewidth(2.0)
+            if r_i == 0:
+                col_heads = ["Error: Primary Route", "Error: Secondary Route", "Control: Primary Dest.", "Control: Secondary Dest."]
+                ax.set_title(col_heads[c_i], fontsize=8.4, pad=6,
+                             color=PALETTE["vermilion"] if c_i < 2 else PALETTE["sage"], weight="bold")
+            tag = "ERR" if is_err else "OK"
+            if is_err:
+                line1 = f"[{tag}] {_cls(rec.true_label)} -> {_cls(rec.pred_label)}"
+            else:
+                line1 = f"[{tag}] {_cls(rec.true_label)}"
+            ax.text(0.5, -0.05, line1, transform=ax.transAxes, ha="center", va="top",
+                    fontsize=6.9, weight="bold", color=frame_col)
+            ax.text(0.5, -0.18, f"Conf. {100 * rec.confidence:.1f}% · Fold {rec.fold} (ID {rec.sample_idx})",
+                    transform=ax.transAxes, ha="center", va="top", fontsize=6.4, color=PALETTE["ink"])
+        axes[r_i, 0].set_ylabel(_ds(ds), fontsize=9.8, weight="bold", color=PALETTE["navy"], labelpad=8)
+
+    fig.text(0.30, 0.965, "High-Confidence Errors (EVA-02@448)", ha="center", fontsize=9.3, weight="bold", color=PALETTE["vermilion"])
+    fig.text(0.77, 0.965, "Matched Same-Fold Correct Controls", ha="center", fontsize=9.3, weight="bold", color=PALETTE["sage"])
+    fig.subplots_adjust(left=0.065, right=0.99, top=0.90, bottom=0.07, wspace=0.14, hspace=0.42)
+    return _save(fig, "fig_qualitative.pdf")
 
 
 def _fig_crossdataset() -> Path:
     df = pd.read_csv(RESULTS_DIR / "cross_dataset" / "summary.csv")
-    fig, axes = plt.subplots(1, 3, figsize=(7.25, 3.15), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(7.35, 3.20), sharex=True, sharey=True)
     for ax, (a, b) in zip(axes, [("realwaste", "trashnet"), ("mmorwad", "trashnet"), ("mmorwad", "realwaste")]):
+        ax.axvspan(0, 50, color="#FEF2F2", alpha=0.45, zorder=0)
         for i, m in enumerate(CROSS_MODELS):
             sub = df[df.model_key == m].set_index(["source_dataset", "target_dataset"])
             out = 100 * sub.loc[(a, b), "masked_macro_f1"]
             back = 100 * sub.loc[(b, a), "masked_macro_f1"]
-            ax.plot([out, back], [i, i], c="#CBD5E1", lw=2.2, zorder=1)
-            ax.scatter(out, i, color=PALETTE["navy"], s=36, zorder=3)
-            ax.scatter(back, i, edgecolor=PALETTE["vermilion"], facecolor="white", lw=1.4, s=36, zorder=3)
-        ax.set_title(f"{_ds(a)} \u2192 {_ds(b)}", fontsize=9.6, color=PALETTE["navy"])
-        ax.set(xlim=(0, 100), xticks=[0, 25, 50, 75, 100], yticks=range(len(CROSS_MODELS)),
+            ax.plot([out, back], [i, i], c="#CBD5E1", lw=2.3, zorder=1)
+            ax.scatter(out, i, color=PALETTE["navy"], s=40, zorder=3)
+            ax.scatter(back, i, edgecolor=PALETTE["vermilion"], facecolor="white", lw=1.5, s=40, zorder=3)
+            if i == 0 or m in ("siglip2_base_384", "dinov3_base"):
+                lo_v, hi_v = min(out, back), max(out, back)
+                if hi_v - lo_v >= 14:
+                    ax.text(max(3, lo_v - 4), i - 0.04, f"{lo_v:.0f}", ha="right", va="center", fontsize=6.4, color=PALETTE["muted"])
+                    ax.text(min(97, hi_v + 4), i - 0.04, f"{hi_v:.0f}", ha="left", va="center", fontsize=6.4, weight="bold", color=PALETTE["ink"])
+        ax.set_title(f"{_ds(a)} \u2192 {_ds(b)}", fontsize=9.8, color=PALETTE["navy"])
+        ax.set(xlim=(-4, 104), xticks=[0, 25, 50, 75, 100], yticks=range(len(CROSS_MODELS)),
                yticklabels=[RUN_SHORT[MODEL_KEY_TO_RUN[m]] for m in CROSS_MODELS])
         ax.tick_params(axis="y", length=0)
         ax.spines["left"].set_visible(False)
@@ -1652,15 +1928,15 @@ def _fig_crossdataset() -> Path:
     fig.text(0.59, 0.16, "Zero-shot masked macro-F1 (%)", ha="center", fontsize=9.0)
     handles = [
         Line2D([], [], ls="", marker="o", mfc=PALETTE["navy"], mec=PALETTE["navy"], label="Forward (panel title)"),
-        Line2D([], [], ls="", marker="o", mfc="white", mec=PALETTE["vermilion"], mew=1.4, label="Reverse direction"),
+        Line2D([], [], ls="", marker="o", mfc="white", mec=PALETTE["vermilion"], mew=1.5, label="Reverse (into shaded <50% RVM gap)"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=8.5)
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=8.2)
     fig.subplots_adjust(left=0.19, right=0.985, bottom=0.31, top=0.88, wspace=0.14)
     return _save(fig, "fig_crossdataset.pdf")
 
 
 def _fig_resolution_slopes() -> Path:
-    """Clean 3-panel input-resolution sensitivity plot across EVA-02, ConvNeXt V2, and SigLIP 2."""
+    """Expanded 2x3 input-resolution sensitivity plot: Row 1 Macro-F1, Row 2 Worst-Class Recall."""
     bm = _summary_df()
     series = [
         ("EVA-02", PALETTE["vermilion"], "o", -4.0, [
@@ -1677,30 +1953,48 @@ def _fig_resolution_slopes() -> Path:
             (384, "convnextv2_base_384_full_ft_r384_s42"),
         ]),
     ]
-    fig, axes = plt.subplots(1, 3, figsize=(7.3, 2.95))
-    ylims = {"trashnet": (91.5, 96.6), "realwaste": (92.5, 96.8), "mmorwad": (74.5, 95.5)}
-    for ax, ds in zip(axes, DATASET_ORDER):
+    fig, axes = plt.subplots(2, 3, figsize=(7.35, 4.95), sharex=True)
+    ylims_f1 = {"trashnet": (91.5, 96.6), "realwaste": (92.5, 96.8), "mmorwad": (74.5, 95.5)}
+    ylims_wr = {"trashnet": (71.0, 96.0), "realwaste": (79.0, 95.0), "mmorwad": (42.0, 86.0)}
+
+    for col_i, ds in enumerate(DATASET_ORDER):
         reg = PRIMARY_REGIME[ds]
+        ax_f1 = axes[0, col_i]
+        ax_wr = axes[1, col_i]
         for label, col, marker, jitter, pts in series:
-            xs, ys, es = [], [], []
+            xs, y_f1, e_f1, y_wr, e_wr = [], [], [], [], []
             for px, rname in pts:
                 r = bm[(bm.dataset == ds) & (bm.regime == reg) & (bm.run_name == rname)].iloc[0]
                 xs.append(px + jitter)
-                ys.append(float(r.macro_f1_mean))
-                es.append(float(r.macro_f1_sd))
-            ax.errorbar(xs, ys, yerr=es, fmt=f"-{marker}", color=col, mfc=col, mec="white", mew=0.5,
-                        ms=5.0, lw=1.6, capsize=3.0, label=label, zorder=3)
+                y_f1.append(float(r.macro_f1_mean))
+                e_f1.append(float(r.macro_f1_sd))
+                y_wr.append(float(r.worst_rec_mean))
+                e_wr.append(float(r.worst_rec_sd))
+            ax_f1.errorbar(xs, y_f1, yerr=e_f1, fmt=f"-{marker}", color=col, mfc=col, mec="white", mew=0.5,
+                           ms=4.8, lw=1.55, capsize=2.8, label=label, zorder=3)
+            ax_wr.errorbar(xs, y_wr, yerr=e_wr, fmt=f"-{marker}", color=col, mfc=col, mec="white", mew=0.5,
+                           ms=4.8, lw=1.55, capsize=2.8, label=label, zorder=3)
+
         if ds == "mmorwad":
-            ax.text(448, 82.0, "+9.0 pp", fontsize=7.2, weight="bold", color=PALETTE["vermilion"], ha="center")
-            ax.text(514, 93.1, "+8.4 pp\n(256→512)", fontsize=6.7, weight="bold", color=PALETTE["navy"], ha="right")
-        ax.set_title(_ds(ds), fontsize=10.2, color=PALETTE["navy"])
-        ax.set(xlim=(200, 535), xticks=[224, 384, 448, 512], ylim=ylims[ds], xlabel="Input size (px)")
-        ax.tick_params(axis="x", labelsize=7.5)
-        ax.grid(alpha=0.45)
-    axes[0].set_ylabel("Macro-F1 (%, mean ± SD)")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.03), fontsize=8.6)
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.81, bottom=0.20, wspace=0.24)
+            ax_f1.text(448, 81.8, "+9.0 pp", fontsize=7.0, weight="bold", color=PALETTE["vermilion"], ha="center")
+            ax_f1.text(514, 93.0, "+8.4 pp", fontsize=7.0, weight="bold", color=PALETTE["navy"], ha="right")
+            ax_wr.text(448, 56.5, "+14.3 pp", fontsize=7.0, weight="bold", color=PALETTE["vermilion"], ha="center")
+            ax_wr.text(514, 79.8, "+10.6 pp", fontsize=7.0, weight="bold", color=PALETTE["navy"], ha="right")
+        elif ds == "trashnet":
+            ax_wr.text(448, 93.0, "+5.2 pp", fontsize=6.8, weight="bold", color=PALETTE["vermilion"], ha="center")
+
+        ax_f1.set_title(_ds(ds), fontsize=10.2, color=PALETTE["navy"])
+        ax_f1.set(xlim=(200, 535), xticks=[224, 384, 448, 512], ylim=ylims_f1[ds])
+        ax_wr.set(xlim=(200, 535), xticks=[224, 384, 448, 512], ylim=ylims_wr[ds], xlabel="Input size (px)")
+        ax_wr.tick_params(axis="x", labelsize=7.5)
+        ax_f1.grid(alpha=0.45)
+        ax_wr.grid(alpha=0.45)
+
+    axes[0, 0].set_ylabel("Macro-F1 (%)")
+    axes[1, 0].set_ylabel("Worst-class recall (%)")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.015), fontsize=8.8)
+    fig.subplots_adjust(left=0.085, right=0.985, top=0.88, bottom=0.11, wspace=0.23, hspace=0.22)
     return _save(fig, "fig_resolution_slopes.pdf")
 
 
@@ -1712,7 +2006,10 @@ def build_figures() -> list[Path]:
         _fig_teaser,
         _build_fig_dataset_rep,
         _fig_methodology,
+        _fig_audit_arch,
         _fig_class_distribution,
+        _fig_group_cv,
+        _fig_backbone_arch,
         _fig_pareto,
         _fig_split_consistency,
         lambda: _fig_training_curves("acc"),

@@ -1,9 +1,10 @@
-"""Build a formatted Excel workbook summarizing all 26 supervisor review comments.
+"""Build a clean, concise Excel workbook summarizing all 26 supervisor review comments.
 
-Reads all 26 review comments and document anchors directly from
-``Paper/Supervisor Review.docx`` and maps each comment to its resolution status,
-exact implementation details, revised manuscript sections/tables/figures, and
-reproducible repository artifacts in ``Paper/Supervisor_Comments_Response_Matrix.xlsx``.
+Reads all 26 comments directly from ``Paper/Supervisor Review.docx`` and exports
+``Paper/Supervisor_Comments_Response_Matrix.xlsx`` with two sheets:
+- ``Overview``: high-level status counts and manuscript-area breakdown.
+- ``Supervisor_Comments``: compact 6-column table (Comment ID, Section & Component,
+  Original Supervisor Comment, Status, How Addressed, Revised Paper Location).
 """
 
 from __future__ import annotations
@@ -26,7 +27,6 @@ OUTPUT_XLSX = REPO_ROOT / "Paper" / "Supervisor_Comments_Response_Matrix.xlsx"
 
 W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
-# Visual palette consistent with WasteSense manuscript figures
 NAVY = "1B365D"
 SLATE = "334155"
 SUBHEADER_BG = "E8EEF5"
@@ -40,7 +40,7 @@ BORDER_HEX = "CBD5E1"
 
 
 def extract_docx_comments(docx_path: Path) -> list[dict[str, str]]:
-    """Extract all comments, authors, and anchored document text from a .docx file."""
+    """Extract all comments and document anchors from Supervisor Review.docx."""
     with zipfile.ZipFile(docx_path) as zf:
         comments_xml = ET.fromstring(zf.read("word/comments.xml"))
         doc_xml = ET.fromstring(zf.read("word/document.xml"))
@@ -62,349 +62,280 @@ def extract_docx_comments(docx_path: Path) -> list[dict[str, str]]:
     records: list[dict[str, str]] = []
     for comm in comments_xml.findall(f"{W_NS}comment"):
         cid = comm.attrib.get(f"{W_NS}id", "")
-        author = comm.attrib.get(f"{W_NS}author", "")
-        comment_text = "".join(
-            t.text for t in comm.iter(f"{W_NS}t") if t.text
-        ).strip()
+        comment_text = "".join(t.text for t in comm.iter(f"{W_NS}t") if t.text).strip()
         anchor = "".join(doc_texts.get(cid, [])).strip()
-        records.append(
-            {
-                "id": cid,
-                "author": author,
-                "anchor": anchor,
-                "comment": comment_text,
-            }
-        )
+        records.append({"id": cid, "anchor": anchor, "comment": comment_text})
     return records
 
 
-# Mapping keyed by Word comment ID matching the final revised WasteSense manuscript
 RESOLUTIONS: dict[str, dict[str, str]] = {
     "0": {
-        "theme": "Title & Study Framing",
+        "sec_comp": "Title — Study Framing",
         "status": "Fully Addressed",
         "summary": (
-            "Adopted an explicit descriptive title matching the expanded multi-backbone "
-            "study: 'WasteSense: Leakage-Conscious Multi-Backbone Benchmarking for "
-            "Waste Image Classification Across Diverse Acquisition Settings'."
+            "Adopted a descriptive title matching the expanded multi-backbone benchmark: "
+            "'WasteSense: Leakage-Conscious Multi-Backbone Benchmarking for Waste Image "
+            "Classification Across Diverse Acquisition Settings'."
         ),
         "paper_loc": "Title page",
-        "repo_ref": "Paper/WasteSense.tex",
     },
     "1": {
-        "theme": "Abstract Precision & Routing",
+        "sec_comp": "Abstract — Uncertainty & Claims",
         "status": "Fully Addressed",
         "summary": (
-            "Rewrote the Abstract to frame the leakage/class-recall problem, explicitly "
-            "define five-fold means +- sample SD across fixed-seed (seed 42) partitions, "
-            "highlight operational failures (16/137 missed Trash images on EVA-02@448 routed "
-            "to Plastic/Paper/Metal; 72.53% Composite recall on MMoRWaD), and report matched "
-            "RTX 3060 timings separately from external EVA-CLIP accuracy."
+            "Framed random-split leakage and residual recall deficits, defined 5-fold mean +- "
+            "sample SD at fixed seed 42, kept Trash/Composite failure counts prominent (16/137 "
+            "missed Trash on EVA-02@448), and separated RTX 3060 timings from external EVA-CLIP accuracy."
         ),
         "paper_loc": "Abstract",
-        "repo_ref": "Paper/WasteSense.tex",
     },
     "3": {
-        "theme": "Introduction, RQs & Routing Stakes",
+        "sec_comp": "Sec. I — Intro, Routing & RQs",
         "status": "Fully Addressed",
         "summary": (
-            "Trimmed heavy citation clustering, added an illustrative optical-sorter routing "
-            "scenario linking Plastic vs. Trash error directions to recovery loss vs. stream "
-            "contamination, integrated Fig. 1 visual teaser, stated the exact 4-part benchmark "
-            "contribution, and closed with 5 answerable research questions (RQ1-RQ5)."
+            "Added optical-sorter routing stakes (Plastic vs. Trash contamination/loss), paired "
+            "it with a clean sorting-system visual (Fig. 1), defined the 4-part benchmark "
+            "contribution, trimmed excess intro citations, and closed with 5 answerable RQs."
         ),
         "paper_loc": "Sec. I, Fig. 1",
-        "repo_ref": "scripts/paper/build_assets.py",
     },
     "4": {
-        "theme": "Paper Organisation",
+        "sec_comp": "Sec. I — Paper Organisation",
         "status": "Fully Addressed",
         "summary": (
-            "Added a dedicated 'Paper organisation' paragraph at the end of Section I "
-            "outlining Sections II through VI cleanly."
+            "Added a concise 'Paper organisation' paragraph at the end of Section I "
+            "summarizing Sections II through VI."
         ),
         "paper_loc": "Sec. I (end)",
-        "repo_ref": "Paper/WasteSense.tex",
     },
     "6": {
-        "theme": "Literature Positioning & Gap",
+        "sec_comp": "Sec. II — Literature Gap",
         "status": "Fully Addressed",
         "summary": (
-            "Anchored Section II around the closest prior studies—Qohhar et al. [5] (duplicate "
-            "screening), Alsadhan [33] / Alkilinc et al. [3] (transformer & 5-fold CV), and "
-            "Funk et al. [4], [43] (frozen 8B/18B EVA-CLIP k-NN)—and stated the exact "
-            "controlled comparisons added by WasteSense in Sec. II-F."
+            "Anchored the research gap directly against Qohhar et al. [5] (duplicate screening), "
+            "Alsadhan [33] / Alkilinc et al. [3] (ViT & 5-fold CV), and Funk et al. [4], [43] "
+            "(frozen 8B/18B EVA-CLIP), detailing exact controlled comparisons in Sec. II-F."
         ),
         "paper_loc": "Sec. II-B to II-F",
-        "repo_ref": "Paper/WasteSense.tex",
     },
     "12": {
-        "theme": "Dataset Provenance Table",
+        "sec_comp": "Sec. II-D — Dataset Table (Table I)",
         "status": "Fully Addressed",
         "summary": (
-            "Expanded Table I to list source/DOI provenance, capture setting & grouping basis, "
-            "class counts, raw vs. audited counts, test-fold size ranges, and smallest-class "
-            "support (TrashNet Trash 137, RealWaste Textile Trash 318, MMoRWaD Glass 155)."
+            "Expanded Table I with source/DOI provenance, capture setting & grouping basis, "
+            "class counts, raw vs. audited totals (10,579 -> 10,576), fold test sizes, and "
+            "smallest-class support (Trash 137, Textile Trash 318, Glass 155)."
         ),
         "paper_loc": "Sec. II-D, Table I",
-        "repo_ref": "audit/*, scripts/paper/build_assets.py",
     },
     "13": {
-        "theme": "Visual Quality & PDF Size Optimization",
+        "sec_comp": "Sec. II-D — Sample Montage (Fig. 2)",
         "status": "Fully Addressed",
         "summary": (
-            "Rebuilt Fig. 2 (dataset_rep.jpg) with 3 domain rows (studio, landfill, RVM), "
-            "aligned material vs. residual/composite columns, enlarged typography without "
-            "border clipping, and compressed JPEG assets so the full 39-page PDF shrinks "
-            "from ~23.9 MB to ~2.35 MB with crisp readable labels."
+            "Upgraded Fig. 2 to a tight 3x5 domain montage (studio, landfill, RVM) covering "
+            "Glass, Metal, Paper/Cardboard, Plastic, and Residual/Composite with crisp readable "
+            "labels and compressed JPEG export (~2.35 MB total PDF)."
         ),
         "paper_loc": "Sec. II-D, Fig. 2",
-        "repo_ref": "Paper/Figure/dataset_rep.jpg",
     },
     "19": {
-        "theme": "Structured Literature Review Table",
+        "sec_comp": "Sec. II-F — Literature Table (Table II)",
         "status": "Fully Addressed",
         "summary": (
-            "Rebuilt Table II around evaluation choices rather than raw scores: columns "
-            "explicitly specify Model & Adaptation, Datasets & Partition Design, Duplicate "
-            "Handling, and Evaluated-Model Timing, marking absent details explicitly as "
-            "'Unreported'."
+            "Rebuilt Table II around methodology rather than unaligned accuracies: Model & "
+            "Adaptation, Datasets & Partition Design, Duplicate Handling, and Evaluated-Model "
+            "Timing, marking missing items explicitly as 'Unreported'."
         ),
         "paper_loc": "Sec. II-F, Table II",
-        "repo_ref": "scripts/paper/build_assets.py",
     },
     "21": {
-        "theme": "Core Methodology & Reproducibility",
+        "sec_comp": "Sec. III — Methodology & Protocols",
         "status": "Fully Addressed",
         "summary": (
-            "Addressed 5 of 6 methodological sub-points fully: (1) 3-stage audit (SHA-256, "
-            "pHash, calibrated SSCD+DINOv2, MMoRWaD 721 ID validation, Tables III-IV) + "
-            "random-vs-group split comparison (Table XI); (2) 5-fold partition SD separated "
-            "from 3-seed Fold-0 SD (Table XI); (3) phase-specific preprocessing without initial "
-            "square resize and exact crop/norm params (Sec. III-C1); (4) exact timm revisions, "
-            "deterministic macro-F1/loss/epoch tie-breaks, and uniform unsmoothed CE loss "
-            "(Sec. III-C2-C3, Table V); (5) per-stage RTX 3060 BF16 profiling with tails and "
-            "VRAM (Sec. III-D4, Table X). Schedule ablation (#65) & 5-/9-class checkpoint "
-            "timing (#55) are scoped transparently in Sec. V-D."
+            "Implemented 3-stage duplicate audit & group CV (Tables III-IV, Figs. 4-6), "
+            "3-seed Fold-0 vs. 5-fold variance separation (Table XI), exact transforms without "
+            "initial square resize (Sec. III-C), timm commit SHAs & unsmoothed CE loss (Table V, "
+            "Eq. 4), and per-stage RTX 3060 profiling (Sec. III-F, Table X). Schedule & 5-/9-class "
+            "head nuances are scoped transparently in Sec. V-D."
         ),
-        "paper_loc": "Sec. III, Tables III-V, X-XI, S6",
-        "repo_ref": "audit/*, splits/*, results/profiles/*",
+        "paper_loc": "Sec. III-A to III-G, Tables III-V, X-XI",
     },
     "23": {
-        "theme": "Image-Level Independence Audit",
+        "sec_comp": "Sec. III-B — Split Integrity Audit",
         "status": "Fully Addressed",
         "summary": (
-            "Eliminated untested image-level splitting via three-stage integrity audit: 3 "
-            "exact TrashNet label conflicts resolved, 110 within-dataset & 14 cross-dataset "
-            "pairs reviewed, dual SSCD>=0.60 & DINOv2>=0.84 components enforced on TrashNet/"
-            "RealWaste, and 721 physical item IDs enforced on MMoRWaD (0.00% group overlap). "
-            "Remaining risk on unverified TrashNet/RealWaste clusters stated in Sec. V-B."
+            "Resolved 3 TrashNet exact-copy conflicts, reviewed 110 within-dataset + 14 cross-"
+            "dataset pairs, isolated SSCD>=0.60 & DINOv2>=0.84 components on TrashNet/RealWaste, "
+            "validated 721 physical item IDs on MMoRWaD (0.00% overlap), and stated remaining "
+            "undetected-cluster bounds in Sec. V-B."
         ),
-        "paper_loc": "Sec. III-A-B, Tables III-IV, Fig. 3",
-        "repo_ref": "audit/exact_conflict_decisions.csv, audit/manual_review.csv",
+        "paper_loc": "Sec. III-B, Tables III-IV, Figs. 4, 6",
     },
     "24": {
-        "theme": "Audited Per-Class Distribution Plot",
+        "sec_comp": "Sec. III-B — Audited Class Counts (Fig. 5)",
         "status": "Fully Addressed",
         "summary": (
-            "Replaced redundant split-count bars with Fig. 4 showing per-class sample counts, "
-            "percentage shares, and highlighted bottleneck residual/composite categories after "
-            "audit (Trash 5.43%, Misc. Trash 10.42%, Textile Trash 6.69%, Composite 6.18%); "
-            "moved raw/audited/fold counts into Table I."
+            "Placed Fig. 5 right after the integrity audit showing actual audited image counts "
+            "(2,524 TrashNet from 2,527 raw; 4,752 RealWaste; 3,300 MMoRWaD) with residual/"
+            "composite bottleneck classes highlighted in red; moved totals/fold sizes to Table I."
         ),
-        "paper_loc": "Sec. III-A, Fig. 4, Table I",
-        "repo_ref": "scripts/paper/build_assets.py",
+        "paper_loc": "Sec. III-B, Fig. 5, Table I",
     },
     "29": {
-        "theme": "Vector Methodology & Architecture Diagram",
+        "sec_comp": "Sec. III — Vector Methodology & Arch. Figs.",
         "status": "Fully Addressed",
         "summary": (
-            "Replaced the dense unreadable EVA-02-only architecture schematic with Fig. 3: "
-            "a clean multi-panel landscape vector methodology diagram (PDF and SVG) tracing "
-            "Stage 1 Audit -> Stage 2 Group CV -> Stage 3 Unified 10-Config Adaptation -> "
-            "Stage 4 Multi-Axis Evaluation, plus group-isolation and 5-fold cyclic panels."
+            "Replaced the dense single figure with clean vector diagrams (PDF + SVG): crisp "
+            "5-step overview (Fig. 3), dual-embedding audit flow (Fig. 4), dedicated group-CV "
+            "schematic (Fig. 6), and pure visual CNN vs. ViT diagram (Fig. 7)."
         ),
-        "paper_loc": "Sec. III, Fig. 3 (PDF & SVG)",
-        "repo_ref": "Paper/Figure/fig_methodology.svg",
+        "paper_loc": "Sec. III, Figs. 3, 4, 6, 7",
     },
     "50": {
-        "theme": "Separation of Literature vs. Controlled Benchmark",
+        "sec_comp": "Sec. IV-A — Literature vs. Benchmark Tables",
         "status": "Fully Addressed",
         "summary": (
-            "Split external published accuracies into Table VI ('Historical Literature Context', "
-            "no local timings mixed in) and kept the controlled 10-configuration benchmark on "
-            "identical folds in Table VII (with matched latency separated into Table X), plus "
-            "direct protocol-difference comparison in Table S7."
+            "Separated historical published accuracies (Table VI, no local timings) from our "
+            "controlled 10-model benchmark on identical folds (Table VII) and RTX 3060 timings "
+            "(Table X), plus direct historical vs. revised protocol contrast (Table S7)."
         ),
         "paper_loc": "Sec. IV-A, Tables VI, VII, X, S7",
-        "repo_ref": "scripts/paper/build_assets.py",
     },
     "53": {
-        "theme": "Weakest-Class Promotion & Fold Support",
+        "sec_comp": "Sec. IV-B — Weakest-Class Promotion",
         "status": "Fully Addressed",
         "summary": (
-            "Promoted fold-wise minimum class recall directly into Main Benchmark Table VII "
-            "alongside Accuracy and Macro-F1, and created Main Table VIII reporting weakest-class "
-            "precision, recall, F1, per-fold support (27-28 TrashNet, 99 RealWaste, 40-42 "
-            "MMoRWaD), OOF error count, and top confusion destination."
+            "Added fold-wise Min Rec. to Table VII and promoted weakest-class recall, F1, fold "
+            "support (27-28 TrashNet, 99 RealWaste, 40-42 MMoRWaD), and top confusion route into "
+            "streamlined 6-column Table VIII (full 20-class stats in Table S4)."
         ),
         "paper_loc": "Sec. IV-B, Tables VII, VIII, S4",
-        "repo_ref": "results/summary/class_metrics_eva02_base_448.json",
     },
     "55": {
-        "theme": "Matched Baselines & Configuration Profiling",
-        "status": "Partially Addressed (Explicitly Scoped)",
+        "sec_comp": "Sec. IV-A/D — Matched Baselines & Profiling",
+        "status": "Explicitly Scoped",
         "summary": (
-            "Trained a compact CNN (MobileNetV4@256), modernized CNN (ConvNeXt V2@224/384), "
-            "conventional ViT (ViT-B/16@224), DINOv3@256, SigLIP 2 (256/384/512), and EVA-02 "
-            "(224/448) on identical audited folds (Table VII) and profiled architecture-, "
-            "resolution-, and transform-matched instances on RTX 3060 (Table X, Fig. 10). "
-            "Scoped boundary: profiler used 6-class heads rather than timing saved 5-/9-class "
-            "checkpoints separately (noted in Sec. III-D4 and Sec. V-D)."
+            "Trained compact CNN (MobileNetV4), modernized CNN (ConvNeXt V2), conventional ViT "
+            "(ViT-B/16), DINOv3, SigLIP 2, and EVA-02 on identical audited folds (Table VII) and "
+            "profiled matching architectures/resolutions/transforms on RTX 3060 (Table X, Fig. 13). "
+            "Scoped boundary: profiler used 6-class heads rather than timing saved 5-/9-class checkpoints."
         ),
-        "paper_loc": "Sec. III-D4, IV-A/D, V-D, Tables VII, X, Fig. 10",
-        "repo_ref": "results/profiles/local_rtx3060_profile.json",
+        "paper_loc": "Sec. III-F, IV-A/D, V-D, Tables VII, X, Fig. 13",
     },
     "56": {
-        "theme": "Training Curve & Checkpoint Rule Interpretation",
+        "sec_comp": "Sec. III-C — Training & Checkpoint Rule",
         "status": "Fully Addressed",
         "summary": (
-            "Replaced the preliminary two-stage schedule with uniform 20-epoch immediate full "
-            "fine-tuning (global epoch index 1..20), documented deterministic Val Macro-F1 / "
-            "Val Loss / earliest-epoch selection (Algorithm 1, Table S2), and updated "
-            "interpretation strictly to immediate fine-tuning trajectories (Sec. III-C3)."
+            "Replaced the earlier 2-stage setup with uniform 20-epoch immediate full fine-tuning "
+            "(global epoch 1-20), documented deterministic Val Macro-F1 / Val Loss / earliest-epoch "
+            "selection (Algorithm 1, Table S2), and updated curve interpretations accordingly."
         ),
-        "paper_loc": "Sec. III-C3, Alg. 1, Table S2",
-        "repo_ref": "scripts/paper/build_assets.py",
+        "paper_loc": "Sec. III-C, Alg. 1, Table S2",
     },
     "57": {
-        "theme": "Metrics, Traceable Errors & Calibration",
+        "sec_comp": "Sec. IV-B — Metrics, Qualitative & Calibration",
         "status": "Fully Addressed",
         "summary": (
-            "Streamlined Main Tables VII-VIII around Accuracy, Macro-F1, and Worst-Class Recall "
-            "and moved redundant Cohen's kappa and MCC to Table S3; traced all qualitative error "
-            "figures (Fig. 7, Fig. S4) to saved OOF test_predictions.csv with exact fold & "
-            "sample IDs (covering Trash->Plastic/Metal/Paper); added pooled OOF reliability "
-            "diagrams and selective risk-coverage curves (Fig. 8, Table S3)."
+            "Focused Tables VII-VIII on Accuracy, Macro-F1, and Min Recall (kappa/MCC moved to "
+            "Table S3), built a 3x4 traceable qualitative panel from saved OOF predictions with "
+            "fold & sample IDs (Fig. 10, Fig. S4), and added pooled reliability + AURC curves (Fig. 11)."
         ),
-        "paper_loc": "Sec. IV-B, Figs. 7-8, S4, Table S3",
-        "repo_ref": "results/summary/calibration_risk_summary.json",
+        "paper_loc": "Sec. IV-B, Figs. 10-11, S4, Table S3",
     },
     "58": {
-        "theme": "Paired Fold-Difference Plot",
+        "sec_comp": "Sec. IV-A — Paired Fold Differences (Fig. 8)",
         "status": "Fully Addressed",
         "summary": (
-            "Replaced the independent per-dataset fold chart with Fig. 5 plotting paired fold-by-fold "
-            "macro-F1 differences relative to ViT-B/16@224 on identical group-disjoint test "
-            "folds, retaining individual fold dots and labeling mean +- sample SD across partitions."
+            "Built Fig. 8 plotting paired fold-by-fold macro-F1 differences vs. ViT-B/16@224 on "
+            "identical test folds, retaining all 5 individual fold markers and labeling 5-fold "
+            "mean +- sample SD (complete fold scores in Table S1)."
         ),
-        "paper_loc": "Sec. IV-A2, Fig. 5, Table S1",
-        "repo_ref": "scripts/paper/build_assets.py",
+        "paper_loc": "Sec. IV-A, Fig. 8, Table S1",
     },
     "62": {
-        "theme": "Uniform Training/Val Loss & Curve Readability",
+        "sec_comp": "Sec. III-C & Supp. — Loss & Curve Readability",
         "status": "Fully Addressed",
         "summary": (
-            "Re-logged deterministic evaluation-mode training loss (train_eval_loss) and "
-            "validation loss under identical unsmoothed cross-entropy (epsilon=0, Eq. 4) on "
-            "all runs, enlarged labels, retained the 2-epoch warmup marker, and explained +-1 "
-            "sample SD bands cleanly in Figs. S1-S2 captions."
+            "Logged deterministic evaluation-mode training and validation cross-entropy losses "
+            "under uniform unsmoothed CE (epsilon=0, Eq. 4), retained the 2-epoch warmup marker, "
+            "and clearly labeled +-1 sample SD bands across Figs. S1-S2."
         ),
-        "paper_loc": "Sec. III-C3, Figs. S1, S2",
-        "repo_ref": "results/metrics/*",
+        "paper_loc": "Sec. III-C, Figs. S1, S2",
     },
     "65": {
-        "theme": "Matched Frozen-Head vs. Staged Schedule Ablation",
-        "status": "Partially Addressed (Explicitly Scoped)",
+        "sec_comp": "Sec. III-C & V-D — Schedule Ablation",
+        "status": "Explicitly Scoped",
         "summary": (
-            "Scrapped the earlier ad-hoc staged schedule and standardized all 150 primary runs "
-            "on uniform 20-epoch immediate full fine-tuning (Table S7 contrasts historical vs. "
-            "revised EVA-02 protocols). Budget-matched frozen-head linear probing and staged "
-            "warmup arms on the identical group-CV folds remain unexecuted and are explicitly "
-            "acknowledged in Sec. III-C3 and Sec. V-D without overclaiming."
+            "Replaced the ad-hoc staged schedule with uniform 20-epoch immediate fine-tuning "
+            "(Table S7 contrasts earlier vs. revised protocols). Budget-matched frozen-head and "
+            "staged warm-up arms on the group-CV splits remain open and are scoped in Sec. V-D."
         ),
-        "paper_loc": "Sec. III-C3, Sec. V-D, Table S7",
-        "repo_ref": "Paper/SUPERVISOR_CHECKLIST.md",
+        "paper_loc": "Sec. III-C, Sec. V-D, Table S7",
     },
     "66": {
-        "theme": "Zero-Shot Cross-Dataset Generalization",
+        "sec_comp": "Sec. IV-C — Zero-Shot Cross-Dataset Transfer",
         "status": "Fully Addressed",
         "summary": (
-            "Added a complete 36-pair zero-shot cross-dataset evaluation across Fold-0 group-CV "
-            "checkpoints of 6 representative models across all 6 directed dataset pairs (TrashNet "
-            "<-> RealWaste 5 shared classes; MMoRWaD pairs 4 merged canonical classes), reporting "
-            "both masked and unmasked macro-F1, delta vs. in-domain baseline, and per-class recalls."
+            "Executed 36 directed zero-shot transfers across Fold-0 checkpoints of 6 models "
+            "over all 6 dataset pairs (5 shared TrashNet<->RealWaste classes; 4 canonical classes "
+            "for MMoRWaD), reporting masked/unmasked macro-F1 and per-class recalls."
         ),
-        "paper_loc": "Sec. III-D3, IV-C, Table IX, S8, Fig. 9",
-        "repo_ref": "results/cross_dataset/*",
+        "paper_loc": "Sec. III-E, IV-C, Table IX, S8, Fig. 12",
     },
     "70": {
-        "theme": "Stacked Confusion Matrices & Ranked Error Routes",
+        "sec_comp": "Sec. IV-B — Confusion Matrices & Routes",
         "status": "Fully Addressed",
         "summary": (
-            "Replaced horizontally squeezed confusion plots with vertically stacked matrices for "
-            "each dataset's leader (Fig. 6) and EVA-02@448 reference (Fig. S3) displaying exact "
-            "true-class support counts, plus Table S5 ranking the top-5 directed off-diagonal "
-            "confusion routes with error counts and support denominators."
+            "Built crisply aligned vertically stacked confusion matrices with class supports and "
+            "grid borders (Fig. 9 for leaders, Fig. S3 for EVA-02@448) plus Table S5 ranking "
+            "top-5 directed off-diagonal error routes with denominators."
         ),
-        "paper_loc": "Sec. IV-B, Fig. 6, Fig. S3, Tables S4-S5",
-        "repo_ref": "results/summary/confusion_summary.json",
+        "paper_loc": "Sec. IV-B, Fig. 9, Fig. S3, Table S5",
     },
     "78": {
-        "theme": "Hypothesis Framing & Two-Annotator Error Review",
+        "sec_comp": "Sec. IV-B & V-C — Human Error Audit",
         "status": "Fully Addressed",
         "summary": (
-            "Framed environmental/clutter/acquisition accounts strictly as hypotheses in Sec. V "
-            "and conducted a deterministic 60-image blinded two-annotator error audit (top-10 "
-            "highest-confidence + 10 top-route errors per dataset) categorizing label issues, "
-            "mixed materials, visual ambiguity, and clear errors (exact agreement 43.3%, Cohen's "
-            "kappa = 0.19; Sec. IV-B, Sec. V-C)."
+            "Framed domain explanations strictly as hypotheses and conducted a blinded 2-annotator "
+            "audit of 60 high-confidence/frequent EVA-02@448 errors (43.3% agreement, kappa=0.19) "
+            "separating label issues, mixed materials, visual ambiguity, and clear errors."
         ),
-        "paper_loc": "Sec. III-D2, IV-B, V-B-C",
-        "repo_ref": "results/summary/annotator_agreement.json, docs/error_review_annotation_guide.md",
+        "paper_loc": "Sec. III-G, IV-B, V-B-C",
     },
     "80": {
-        "theme": "Traceable High-Resolution Qualitative Panel",
+        "sec_comp": "Sec. IV-B — Traceable Image Grid (Fig. 10)",
         "status": "Fully Addressed",
         "summary": (
-            "Rebuilt Fig. 7 (and Fig. S4) directly from original source images and saved OOF "
-            "EVA-02@448 predictions with vector text labels, 4-sided red/green borders, "
-            "[ERROR]/[CORRECT] status tags, confidence scores, fold IDs, sample IDs, and "
-            "deterministic highest-confidence selection rules."
+            "Expanded Fig. 10 into a crisp 3x4 vector-labeled panel (6 high-confidence errors "
+            "paired with 6 matched same-fold correct controls) showing confidence, fold ID, sample "
+            "ID, and 4-sided red/green borders directly from saved OOF predictions."
         ),
-        "paper_loc": "Sec. IV-B, Fig. 7, Fig. S4",
-        "repo_ref": "scripts/paper/build_assets.py",
+        "paper_loc": "Sec. IV-B, Fig. 10, Fig. S4",
     },
     "82": {
-        "theme": "Pareto Frontier, Audit & Ablation Exhibits",
+        "sec_comp": "Sec. IV-D/E — Pareto & Sensitivity Exhibits",
         "status": "Fully Addressed",
         "summary": (
-            "Created Fig. 10 plotting 5-fold mean macro-F1 against measured RTX 3060 single-image "
-            "median latency with dataset-wise Pareto frontiers across all 10 configurations, "
-            "alongside duplicate-audit Tables III-IV and paired sensitivity Tables XI and S6 "
-            "(plus resolution-scaling Fig. 11)."
+            "Added Pareto-focused Fig. 13 (macro-F1 vs. RTX 3060 median latency highlighting "
+            "frontier configs only), 3-panel zero-dash Table XI (leakage, 3-seed variance, "
+            "resolution upgrades), and 2x3 Macro-F1 & Min-Recall resolution figure (Fig. 14)."
         ),
-        "paper_loc": "Sec. IV-D-E, Tables III-IV, XI, S6, Figs. 10-11",
-        "repo_ref": "scripts/paper/build_assets.py",
+        "paper_loc": "Sec. IV-D-E, Table XI, S6, Figs. 13-14",
     },
     "89": {
-        "theme": "Scoped Conclusions & Archival Reproducibility",
+        "sec_comp": "Sec. VI — Conclusions & Reproducibility",
         "status": "Fully Addressed",
         "summary": (
-            "Narrowed Section VI Conclusions strictly to audited datasets, evaluated hardware, and "
-            "verified findings (highlighting dataset-dependent leaders, residual-class recall "
-            "limits, leakage inflation, RVM resolution scaling, and preprocessing latency effects); "
-            "expanded Data Availability with repository URL, split manifests, configurations, "
-            "OOF predictions, profiling JSONs, and generator script references."
+            "Scoped Section VI strictly to audited datasets, group-CV protocols, and measured "
+            "hardware; expanded Data Availability with the public GitHub URL, split manifests, "
+            "timm revisions, OOF predictions, profiling records, and generator scripts."
         ),
         "paper_loc": "Sec. VI, Data Availability",
-        "repo_ref": "https://github.com/UmerDanka/WasteSense",
     },
 }
 
 
 def estimate_row_height(texts: list[str], col_widths: list[float], min_height: float = 28.0) -> float:
-    """Compute comfortable Excel row height in points for wrapped multi-column rows."""
     max_lines = 1
     for txt, width in zip(texts, col_widths):
         if not txt:
@@ -418,7 +349,6 @@ def estimate_row_height(texts: list[str], col_widths: list[float], min_height: f
 
 
 def apply_thin_borders(ws: Any, min_row: int, max_row: int, max_col: int) -> None:
-    """Apply consistent thin slate grid borders across a cell range."""
     side = Side(style="thin", color=BORDER_HEX)
     border = Border(left=side, right=side, top=side, bottom=side)
     for row in ws.iter_rows(min_row=min_row, max_row=max_row, min_col=1, max_col=max_col):
@@ -427,7 +357,6 @@ def apply_thin_borders(ws: Any, min_row: int, max_row: int, max_col: int) -> Non
 
 
 def build_workbook() -> Path:
-    """Extract all 26 review comments and export the formatted Excel response matrix."""
     comments = extract_docx_comments(DOCX_PATH)
     extracted_ids = [c["id"] for c in comments]
     missing_ids = set(extracted_ids) ^ set(RESOLUTIONS.keys())
@@ -436,49 +365,43 @@ def build_workbook() -> Path:
 
     wb = Workbook()
 
-    # Sheet 1: Overview
+    # Sheet 1: Concise Overview
     ws_over = wb.active
     ws_over.title = "Overview"
     ws_over.views.sheetView[0].showGridLines = True
 
     ws_over["A1"] = "WasteSense — Supervisor Review Response Matrix"
-    ws_over["A1"].font = Font(name="Calibri", size=16, bold=True, color=WHITE)
+    ws_over["A1"].font = Font(name="Calibri", size=15, bold=True, color=WHITE)
     ws_over["A1"].fill = PatternFill("solid", fgColor=NAVY)
     ws_over["A1"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
-    ws_over.merge_cells("A1:D1")
-    ws_over.row_dimensions[1].height = 34
+    ws_over.merge_cells("A1:E1")
+    ws_over.row_dimensions[1].height = 32
 
-    ws_over["A2"] = (
-        f"Source review: Paper/Supervisor Review.docx (Prof Noor Zaman Jhanjhi) | "
-        f"Manuscript compiled & verified: {date.today().isoformat()} (39 pages, 0 LaTeX errors)"
-    )
+    ws_over["A2"] = f"Source: Paper/Supervisor Review.docx  |  Updated: {date.today().isoformat()}"
     ws_over["A2"].font = Font(name="Calibri", size=10, italic=True, color=SLATE)
     ws_over["A2"].fill = PatternFill("solid", fgColor=SUBHEADER_BG)
     ws_over["A2"].alignment = Alignment(horizontal="left", vertical="center", indent=1)
-    ws_over.merge_cells("A2:D2")
-    ws_over.row_dimensions[2].height = 22
+    ws_over.merge_cells("A2:E2")
+    ws_over.row_dimensions[2].height = 20
 
     n_total = len(comments)
     n_full = sum(1 for c in comments if RESOLUTIONS[c["id"]]["status"] == "Fully Addressed")
     n_partial = n_total - n_full
 
-    summary_rows = [
-        ("Summary Metric", "Count / Value", "Notes", "Reference"),
-        ("Total Supervisor Comments", n_total, "All 26 Word margin comments extracted directly from Supervisor Review.docx", "Supervisor_Comments sheet"),
-        ("Fully Addressed Comments", n_full, "Complete methodological, analytical, visual, or textual resolution in revised PDF", "Tables I-XI, S1-S8; Figs. 1-11, S1-S4"),
-        ("Partially Addressed (Explicitly Scoped)", n_partial, "#65 (frozen/staged schedule ablation) & #55 (timing saved 5-/9-class checkpoints beyond 6-class profiler)", "Sec. III-C3, III-D4, V-D; SUPERVISOR_CHECKLIST.md"),
-        ("Experimental Runs Completed", "181 Google Colab L4 runs", "150 primary group-CV (10 configs x 3 datasets x 5 folds) + 25 random-split + 6 Fold-0 seed runs", "Table VII, Table XI, Tables S1-S7"),
-        ("Zero-Shot Cross-Dataset Pairs", "36 directed evaluations", "6 models x 6 directed dataset transfers using Fold-0 group-CV checkpoints", "Sec. IV-C, Table IX, Table S8, Fig. 9"),
-        ("Human Blinded Error Audit", "60 cases x 2 annotators", "43.3% exact agreement (26/60), Cohen's kappa = 0.19 (EVA-02@448 top errors)", "Sec. III-D2, IV-B, V-C"),
-        ("Hardware Profiling Scope", "RTX 3060 Laptop BF16", "10 configs: Prep, H2D, Forward, Readback medians, Mean, Median, p95, p99, Batch-32 throughput, Peak VRAM", "Sec. III-D4, IV-D, Table X, Fig. 10"),
+    kpi_rows = [
+        ("Review Metric", "Value", "Summary"),
+        ("Total Supervisor Comments", n_total, "All Word margin comments extracted from Supervisor Review.docx"),
+        ("Fully Addressed", n_full, "Complete methodological, analytical, visual, or textual resolution"),
+        ("Explicitly Scoped", n_partial, "Open sub-items #55 (5-/9-class checkpoint timing) & #65 (frozen/staged ablation)"),
+        ("Revised Study Scope", "10 configs / 6 families", "10,576 audited images, 3 datasets, 5-fold group CV + 36 zero-shot pairs"),
     ]
-
-    for idx, row_vals in enumerate(summary_rows, start=4):
-        for col_i, val in enumerate(row_vals, start=1):
+    for idx, (m, v, s) in enumerate(kpi_rows, start=4):
+        ws_over.merge_cells(start_row=idx, start_column=3, end_row=idx, end_column=5)
+        for col_i, val in [(1, m), (2, v), (3, s)]:
             cell = ws_over.cell(row=idx, column=col_i, value=val)
             cell.alignment = Alignment(vertical="center", wrap_text=True, horizontal="center" if col_i == 2 and idx > 4 else "left")
             if idx == 4:
-                cell.font = Font(name="Calibri", size=11, bold=True, color=WHITE)
+                cell.font = Font(name="Calibri", size=10.5, bold=True, color=WHITE)
                 cell.fill = PatternFill("solid", fgColor=NAVY)
             else:
                 cell.font = Font(name="Calibri", size=10.5, bold=(col_i == 1), color="0F172A")
@@ -490,18 +413,19 @@ def build_workbook() -> Path:
                 elif col_i == 2 and idx == 7:
                     cell.fill = PatternFill("solid", fgColor=AMBER_BG)
                     cell.font = Font(name="Calibri", size=10.5, bold=True, color=AMBER_FG)
-        ws_over.row_dimensions[idx].height = 24 if idx == 4 else 30
+        if idx == 4:
+            for c_extra in (4, 5):
+                ws_over.cell(row=idx, column=c_extra).fill = PatternFill("solid", fgColor=NAVY)
+        ws_over.row_dimensions[idx].height = 24 if idx == 4 else 25
 
-    apply_thin_borders(ws_over, 4, 4 + len(summary_rows) - 1, 4)
-    for col_i, w in enumerate([34, 24, 62, 34], start=1):
-        ws_over.column_dimensions[get_column_letter(col_i)].width = w
+    apply_thin_borders(ws_over, 4, 8, 5)
 
-    # Theme breakdown table below overview summary
-    theme_start = 14
+    # Area breakdown table
+    theme_start = 10
     ws_over.cell(row=theme_start, column=1, value="Coverage by Manuscript Area").font = Font(
-        name="Calibri", size=12, bold=True, color=NAVY
+        name="Calibri", size=11.5, bold=True, color=NAVY
     )
-    ws_over.row_dimensions[theme_start].height = 24
+    ws_over.row_dimensions[theme_start].height = 22
 
     headers_theme = ["Manuscript Area", "Comment IDs", "Total", "Fully Addressed", "Explicitly Scoped"]
     area_groups = [
@@ -511,7 +435,6 @@ def build_workbook() -> Path:
         ("Results, Errors, Transfer & Cost", ["50", "53", "55", "57", "58", "66", "70", "80", "82"]),
         ("Discussion & Conclusions", ["78", "89"]),
     ]
-
     for col_i, h in enumerate(headers_theme, start=1):
         c = ws_over.cell(row=theme_start + 1, column=col_i, value=h)
         c.font = Font(name="Calibri", size=10.5, bold=True, color=WHITE)
@@ -523,8 +446,7 @@ def build_workbook() -> Path:
         r = theme_start + offset
         full_c = sum(1 for i in ids if RESOLUTIONS[i]["status"] == "Fully Addressed")
         part_c = len(ids) - full_c
-        vals = [area_name, ", ".join(f"#{i}" for i in ids), len(ids), full_c, part_c]
-        for col_i, v in enumerate(vals, start=1):
+        for col_i, v in enumerate([area_name, ", ".join(f"#{i}" for i in ids), len(ids), full_c, part_c], start=1):
             c = ws_over.cell(row=r, column=col_i, value=v)
             c.font = Font(name="Calibri", size=10.5, color="0F172A", bold=(col_i == 1))
             c.alignment = Alignment(horizontal="center" if col_i >= 3 else "left", vertical="center")
@@ -532,31 +454,30 @@ def build_workbook() -> Path:
                 c.fill = PatternFill("solid", fgColor=ZEBRA_BG)
         ws_over.row_dimensions[r].height = 22
     apply_thin_borders(ws_over, theme_start + 1, theme_start + 1 + len(area_groups), 5)
-    ws_over.column_dimensions["E"].width = 20
 
-    # Sheet 2: Detailed 26 Supervisor Comments
+    for col_i, w in enumerate([34, 28, 16, 18, 22], start=1):
+        ws_over.column_dimensions[get_column_letter(col_i)].width = w
+
+    # Sheet 2: Streamlined 6-Column Supervisor Comments Table
     ws = wb.create_sheet(title="Supervisor_Comments")
     ws.views.sheetView[0].showGridLines = True
     ws.freeze_panes = "A2"
 
     col_headers = [
         "Comment ID",
-        "Reviewer",
-        "Theme",
-        "Original Paper Anchor",
+        "Section & Component",
         "Original Supervisor Comment",
         "Status",
-        "How We Handled It in Revised Study & Manuscript",
+        "How Addressed",
         "Revised Paper Location",
-        "Supporting Repo Artifacts",
     ]
-    col_widths = [12, 22, 26, 26, 56, 24, 62, 26, 30]
+    col_widths = [11, 28, 54, 19, 56, 26]
 
     for col_i, (h, w) in enumerate(zip(col_headers, col_widths), start=1):
         c = ws.cell(row=1, column=col_i, value=h)
         c.font = Font(name="Calibri", size=11, bold=True, color=WHITE)
         c.fill = PatternFill("solid", fgColor=NAVY)
-        c.alignment = Alignment(horizontal="center" if col_i in (1, 6) else "left", vertical="center", wrap_text=True)
+        c.alignment = Alignment(horizontal="center" if col_i in (1, 4) else "left", vertical="center", wrap_text=True)
         ws.column_dimensions[get_column_letter(col_i)].width = w
     ws.row_dimensions[1].height = 28
 
@@ -565,41 +486,32 @@ def build_workbook() -> Path:
         meta = RESOLUTIONS[cid]
         row_values = [
             f"#{cid}",
-            rec["author"],
-            meta["theme"],
-            rec["anchor"],
+            meta["sec_comp"],
             rec["comment"],
             meta["status"],
             meta["summary"],
             meta["paper_loc"],
-            meta["repo_ref"],
         ]
         is_full = meta["status"] == "Fully Addressed"
         for col_i, val in enumerate(row_values, start=1):
             c = ws.cell(row=row_idx, column=col_i, value=val)
             c.alignment = Alignment(
-                horizontal="center" if col_i in (1, 6) else "left",
+                horizontal="center" if col_i in (1, 4) else "left",
                 vertical="top",
                 wrap_text=True,
             )
-            if col_i == 6:
+            if col_i == 4:
                 c.fill = PatternFill("solid", fgColor=GREEN_BG if is_full else AMBER_BG)
                 c.font = Font(name="Calibri", size=10, bold=True, color=GREEN_FG if is_full else AMBER_FG)
             else:
                 if row_idx % 2 == 1:
                     c.fill = PatternFill("solid", fgColor=ZEBRA_BG)
-                c.font = Font(
-                    name="Calibri",
-                    size=10,
-                    bold=(col_i in (1, 3)),
-                    color="0F172A",
-                )
-        ws.row_dimensions[row_idx].height = estimate_row_height(row_values, col_widths, min_height=34.0)
+                c.font = Font(name="Calibri", size=10, bold=(col_i in (1, 2)), color="0F172A")
+        ws.row_dimensions[row_idx].height = estimate_row_height(row_values, col_widths, min_height=32.0)
 
     apply_thin_borders(ws, 1, len(comments) + 1, len(col_headers))
-    ws.auto_filter.ref = f"A1:I{len(comments) + 1}"
+    ws.auto_filter.ref = f"A1:F{len(comments) + 1}"
 
-    # Configure clean landscape print layout
     for sheet in (ws_over, ws):
         sheet.page_setup.orientation = sheet.ORIENTATION_LANDSCAPE
         sheet.page_setup.paperSize = sheet.PAPERSIZE_A4
