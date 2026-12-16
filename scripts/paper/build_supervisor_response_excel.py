@@ -74,9 +74,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "status": "Fully Addressed",
         "summary": (
             "Adopted 'WasteSense: Benchmarking Pretrained Vision Backbones for Waste Image "
-            "Classification Across Three Datasets'. What we did differently & why: Used 'Pretrained "
-            "Vision Backbones' instead of 'a Pretrained Vision Transformer' because we expanded from "
-            "one ViT to ten configs across six CNN and Transformer families."
+            "Classification Across Three Datasets'. Difference & why: Changed 'a Pretrained "
+            "Vision Transformer' to 'Pretrained Vision Backbones' because the revised study tests "
+            "10 configs across 6 model families."
         ),
         "paper_loc": "Title page",
     },
@@ -84,9 +84,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Abstract — Uncertainty & Framing",
         "status": "Fully Addressed",
         "summary": (
-            "Added sorting stakes, stated clearly that errors are mean +- sample SD across 5 group "
-            "splits with fixed seed 42, kept weak Trash/Composite recall prominent (16/137 missed "
-            "Trash on EVA-02@448), and separated RTX 3060 timings from external EVA-CLIP accuracy."
+            "Added sorting risks, defined 5-fold mean +- SD with seed 42 fixed, highlighted Trash "
+            "misses (16/137 on EVA-02@448), and kept RTX 3060 speeds separate from external EVA-CLIP "
+            "scores."
         ),
         "paper_loc": "Abstract",
     },
@@ -94,9 +94,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. I — Routing, System Diagram & RQs",
         "status": "Fully Addressed",
         "summary": (
-            "Explained asymmetric contamination vs. lost-recovery sorting risk, added a simple "
-            "optical sorting schematic (Fig. 1), trimmed intro citations, stated our exact "
-            "4-part contribution, and closed Section I with five clear research questions (RQ1-RQ5)."
+            "Explained sorting contamination risk, added a simple optical sorter diagram (Fig. 1), "
+            "cut extra intro citations, listed our 4 contributions, and ended Section I with 5 "
+            "research questions (RQ1-RQ5)."
         ),
         "paper_loc": "Sec. I, Fig. 1",
     },
@@ -104,8 +104,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. I — Paper Organisation",
         "status": "Fully Addressed",
         "summary": (
-            "Added a concise 'Paper organisation' paragraph at the end of Section I outlining "
-            "Sections II through VI."
+            "Added a short 'Paper organisation' paragraph at the end of Section I summarizing "
+            "Sections II-VI."
         ),
         "paper_loc": "Sec. I (end)",
     },
@@ -113,9 +113,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. II — Literature Gap",
         "status": "Fully Addressed",
         "summary": (
-            "Framed our exact research gap directly against Qohhar et al. [5] (duplicate audit), "
-            "Alsadhan [31] / Alkilinc et al. [3] (variance separation), and Funk et al. [4], [37] "
-            "(compact fine-tuned ViTs vs. 8B/18B EVA-CLIP under matched latency)."
+            "Defined our exact gap against Qohhar et al. [5] (duplicate audit), Alsadhan [31] / "
+            "Alkilinc et al. [3] (variance split), and Funk et al. [4], [37] (compact ViTs vs. "
+            "billion-scale EVA-CLIP)."
         ),
         "paper_loc": "Sec. II-A to II-C",
     },
@@ -123,10 +123,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. II-C — Dataset Table (Table I)",
         "status": "Fully Addressed",
         "summary": (
-            "Added dataset sources/versions, capture settings, raw vs. audited totals (10,579 -> "
-            "10,576), fold sizes, and smallest-class counts. What we did differently & why: Replaced "
-            "Household Garbage with MMoRWaD (721 physical item IDs) so we could validate duplicate-"
-            "grouping rules against real ground-truth object IDs."
+            "Added dataset sources, image counts before/after deduplication (10,579 -> 10,576), fold "
+            "sizes, and smallest-class counts. Difference & why: Replaced Household Garbage with "
+            "MMoRWaD because MMoRWaD includes 721 physical object IDs to test duplicate grouping."
         ),
         "paper_loc": "Sec. II-C, Table I",
     },
@@ -134,8 +133,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. II-C — Sample Montage (Fig. 2)",
         "status": "Fully Addressed",
         "summary": (
-            "Built a tight 3x5 domain montage (studio, landfill, RVM chamber) with larger class "
-            "labels and JPEG compression, cutting total PDF size to ~3.1 MB."
+            "Created a clean 3x5 gallery (studio, landfill, RVM chamber) with bigger class labels "
+            "and JPEG compression, keeping total PDF size at ~3.1 MB."
         ),
         "paper_loc": "Sec. II-C, Fig. 2",
     },
@@ -143,9 +142,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. II-C — Literature Table (Table II)",
         "status": "Fully Addressed",
         "summary": (
-            "Rebuilt Table II around methodology (Model & Adaptation, Datasets & Split Design, "
-            "Duplicate Handling, Evaluated Timing) instead of mixed accuracies, marking missing "
-            "details as 'Unreported'."
+            "Rebuilt Table II around Model & Adaptation, Datasets & Split Design, Duplicate Handling, "
+            "and Evaluated Timing, marking missing items as 'Unreported'."
         ),
         "paper_loc": "Sec. II-C, Table II",
     },
@@ -153,10 +151,10 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. III — Methods & Protocols",
         "status": "Fully Addressed",
         "summary": (
-            "Implemented full image integrity auditing and group CV (Tables III-IV), 3-seed vs. "
-            "5-fold variance tests (Table XI), exact transform order (Sec. III-C), timm commit SHAs "
-            "and uniform unsmoothed CE loss (Table V, Eq. 4), and per-stage RTX 3060 latency (Table X). "
-            "Pragmatic boundaries (#55, #65) are documented in Sec. V-D."
+            "Completed full duplicate/item-ID audit (Tables III-IV), 3-seed vs. 5-fold variance "
+            "check (Table XI), exact transform order (Sec. III-C), timm commit SHAs and uniform "
+            "CE loss (Table V, Eq. 4), and per-stage RTX 3060 timings (Table X). Omitted sub-items "
+            "(#55, #65) are explained in Sec. V-D."
         ),
         "paper_loc": "Sec. III-A to III-G, Tables III-V, X-XI",
     },
@@ -164,9 +162,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. III-B — Duplicate & Item-ID Audit",
         "status": "Fully Addressed",
         "summary": (
-            "Resolved 3 TrashNet exact-copy label conflicts, manually reviewed 124 pairs, grouped "
-            "TrashNet/RealWaste via SSCD>=0.60 & DINOv2>=0.84, validated MMoRWaD's 721 item IDs "
-            "(0.00% leak), and noted unverified TrashNet/RealWaste limits in Sec. V-B."
+            "Resolved 3 TrashNet exact duplicates, reviewed 124 image pairs by hand, grouped "
+            "TrashNet/RealWaste via SSCD>=0.60 & DINOv2>=0.84, grouped MMoRWaD by its 721 item IDs "
+            "(0% overlap), and noted unverified limits in Sec. V-B."
         ),
         "paper_loc": "Sec. III-B, Tables III-IV, Figs. 4, 6",
     },
@@ -175,8 +173,7 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "status": "Fully Addressed",
         "summary": (
             "Moved split counts to Table I and placed Fig. 5 right after the audit to show actual "
-            "post-audit class counts (2,524 TrashNet from 2,527 raw; 4,752 RealWaste; 3,300 MMoRWaD) "
-            "with weak residual classes highlighted."
+            "post-audit class sizes with weak residual classes highlighted."
         ),
         "paper_loc": "Sec. III-B, Fig. 5, Table I",
     },
@@ -184,9 +181,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. III — Clean Vector Diagrams",
         "status": "Fully Addressed",
         "summary": (
-            "Replaced dense text boxes with crisp vector figures (PDF + SVG): 5-stage workflow "
-            "(Fig. 3), dual-embedding audit graph (Fig. 4), object-disjoint group CV (Fig. 6), and "
-            "CNN vs. ViT structures (Fig. 7)."
+            "Replaced dense text diagrams with clean vector figures (PDF + SVG): 5-step workflow "
+            "(Fig. 3), audit graph (Fig. 4), group CV (Fig. 6), and CNN vs. ViT diagrams (Fig. 7)."
         ),
         "paper_loc": "Sec. III, Figs. 3, 4, 6, 7",
     },
@@ -194,9 +190,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. IV-A — Separate Published vs. Controlled Tables",
         "status": "Fully Addressed",
         "summary": (
-            "Separated historical published accuracies (Table VI, split protocols clarified) from our "
-            "controlled 10-model benchmark (Table VII) and matched RTX 3060 timings (Table X). As "
-            "noted in #12, MMoRWaD replaced Household Garbage."
+            "Separated prior papers (Table VI, split protocols clarified) from our controlled "
+            "10-model benchmark (Table VII) and RTX 3060 timings (Table X). MMoRWaD replaced "
+            "Household Garbage as noted in #12."
         ),
         "paper_loc": "Sec. IV-A, Tables VI, VII, X, S7",
     },
@@ -205,8 +201,7 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "status": "Fully Addressed",
         "summary": (
             "Added fold-wise Min Recall to Table VII and promoted weakest-class recall, F1, fold "
-            "support (27-28 TrashNet, 99 RealWaste, 40-42 MMoRWaD), and top confusion route into "
-            "concise 6-column Table VIII."
+            "counts (27-28 TrashNet, 99 RealWaste, 40-42 MMoRWaD), and top errors into Table VIII."
         ),
         "paper_loc": "Sec. IV-B, Tables VII, VIII, S4",
     },
@@ -214,13 +209,11 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. IV-A/D — Matched Baselines & Profiling",
         "status": "Explicitly Scoped",
         "summary": (
-            "Done: Trained 10 matched models (compact CNN, modernized CNN, ViT, DINOv3, SigLIP 2, "
-            "EVA-02) on identical audited folds (Table VII) and profiled matching architectures, "
-            "resolutions, and transforms on RTX 3060 (Table X, Figs. 13-14). What we did differently "
-            "& why: Used a uniform 6-class linear head during profiling instead of separately timing "
-            "saved 5-class (MMoRWaD) and 9-class (RealWaste) checkpoints, because changing 5-9 output "
-            "logits changes GPU runtime by <0.01 ms while keeping timing uniform; conveyor hardware "
-            "was also unavailable. Stated clearly in Sec. III-F & V-D."
+            "Done: Trained 10 matched CNN and ViT models on the same audited splits (Table VII), "
+            "kept literature results separate (Table VI), and timed all 10 architectures on RTX 3060 "
+            "(Table X). Difference & why: Timed fresh 6-class model copies instead of loading each "
+            "saved 5-class/9-class checkpoint file (only the final layer size differs, so latency is "
+            "identical), and no physical conveyor hardware was available (noted in Sec. III-F & V-D)."
         ),
         "paper_loc": "Sec. III-F, IV-A/D, V-D, Tables VII, X",
     },
@@ -228,9 +221,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. III-C — Training Schedule & Selection",
         "status": "Fully Addressed",
         "summary": (
-            "Replaced the old 2-stage setup with standard 20-epoch immediate full fine-tuning (global "
-            "epochs 1-20), documented deterministic Val Macro-F1 / Val Loss selection (Alg. 1, "
-            "Table S2), and contrasted old vs. revised protocols in Table S7."
+            "Replaced the old 2-stage training with standard 20-epoch full fine-tuning (epochs 1-20), "
+            "defined exact Val Macro-F1 / Val Loss tie-breaking (Alg. 1, Table S2), and compared old "
+            "vs. revised runs in Table S7."
         ),
         "paper_loc": "Sec. III-C, Alg. 1, Tables S2, S7",
     },
@@ -238,9 +231,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. IV-B — Metrics, Traceable Audit & Calibration",
         "status": "Fully Addressed",
         "summary": (
-            "Moved kappa/MCC to Table S3, built a 3x4 traceable OOF prediction grid with fold/sample "
-            "IDs covering primary and secondary error routes (Fig. 10), and added pooled reliability "
-            "and AURC risk-coverage curves (Fig. 11)."
+            "Moved kappa/MCC to Table S3, built Fig. 10 from saved OOF predictions with fold/sample "
+            "IDs, and added pooled reliability and selective risk curves (Fig. 11)."
         ),
         "paper_loc": "Sec. IV-B, Figs. 10-11, Table S3",
     },
@@ -248,9 +240,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. IV-A — Paired Fold Differences (Fig. 8)",
         "status": "Fully Addressed",
         "summary": (
-            "Built Fig. 8 showing paired fold-by-fold macro-F1 differences vs. ViT-B/16@224 on "
-            "identical folds using dataset-specific scales, keeping all 5 fold dots visible and "
-            "labeling mean +- sample SD."
+            "Built Fig. 8 showing paired fold differences vs. ViT-B/16@224 across dataset-specific "
+            "scales, keeping all 5 fold dots and mean +- SD labels visible."
         ),
         "paper_loc": "Sec. IV-A, Fig. 8, Table S1",
     },
@@ -258,10 +249,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. III-C & Supp. — Unified Evaluation Loss Curves",
         "status": "Fully Addressed",
         "summary": (
-            "Re-logged training and validation curves under uniform unsmoothed CE loss (epsilon=0, "
-            "Eq. 4), enlarged axis labels, and clearly marked +-1 sample SD bands. What we did "
-            "differently & why: Marked epoch 2 (end of linear warmup) instead of epoch 5 because "
-            "we switched from the old 2-stage schedule to immediate 20-epoch full fine-tuning."
+            "Logged training and validation curves with identical unsmoothed CE loss (Eq. 4), larger "
+            "labels, and +-1 SD bands. Difference & why: Marked epoch 2 (warmup end) instead of epoch "
+            "5 because the old 2-stage schedule was dropped."
         ),
         "paper_loc": "Sec. III-C, Figs. S1, S2",
     },
@@ -269,12 +259,11 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. III-C & V-D — Schedule Ablation",
         "status": "Explicitly Scoped",
         "summary": (
-            "Done: Replaced the ad-hoc 2-stage schedule with standard 20-epoch immediate full "
-            "fine-tuning across all 150 runs (Table S7 contrasts old vs. revised results). What we "
-            "did differently & why: Instead of spending compute on a 3-arm ablation around the "
-            "dropped 2-stage design, we invested GPU budget into 6 model families, random vs. "
-            "group-split leakage, 3-seed variance, and 224/256 -> 384/448/512 resolution scaling. "
-            "This omitted arm is stated clearly in Sec. III-C & V-D."
+            "Done: Replaced the old 2-stage schedule with standard 20-epoch full fine-tuning across "
+            "all 10 models (Table S7 compares old vs. new). Not done & why: Skipped a 3-arm ablation "
+            "(frozen-head vs. 2-stage vs. immediate) because we dropped the 2-stage design and used "
+            "our GPU budget on 6 model families, leakage tests, 3-seed variance, and resolution "
+            "scaling instead (noted in Sec. III-C & V-D)."
         ),
         "paper_loc": "Sec. III-C, Sec. V-D, Table S7",
     },
@@ -282,9 +271,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. IV-C — Zero-Shot Cross-Dataset Transfer",
         "status": "Fully Addressed",
         "summary": (
-            "Added 36 zero-shot cross-dataset transfers across Fold-0 checkpoints of 6 models and all "
-            "6 dataset pairs (5 shared TrashNet<->RealWaste classes; 4 macro-classes for MMoRWaD), "
-            "reporting masked/unmasked macro-F1 and per-class recall."
+            "Ran all 36 directed zero-shot dataset transfers (6 models x 6 dataset pairs) without "
+            "target tuning, reporting masked/unmasked macro-F1 and class recalls."
         ),
         "paper_loc": "Sec. III-E, IV-C, Table IX, S8, Fig. 12",
     },
@@ -292,9 +280,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. IV-B — Stacked Confusion Matrices & Routes",
         "status": "Fully Addressed",
         "summary": (
-            "Stacked confusion matrices vertically with true class supports (Fig. 9 for leaders, "
-            "Fig. S3 for EVA-02@448) and added Table S5 ranking the top 5 off-diagonal error pairs "
-            "per dataset."
+            "Stacked confusion matrices vertically with true class counts (Fig. 9, Fig. S3) and added "
+            "Table S5 listing top 5 error pairs per dataset."
         ),
         "paper_loc": "Sec. IV-B, Fig. 9, Fig. S3, Table S5",
     },
@@ -302,9 +289,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. IV-B & V-C — Blinded Two-Annotator Audit",
         "status": "Fully Addressed",
         "summary": (
-            "Kept domain explanations tentative and had two annotators blindly review 60 top "
-            "EVA-02@448 errors (43.3% agreement, kappa=0.19) across label issues, mixed materials, "
-            "visual ambiguity, and clear prediction errors."
+            "Framed dataset explanations carefully as hypotheses and had two annotators blindly label "
+            "60 top EVA-02@448 errors (43.3% agreement, kappa=0.19)."
         ),
         "paper_loc": "Sec. III-G, IV-B, V-B-C",
     },
@@ -313,8 +299,7 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "status": "Fully Addressed",
         "summary": (
             "Rebuilt Fig. 10 as a large 3x4 vector-labeled panel directly from saved EVA-02@448 "
-            "predictions (6 high-confidence errors + 6 matched same-fold controls with true/predicted "
-            "labels, confidence, fold ID, and sample ID)."
+            "predictions with true/predicted labels, confidence, fold ID, and sample ID."
         ),
         "paper_loc": "Sec. IV-B, Fig. 10, Table S5",
     },
@@ -322,9 +307,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. IV-D/E — Pareto & Sensitivity Exhibits",
         "status": "Fully Addressed",
         "summary": (
-            "Added stage/batch latency plot (Fig. 13), uncluttered Pareto frontier plot (Fig. 14), "
-            "duplicate-audit table (Table III), and compact 3-panel ablation table & resolution "
-            "plots (Table XI, Table S6, Fig. 15)."
+            "Added latency breakdown (Fig. 13), clean Pareto plot (Fig. 14), duplicate-audit table "
+            "(Table III), and 3-panel ablation table & resolution slopes (Table XI, Table S6, Fig. 15)."
         ),
         "paper_loc": "Sec. IV-D-E, Table XI, S6, Figs. 13-15",
     },
@@ -332,9 +316,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Sec. VI — Conclusions & Reproducibility",
         "status": "Fully Addressed",
         "summary": (
-            "Narrowed conclusions strictly to audited datasets, group splits, and RTX 3060 "
-            "measurements; updated Data Availability with GitHub URL, split CSVs, timm SHAs, "
-            "predictions, profiling JSONs, and figure scripts."
+            "Limited conclusions strictly to tested datasets and hardware; listed public GitHub URL, "
+            "split files, timm SHAs, predictions, timings, and figure scripts in Data Availability."
         ),
         "paper_loc": "Sec. VI, Data Availability",
     },
@@ -398,7 +381,7 @@ def build_workbook() -> Path:
         ("Review Metric", "Value", "Summary"),
         ("Total Supervisor Comments", n_total, "All Word margin comments extracted from Supervisor Review.docx"),
         ("Fully Addressed", n_full, "Complete methodological, analytical, visual, or textual resolution"),
-        ("Explicitly Scoped", n_partial, "Clear 'What we did differently & why' notes for #55 (6-class head profiling) & #65 (unified 20-ep schedule)"),
+        ("Explicitly Scoped", n_partial, "#55 (6-class profiling copy & no conveyor hardware) and #65 (no 2-stage ablation)"),
         ("Revised Study Scope", "10 configs / 6 families", "10,576 audited images, 3 datasets, 5-fold group CV + 36 zero-shot pairs"),
     ]
     for idx, (m, v, s) in enumerate(kpi_rows, start=4):
@@ -474,7 +457,7 @@ def build_workbook() -> Path:
         "Section & Component",
         "Original Supervisor Comment",
         "Status",
-        "How Addressed (and Any Difference & Why)",
+        "How We Handled It",
         "Revised Paper Location",
     ]
     col_widths = [11, 28, 54, 19, 56, 26]
