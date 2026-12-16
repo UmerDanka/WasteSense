@@ -73,9 +73,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "sec_comp": "Title — Study Framing",
         "status": "Fully Addressed",
         "summary": (
-            "Adopted a descriptive title matching the expanded multi-backbone benchmark: "
-            "'WasteSense: Leakage-Conscious Multi-Backbone Benchmarking for Waste Image "
-            "Classification Across Diverse Acquisition Settings'."
+            "Adopted a clear, direct title aligned with supervisor scope across all 3 datasets: "
+            "'WasteSense: Benchmarking Pretrained Vision Backbones for Waste Image "
+            "Classification Across Three Datasets'."
         ),
         "paper_loc": "Title page",
     },
@@ -134,7 +134,7 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "summary": (
             "Upgraded Fig. 2 to a tight 3x5 domain montage (studio, landfill, RVM) covering "
             "Glass, Metal, Paper/Cardboard, Plastic, and Residual/Composite with crisp readable "
-            "labels and compressed JPEG export (~2.35 MB total PDF)."
+            "labels and compressed JPEG export (~2.95 MB total PDF)."
         ),
         "paper_loc": "Sec. II-D, Fig. 2",
     },
@@ -217,10 +217,10 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "summary": (
             "Trained compact CNN (MobileNetV4), modernized CNN (ConvNeXt V2), conventional ViT "
             "(ViT-B/16), DINOv3, SigLIP 2, and EVA-02 on identical audited folds (Table VII) and "
-            "profiled matching architectures/resolutions/transforms on RTX 3060 (Table X, Fig. 13). "
+            "profiled matching architectures/resolutions/transforms on RTX 3060 (Table X, Figs. 13-14). "
             "Scoped boundary: profiler used 6-class heads rather than timing saved 5-/9-class checkpoints."
         ),
-        "paper_loc": "Sec. III-F, IV-A/D, V-D, Tables VII, X, Fig. 13",
+        "paper_loc": "Sec. III-F, IV-A/D, V-D, Tables VII, X, Figs. 13-14",
     },
     "56": {
         "sec_comp": "Sec. III-C — Training & Checkpoint Rule",
@@ -238,9 +238,9 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "summary": (
             "Focused Tables VII-VIII on Accuracy, Macro-F1, and Min Recall (kappa/MCC moved to "
             "Table S3), built a 3x4 traceable qualitative panel from saved OOF predictions with "
-            "fold & sample IDs (Fig. 10, Fig. S4), and added pooled reliability + AURC curves (Fig. 11)."
+            "fold & sample IDs (Fig. 10), and added pooled reliability + AURC curves (Fig. 11)."
         ),
-        "paper_loc": "Sec. IV-B, Figs. 10-11, S4, Table S3",
+        "paper_loc": "Sec. IV-B, Figs. 10-11, Table S3",
     },
     "58": {
         "sec_comp": "Sec. IV-A — Paired Fold Differences (Fig. 8)",
@@ -310,17 +310,17 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
             "paired with 6 matched same-fold correct controls) showing confidence, fold ID, sample "
             "ID, and 4-sided red/green borders directly from saved OOF predictions."
         ),
-        "paper_loc": "Sec. IV-B, Fig. 10, Fig. S4",
+        "paper_loc": "Sec. IV-B, Fig. 10, Table S5",
     },
     "82": {
         "sec_comp": "Sec. IV-D/E — Pareto & Sensitivity Exhibits",
         "status": "Fully Addressed",
         "summary": (
-            "Added Pareto-focused Fig. 13 (macro-F1 vs. RTX 3060 median latency highlighting "
-            "frontier configs only), 3-panel zero-dash Table XI (leakage, 3-seed variance, "
-            "resolution upgrades), and 2x3 Macro-F1 & Min-Recall resolution figure (Fig. 14)."
+            "Added stage/batch breakdown Fig. 13, Pareto-focused Fig. 14 (macro-F1 vs. RTX 3060 "
+            "median latency labeling frontier configs only), 3-panel zero-dash Table XI (leakage, "
+            "3-seed variance, resolution upgrades), and 2x3 Macro-F1 & Min-Recall resolution Fig. 15."
         ),
-        "paper_loc": "Sec. IV-D-E, Table XI, S6, Figs. 13-14",
+        "paper_loc": "Sec. IV-D-E, Table XI, S6, Figs. 13-15",
     },
     "89": {
         "sec_comp": "Sec. VI — Conclusions & Reproducibility",
