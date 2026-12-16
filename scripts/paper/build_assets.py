@@ -472,7 +472,7 @@ def _build_tab_literature_context() -> Path:
         (r"ResNet34 \cite{kumsetty2023augmentation} & Supervised + aug. & Single random split (TN) & 93.10 & -- \\"),
         (r"InceptionV4 \cite{aral2018trashnet} & Supervised FT & Single random split (TN) & 94.00 & -- \\"),
         (r"DenseNet121 \cite{bircanoglu2018recyclenet,single2023realwaste} & Supervised FT & 70/13/17 split (TN); 10\%/class test (RW) & 95.00 & 89.19 \\"),
-        (r"DenseNet201 + MobileNetV2 \cite{hossen2024reliable} & Supervised dual-CNN & 5-fold CV (TN) & 95.00 & -- \\"),
+        (r"DenseNet201 + MNv2 \cite{hossen2024reliable} & Supervised dual-CNN & 5-fold CV (TN) & 95.00 & -- \\"),
         (r"EfficientNet-B4 \cite{qohhar2026efficientnet} & Supervised FT & 70/20/10 stratified, MD5+pHash (RW) & -- & 93.26 \\"),
         (r"DenseNet201 + Parallel SE \cite{islam2025solutions} & Supervised channel-attn. & 70/10/20 split (TN \& RW) & 95.06 & 93.17 \\"),
         (r"EfficientNetV2 \cite{huang2021portable,younis2024landfill} & Supervised FT & 70/13/17 (TN); single split (RW) & 94.69 & 96.31 \\"),
@@ -505,7 +505,7 @@ def _build_tab_literature_context() -> Path:
         r"\begin{table}[!htbp]\centering\scriptsize",
         r"\caption{Published accuracy (\%) on TrashNet (TN) and RealWaste (RW) alongside our controlled references, separating supervision regime from split protocol. Train/val/test ratios (e.g., 70/13/17) and single splits denote image-level holdouts without duplicate/object isolation; 5-fold CV denotes image-level cross-validation; 5-fold group CV (60/20/20) enforces 0.00\% object/near-duplicate leakage. Hardware timings appear separately in Table~\ref{tab:profile}.}\label{tab:literature_context}",
         r"\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}",
-        r"\begin{tabularx}{\linewidth}{@{}p{3.8cm}p{3.0cm}Xrr@{}}\toprule",
+        r"\begin{tabularx}{\linewidth}{@{}p{3.9cm}p{2.9cm}Xrr@{}}\toprule",
         r"\textbf{Model and Study} & \textbf{Supervision / Regime} & \textbf{Reported Split Protocol} & \textbf{TrashNet} & \textbf{RealWaste} \\\midrule",
         *rows,
         r"\bottomrule\end{tabularx}",
@@ -2215,65 +2215,60 @@ def _fig_crossdataset() -> Path:
 
 
 def _fig_resolution_slopes() -> Path:
-    """Expanded 2x3 input-resolution sensitivity plot: Row 1 Macro-F1, Row 2 Worst-Class Recall."""
-    bm = _summary_df()
-    series = [
-        ("EVA-02", PALETTE["vermilion"], "o", -4.0, [
-            (224, "eva02_base_full_ft_r224_s42"),
-            (448, "eva02_base_448_full_ft_r448_s42"),
-        ]),
-        ("SigLIP 2", PALETTE["navy"], "s", 4.0, [
-            (256, "siglip2_base_full_ft_r256_s42"),
-            (384, "siglip2_base_384_full_ft_r384_s42"),
-            (512, "siglip2_base_512_full_ft_r512_s42"),
-        ]),
-        ("ConvNeXt V2", PALETTE["ochre"], "^", 0.0, [
-            (224, "convnextv2_base_full_ft_r224_s42"),
-            (384, "convnextv2_base_384_full_ft_r384_s42"),
-        ]),
+    """Clean 1x2 paired resolution-gain bar chart: (a) Paired Δ Macro-F1, (b) Paired Δ Worst-Class Recall."""
+    upgrades = [
+        ("ConvNeXt V2 (224→384)", PALETTE["ochre"], "convnextv2_base_full_ft_r224_s42", "convnextv2_base_384_full_ft_r384_s42"),
+        ("SigLIP 2 (256→384)", PALETTE["teal"], "siglip2_base_full_ft_r256_s42", "siglip2_base_384_full_ft_r384_s42"),
+        ("SigLIP 2 (256→512)", PALETTE["navy"], "siglip2_base_full_ft_r256_s42", "siglip2_base_512_full_ft_r512_s42"),
+        ("EVA-02 (224→448)", PALETTE["vermilion"], "eva02_base_full_ft_r224_s42", "eva02_base_448_full_ft_r448_s42"),
     ]
-    fig, axes = plt.subplots(2, 3, figsize=(7.35, 4.95), sharex=True)
-    ylims_f1 = {"trashnet": (91.5, 96.6), "realwaste": (92.5, 96.8), "mmorwad": (74.5, 95.5)}
-    ylims_wr = {"trashnet": (71.0, 96.0), "realwaste": (79.0, 95.0), "mmorwad": (42.0, 86.0)}
+    fig, (ax_f1, ax_wr) = plt.subplots(1, 2, figsize=(7.4, 3.35))
+    x = np.arange(len(DATASET_ORDER), dtype=float)
+    bar_w = 0.172
+    offsets = (np.arange(len(upgrades)) - (len(upgrades) - 1) / 2.0) * (bar_w + 0.028)
 
-    for col_i, ds in enumerate(DATASET_ORDER):
-        reg = PRIMARY_REGIME[ds]
-        ax_f1 = axes[0, col_i]
-        ax_wr = axes[1, col_i]
-        for label, col, marker, jitter, pts in series:
-            xs, y_f1, e_f1, y_wr, e_wr = [], [], [], [], []
-            for px, rname in pts:
-                r = bm[(bm.dataset == ds) & (bm.regime == reg) & (bm.run_name == rname)].iloc[0]
-                xs.append(px + jitter)
-                y_f1.append(float(r.macro_f1_mean))
-                e_f1.append(float(r.macro_f1_sd))
-                y_wr.append(float(r.worst_rec_mean))
-                e_wr.append(float(r.worst_rec_sd))
-            ax_f1.errorbar(xs, y_f1, yerr=e_f1, fmt=f"-{marker}", color=col, mfc=col, mec="white", mew=0.5,
-                           ms=4.8, lw=1.55, capsize=2.8, label=label, zorder=3)
-            ax_wr.errorbar(xs, y_wr, yerr=e_wr, fmt=f"-{marker}", color=col, mfc=col, mec="white", mew=0.5,
-                           ms=4.8, lw=1.55, capsize=2.8, label=label, zorder=3)
+    for ax, title, ylim in [
+        (ax_f1, "(a) Paired \u0394 Macro-F1 (pp)", (-0.8, 11.2)),
+        (ax_wr, "(b) Paired \u0394 Worst-Class Recall (pp)", (-7.8, 17.5)),
+    ]:
+        ax.axvspan(1.52, 2.48, color="#FFF7ED", zorder=0)
+        ax.axhline(0.0, color=PALETTE["ink"], lw=0.9, zorder=2)
+        ax.set_title(title, fontsize=9.8, color=PALETTE["navy"], pad=6)
+        ax.set_xticks(x)
+        ax.set_xticklabels(["TrashNet\n(Studio)", "RealWaste\n(Landfill)", "MMoRWaD\n(RVM Chamber)"], fontsize=8.3, color=PALETTE["ink"])
+        ax.set_xlim(-0.48, 2.48)
+        ax.set_ylim(*ylim)
+        ax.grid(axis="y", alpha=0.45, zorder=1)
+        ax.tick_params(axis="x", length=0)
 
-        if ds == "mmorwad":
-            ax_f1.text(448, 81.8, "+9.0 pp", fontsize=7.0, weight="bold", color=PALETTE["vermilion"], ha="center")
-            ax_f1.text(514, 93.0, "+8.4 pp", fontsize=7.0, weight="bold", color=PALETTE["navy"], ha="right")
-            ax_wr.text(448, 49.5, "+14.3 pp", fontsize=7.0, weight="bold", color=PALETTE["vermilion"], ha="center")
-            ax_wr.text(498, 81.2, "+10.6 pp", fontsize=7.0, weight="bold", color=PALETTE["navy"], ha="right")
-        elif ds == "trashnet":
-            ax_wr.text(448, 93.0, "+5.2 pp", fontsize=6.8, weight="bold", color=PALETTE["vermilion"], ha="center")
+    for u_i, (label, col, low_run, high_run) in enumerate(upgrades):
+        f1_means, wr_means = [], []
+        for ds in DATASET_ORDER:
+            reg = PRIMARY_REGIME[ds]
+            lm = _fold_metrics(ds, reg, low_run)
+            hm = _fold_metrics(ds, reg, high_run)
+            df1, _ = _paired_delta([l["macro_f1"] for l in lm], [h["macro_f1"] for h in hm])
+            dwr, _ = _paired_delta([l["worst_class_recall"] for l in lm], [h["worst_class_recall"] for h in hm])
+            f1_means.append(df1 * 100.0)
+            wr_means.append(dwr * 100.0)
 
-        ax_f1.set_title(_ds(ds), fontsize=10.2, color=PALETTE["navy"])
-        ax_f1.set(xlim=(200, 535), xticks=[224, 384, 448, 512], ylim=ylims_f1[ds])
-        ax_wr.set(xlim=(200, 535), xticks=[224, 384, 448, 512], ylim=ylims_wr[ds], xlabel="Input size (px)")
-        ax_wr.tick_params(axis="x", labelsize=7.5)
-        ax_f1.grid(alpha=0.45)
-        ax_wr.grid(alpha=0.45)
+        xs = x + offsets[u_i]
+        ax_f1.bar(xs, f1_means, width=bar_w, color=col, edgecolor="white", linewidth=0.5, label=label, zorder=3)
+        ax_wr.bar(xs, wr_means, width=bar_w, color=col, edgecolor="white", linewidth=0.5, zorder=3)
 
-    axes[0, 0].set_ylabel("Macro-F1 (%)")
-    axes[1, 0].set_ylabel("Worst-class recall (%)")
-    handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.015), fontsize=8.8)
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.88, bottom=0.11, wspace=0.23, hspace=0.22)
+        for xi, v1, v2 in zip(xs, f1_means, wr_means):
+            ax_f1.text(xi, v1 + (0.25 if v1 >= 0 else -0.32), f"{v1:+.1f}",
+                       ha="center", va="bottom" if v1 >= 0 else "top",
+                       fontsize=5.8, weight="bold", color=col)
+            ax_wr.text(xi, v2 + (0.35 if v2 >= 0 else -0.45), f"{v2:+.1f}",
+                       ha="center", va="bottom" if v2 >= 0 else "top",
+                       fontsize=5.8, weight="bold", color=col)
+
+    ax_f1.set_ylabel("Paired gain vs. low res. (pp)")
+    handles, labels = ax_f1.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,
+               bbox_to_anchor=(0.51, 1.015), fontsize=7.5, columnspacing=1.0, handletextpad=0.4)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.81, bottom=0.14, wspace=0.16)
     return _save(fig, "fig_resolution_slopes.pdf")
 
 
