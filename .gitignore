@@ -51,7 +51,8 @@ Thumbs.db
 *.tmp
 .colab_sessions/
 
-results/summary/error_review_app.html
+# Benchmark outputs (kept local while paper is under review; to be released upon acceptance)
+/results/
 
 # Temporary annotation site output (sample images) — build OUTSIDE this repo and
 # publish separately/deleted afterwards; never commit review images here
