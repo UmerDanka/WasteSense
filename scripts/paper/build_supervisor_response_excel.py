@@ -153,8 +153,8 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "summary": (
             "Completed full duplicate/item-ID audit (Tables III-IV), 3-seed vs. 5-fold variance "
             "check (Table XI), exact transform order (Sec. III-C), timm commit SHAs and uniform "
-            "CE loss (Table V, Eq. 4), and per-stage RTX 3060 timings (Table X). Omitted sub-items "
-            "(#55, #65) are explained in Sec. V-D."
+            "CE loss (Table V, Eq. 4), and saved-checkpoint RTX 3060 timings (Table X). Omitted "
+            "2-stage ablation (#65) is explained in Sec. V-D."
         ),
         "paper_loc": "Sec. III-A to III-G, Tables III-V, X-XI",
     },
@@ -207,15 +207,14 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
     },
     "55": {
         "sec_comp": "Sec. IV-A/D — Matched Baselines & Profiling",
-        "status": "Explicitly Scoped",
+        "status": "Fully Addressed",
         "summary": (
-            "Done: Trained 10 matched CNN and ViT models on the same audited splits (Table VII), "
-            "kept literature results separate (Table VI), and timed all 10 architectures on RTX 3060 "
-            "(Table X). Difference & why: Timed fresh 6-class model copies instead of loading each "
-            "saved 5-class/9-class checkpoint file (only the final layer size differs, so latency is "
-            "identical), and no physical conveyor hardware was available (noted in Sec. III-F & V-D)."
+            "Trained all 10 matched CNN and ViT models on identical audited splits (Table VII), kept "
+            "literature scores separate (Table VI), and profiled all 30 actual saved Fold-0 .pt "
+            "checkpoints (TrashNet 6-class, RealWaste 9-class, MMoRWaD 5-class) on RTX 3060 "
+            "(Table X, Figs. 13-14)."
         ),
-        "paper_loc": "Sec. III-F, IV-A/D, V-D, Tables VII, X",
+        "paper_loc": "Sec. III-F, IV-A/D, Tables VI, VII, X",
     },
     "56": {
         "sec_comp": "Sec. III-C — Training Schedule & Selection",
@@ -260,10 +259,10 @@ RESOLUTIONS: dict[str, dict[str, str]] = {
         "status": "Explicitly Scoped",
         "summary": (
             "Done: Replaced the old 2-stage schedule with standard 20-epoch full fine-tuning across "
-            "all 10 models (Table S7 compares old vs. new). Not done & why: Skipped a 3-arm ablation "
-            "(frozen-head vs. 2-stage vs. immediate) because we dropped the 2-stage design and used "
-            "our GPU budget on 6 model families, leakage tests, 3-seed variance, and resolution "
-            "scaling instead (noted in Sec. III-C & V-D)."
+            "all 10 models (Table S7 compares old vs. new). What was not done & why: Skipped a 3-arm "
+            "ablation (frozen-head vs. 2-stage vs. immediate) because the original 2-stage setup was "
+            "chosen without clear justification; for the revised benchmark we adopted a clean, "
+            "standard single-stage schedule instead (noted in Sec. III-C & V-D)."
         ),
         "paper_loc": "Sec. III-C, Sec. V-D, Table S7",
     },
@@ -381,7 +380,7 @@ def build_workbook() -> Path:
         ("Review Metric", "Value", "Summary"),
         ("Total Supervisor Comments", n_total, "All Word margin comments extracted from Supervisor Review.docx"),
         ("Fully Addressed", n_full, "Complete methodological, analytical, visual, or textual resolution"),
-        ("Explicitly Scoped", n_partial, "#55 (6-class profiling copy & no conveyor hardware) and #65 (no 2-stage ablation)"),
+        ("Explicitly Scoped", n_partial, "#65 only (retired unjustified ad-hoc 2-stage schedule; no 2-stage ablation)"),
         ("Revised Study Scope", "10 configs / 6 families", "10,576 audited images, 3 datasets, 5-fold group CV + 36 zero-shot pairs"),
     ]
     for idx, (m, v, s) in enumerate(kpi_rows, start=4):

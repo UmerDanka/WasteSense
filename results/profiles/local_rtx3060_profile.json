@@ -8,10 +8,12 @@
     "disk_decode_excluded": true,
     "in_memory_pil_input": true,
     "cuda_synchronized": true,
+    "loaded_trained_checkpoints": true,
+    "checkpoints_profiled": 30,
     "param_scope": "vision_encoder_plus_classifier_head (excludes any detached text tower such as SigLIP 2 text encoder)"
   },
   "environment": {
-    "git_commit": "4e1f19a094fa2912f31d846eb232f8eb8fb2c490",
+    "git_commit": "4abdf5a3d40abbf8294772598c888acc7a8a9126",
     "python": "3.12.10",
     "torch": "2.6.0+cu126",
     "torchvision": "0.21.0+cu126",
@@ -28,46 +30,51 @@
       "family": "CNN",
       "param_scope": "vision_encoder_plus_classifier_head",
       "img_size": 256,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
       "total_params": 8442198,
       "params_m": 8.44,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 52.615,
-        "median_ms": 48.707,
-        "p95_ms": 84.608,
-        "p99_ms": 91.843
+        "mean_ms": 23.93,
+        "median_ms": 23.421,
+        "p95_ms": 28.853,
+        "p99_ms": 31.514
       },
       "h2d_transfer": {
-        "mean_ms": 0.906,
-        "median_ms": 0.892,
-        "p95_ms": 1.507,
-        "p99_ms": 1.73
+        "mean_ms": 0.381,
+        "median_ms": 0.372,
+        "p95_ms": 0.482,
+        "p99_ms": 0.597
       },
       "forward_inference": {
-        "mean_ms": 32.233,
-        "median_ms": 30.905,
-        "p95_ms": 49.6,
-        "p99_ms": 53.901
+        "mean_ms": 12.798,
+        "median_ms": 12.848,
+        "p95_ms": 16.053,
+        "p99_ms": 16.46
       },
       "prediction_readback": {
-        "mean_ms": 0.365,
-        "median_ms": 0.306,
-        "p95_ms": 0.578,
-        "p99_ms": 1.273
+        "mean_ms": 0.152,
+        "median_ms": 0.144,
+        "p95_ms": 0.203,
+        "p99_ms": 0.242
       },
       "total_end_to_end": {
-        "mean_ms": 86.12,
-        "median_ms": 83.283,
-        "p95_ms": 114.591,
-        "p99_ms": 132.305
+        "mean_ms": 37.262,
+        "median_ms": 36.56,
+        "p95_ms": 44.174,
+        "p99_ms": 46.197
       },
-      "throughput_b1_img_s": 11.61,
+      "throughput_b1_img_s": 26.84,
       "peak_vram_b1_mb": 59.3,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 1272.35,
-      "peak_vram_batch_mb": 230.3
+      "throughput_batch_img_s": 1542.61,
+      "peak_vram_batch_mb": 228.9,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/mobilenetv4_full_ft_r256_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "8fa2ed561229"
     },
     {
       "model_key": "convnextv2_base",
@@ -77,46 +84,51 @@
       "family": "CNN",
       "param_scope": "vision_encoder_plus_classifier_head",
       "img_size": 224,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
       "total_params": 87698950,
       "params_m": 87.7,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 46.533,
-        "median_ms": 42.456,
-        "p95_ms": 68.887,
-        "p99_ms": 82.665
+        "mean_ms": 22.317,
+        "median_ms": 22.128,
+        "p95_ms": 24.907,
+        "p99_ms": 25.536
       },
       "h2d_transfer": {
-        "mean_ms": 0.579,
-        "median_ms": 0.539,
-        "p95_ms": 0.843,
-        "p99_ms": 1.317
+        "mean_ms": 0.333,
+        "median_ms": 0.328,
+        "p95_ms": 0.432,
+        "p99_ms": 0.562
       },
       "forward_inference": {
-        "mean_ms": 58.554,
-        "median_ms": 54.551,
-        "p95_ms": 83.211,
-        "p99_ms": 118.123
+        "mean_ms": 20.4,
+        "median_ms": 20.156,
+        "p95_ms": 25.751,
+        "p99_ms": 27.499
       },
       "prediction_readback": {
-        "mean_ms": 0.326,
-        "median_ms": 0.282,
-        "p95_ms": 0.518,
-        "p99_ms": 0.983
+        "mean_ms": 0.145,
+        "median_ms": 0.138,
+        "p95_ms": 0.192,
+        "p99_ms": 0.251
       },
       "total_end_to_end": {
-        "mean_ms": 105.993,
-        "median_ms": 100.958,
-        "p95_ms": 150.178,
-        "p99_ms": 182.786
+        "mean_ms": 43.195,
+        "median_ms": 42.312,
+        "p95_ms": 49.823,
+        "p99_ms": 55.59
       },
-      "throughput_b1_img_s": 9.43,
+      "throughput_b1_img_s": 23.15,
       "peak_vram_b1_mb": 516.9,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 221.79,
-      "peak_vram_batch_mb": 1002.0
+      "throughput_batch_img_s": 215.67,
+      "peak_vram_batch_mb": 1000.8,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/convnextv2_base_full_ft_r224_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "bf50bc9a82d1"
     },
     {
       "model_key": "vit_b16",
@@ -126,46 +138,51 @@
       "family": "ViT",
       "param_scope": "vision_encoder_plus_classifier_head",
       "img_size": 224,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
       "total_params": 85803270,
       "params_m": 85.8,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 46.317,
-        "median_ms": 43.322,
-        "p95_ms": 71.54,
-        "p99_ms": 78.101
+        "mean_ms": 21.124,
+        "median_ms": 20.798,
+        "p95_ms": 23.434,
+        "p99_ms": 27.35
       },
       "h2d_transfer": {
-        "mean_ms": 0.567,
-        "median_ms": 0.524,
-        "p95_ms": 0.833,
-        "p99_ms": 1.076
+        "mean_ms": 0.343,
+        "median_ms": 0.332,
+        "p95_ms": 0.462,
+        "p99_ms": 0.489
       },
       "forward_inference": {
-        "mean_ms": 23.52,
-        "median_ms": 22.6,
-        "p95_ms": 37.96,
-        "p99_ms": 44.301
+        "mean_ms": 11.512,
+        "median_ms": 11.851,
+        "p95_ms": 12.367,
+        "p99_ms": 12.564
       },
       "prediction_readback": {
-        "mean_ms": 0.463,
-        "median_ms": 0.408,
-        "p95_ms": 0.795,
-        "p99_ms": 1.203
+        "mean_ms": 0.228,
+        "median_ms": 0.22,
+        "p95_ms": 0.339,
+        "p99_ms": 0.419
       },
       "total_end_to_end": {
-        "mean_ms": 70.866,
-        "median_ms": 68.218,
-        "p95_ms": 102.717,
-        "p99_ms": 114.056
+        "mean_ms": 33.208,
+        "median_ms": 32.932,
+        "p95_ms": 35.434,
+        "p99_ms": 38.793
       },
-      "throughput_b1_img_s": 14.11,
+      "throughput_b1_img_s": 30.11,
       "peak_vram_b1_mb": 520.1,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 492.22,
-      "peak_vram_batch_mb": 671.2
+      "throughput_batch_img_s": 479.54,
+      "peak_vram_batch_mb": 668.8,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/vit_b16_full_ft_r224_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "207084b708f8"
     },
     {
       "model_key": "dinov3_base",
@@ -175,46 +192,51 @@
       "family": "ViT",
       "param_scope": "vision_encoder_plus_classifier_head",
       "img_size": 256,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
       "total_params": 85645830,
       "params_m": 85.65,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 58.493,
-        "median_ms": 44.159,
-        "p95_ms": 143.473,
-        "p99_ms": 272.011
+        "mean_ms": 23.737,
+        "median_ms": 23.191,
+        "p95_ms": 27.592,
+        "p99_ms": 28.211
       },
       "h2d_transfer": {
-        "mean_ms": 0.695,
-        "median_ms": 0.522,
-        "p95_ms": 1.027,
-        "p99_ms": 3.293
+        "mean_ms": 0.382,
+        "median_ms": 0.378,
+        "p95_ms": 0.485,
+        "p99_ms": 0.538
       },
       "forward_inference": {
-        "mean_ms": 41.465,
-        "median_ms": 31.805,
-        "p95_ms": 98.337,
-        "p99_ms": 152.55
+        "mean_ms": 17.629,
+        "median_ms": 17.522,
+        "p95_ms": 18.592,
+        "p99_ms": 19.817
       },
       "prediction_readback": {
-        "mean_ms": 0.423,
-        "median_ms": 0.311,
-        "p95_ms": 0.852,
-        "p99_ms": 1.291
+        "mean_ms": 0.282,
+        "median_ms": 0.27,
+        "p95_ms": 0.47,
+        "p99_ms": 0.523
       },
       "total_end_to_end": {
-        "mean_ms": 101.076,
-        "median_ms": 77.21,
-        "p95_ms": 223.789,
-        "p99_ms": 416.743
+        "mean_ms": 42.03,
+        "median_ms": 41.359,
+        "p95_ms": 46.037,
+        "p99_ms": 47.705
       },
-      "throughput_b1_img_s": 9.89,
+      "throughput_b1_img_s": 23.79,
       "peak_vram_b1_mb": 520.8,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 266.54,
-      "peak_vram_batch_mb": 726.8
+      "throughput_batch_img_s": 263.02,
+      "peak_vram_batch_mb": 725.4,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "0233f5029b80"
     },
     {
       "model_key": "siglip2_base",
@@ -224,46 +246,51 @@
       "family": "ViT",
       "param_scope": "vision_encoder_plus_classifier_head",
       "img_size": 256,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
       "total_params": 92934918,
       "params_m": 92.93,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 45.813,
-        "median_ms": 44.719,
-        "p95_ms": 60.66,
-        "p99_ms": 77.222
+        "mean_ms": 21.84,
+        "median_ms": 21.338,
+        "p95_ms": 25.131,
+        "p99_ms": 29.225
       },
       "h2d_transfer": {
-        "mean_ms": 0.593,
-        "median_ms": 0.509,
-        "p95_ms": 0.928,
-        "p99_ms": 2.358
+        "mean_ms": 0.36,
+        "median_ms": 0.353,
+        "p95_ms": 0.463,
+        "p99_ms": 0.567
       },
       "forward_inference": {
-        "mean_ms": 29.063,
-        "median_ms": 26.72,
-        "p95_ms": 42.211,
-        "p99_ms": 59.833
+        "mean_ms": 15.048,
+        "median_ms": 14.786,
+        "p95_ms": 18.938,
+        "p99_ms": 19.469
       },
       "prediction_readback": {
-        "mean_ms": 0.477,
-        "median_ms": 0.433,
-        "p95_ms": 0.765,
-        "p99_ms": 0.99
+        "mean_ms": 0.252,
+        "median_ms": 0.244,
+        "p95_ms": 0.39,
+        "p99_ms": 0.499
       },
       "total_end_to_end": {
-        "mean_ms": 75.946,
-        "median_ms": 73.084,
-        "p95_ms": 104.284,
-        "p99_ms": 135.937
+        "mean_ms": 37.5,
+        "median_ms": 36.996,
+        "p95_ms": 42.627,
+        "p99_ms": 48.993
       },
-      "throughput_b1_img_s": 13.17,
+      "throughput_b1_img_s": 26.67,
       "peak_vram_b1_mb": 560.7,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 349.82,
-      "peak_vram_batch_mb": 752.4
+      "throughput_batch_img_s": 334.02,
+      "peak_vram_batch_mb": 750.9,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/siglip2_base_full_ft_r256_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "0661f1c76f6c"
     },
     {
       "model_key": "eva02_base",
@@ -273,144 +300,51 @@
       "family": "ViT",
       "param_scope": "vision_encoder_plus_classifier_head",
       "img_size": 224,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
       "total_params": 85763334,
       "params_m": 85.76,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 47.816,
-        "median_ms": 45.222,
-        "p95_ms": 74.985,
-        "p99_ms": 89.951
+        "mean_ms": 21.305,
+        "median_ms": 20.848,
+        "p95_ms": 22.966,
+        "p99_ms": 28.639
       },
       "h2d_transfer": {
-        "mean_ms": 0.504,
-        "median_ms": 0.459,
-        "p95_ms": 0.771,
-        "p99_ms": 1.265
+        "mean_ms": 0.328,
+        "median_ms": 0.325,
+        "p95_ms": 0.421,
+        "p99_ms": 0.445
       },
       "forward_inference": {
-        "mean_ms": 42.849,
-        "median_ms": 38.666,
-        "p95_ms": 69.231,
-        "p99_ms": 84.753
+        "mean_ms": 16.691,
+        "median_ms": 16.867,
+        "p95_ms": 19.873,
+        "p99_ms": 22.478
       },
       "prediction_readback": {
-        "mean_ms": 0.352,
-        "median_ms": 0.293,
-        "p95_ms": 0.61,
-        "p99_ms": 0.869
+        "mean_ms": 0.186,
+        "median_ms": 0.166,
+        "p95_ms": 0.304,
+        "p99_ms": 0.422
       },
       "total_end_to_end": {
-        "mean_ms": 91.521,
-        "median_ms": 86.908,
-        "p95_ms": 128.465,
-        "p99_ms": 186.17
+        "mean_ms": 38.51,
+        "median_ms": 38.143,
+        "p95_ms": 43.643,
+        "p99_ms": 44.963
       },
-      "throughput_b1_img_s": 10.93,
+      "throughput_b1_img_s": 25.97,
       "peak_vram_b1_mb": 519.8,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 234.76,
-      "peak_vram_batch_mb": 812.7
-    },
-    {
-      "model_key": "convnextv2_base_384",
-      "profile_id": "convnextv2_base_384_r384",
-      "display_name": "ConvNeXt V2-Base (384px)",
-      "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k_384",
-      "family": "CNN",
-      "param_scope": "vision_encoder_plus_classifier_head",
-      "img_size": 384,
-      "total_params": 87698950,
-      "params_m": 87.7,
-      "precision": "torch.bfloat16",
-      "warmup_iters": 20,
-      "timed_iters": 100,
-      "preprocess": {
-        "mean_ms": 44.352,
-        "median_ms": 41.015,
-        "p95_ms": 69.884,
-        "p99_ms": 73.104
-      },
-      "h2d_transfer": {
-        "mean_ms": 0.738,
-        "median_ms": 0.635,
-        "p95_ms": 1.129,
-        "p99_ms": 2.002
-      },
-      "forward_inference": {
-        "mean_ms": 54.506,
-        "median_ms": 49.04,
-        "p95_ms": 86.693,
-        "p99_ms": 111.347
-      },
-      "prediction_readback": {
-        "mean_ms": 0.318,
-        "median_ms": 0.264,
-        "p95_ms": 0.627,
-        "p99_ms": 0.804
-      },
-      "total_end_to_end": {
-        "mean_ms": 99.915,
-        "median_ms": 91.996,
-        "p95_ms": 148.412,
-        "p99_ms": 181.109
-      },
-      "throughput_b1_img_s": 10.01,
-      "peak_vram_b1_mb": 531.2,
-      "throughput_batch_size": 32,
-      "throughput_batch_img_s": 74.77,
-      "peak_vram_batch_mb": 2272.9
-    },
-    {
-      "model_key": "siglip2_base_384",
-      "profile_id": "siglip2_base_384_r384",
-      "display_name": "SigLIP 2-Base (384px)",
-      "timm_id": "vit_base_patch16_siglip_384.v2_webli",
-      "family": "ViT",
-      "param_scope": "vision_encoder_plus_classifier_head",
-      "img_size": 384,
-      "total_params": 93180678,
-      "params_m": 93.18,
-      "precision": "torch.bfloat16",
-      "warmup_iters": 20,
-      "timed_iters": 100,
-      "preprocess": {
-        "mean_ms": 46.257,
-        "median_ms": 43.385,
-        "p95_ms": 64.537,
-        "p99_ms": 84.365
-      },
-      "h2d_transfer": {
-        "mean_ms": 0.735,
-        "median_ms": 0.633,
-        "p95_ms": 1.343,
-        "p99_ms": 1.645
-      },
-      "forward_inference": {
-        "mean_ms": 25.543,
-        "median_ms": 25.571,
-        "p95_ms": 33.447,
-        "p99_ms": 43.369
-      },
-      "prediction_readback": {
-        "mean_ms": 0.47,
-        "median_ms": 0.404,
-        "p95_ms": 0.714,
-        "p99_ms": 2.417
-      },
-      "total_end_to_end": {
-        "mean_ms": 73.006,
-        "median_ms": 69.072,
-        "p95_ms": 99.404,
-        "p99_ms": 114.404
-      },
-      "throughput_b1_img_s": 13.7,
-      "peak_vram_b1_mb": 565.2,
-      "throughput_batch_size": 32,
-      "throughput_batch_img_s": 136.5,
-      "peak_vram_batch_mb": 1025.2
+      "throughput_batch_img_s": 224.88,
+      "peak_vram_batch_mb": 810.9,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/eva02_base_full_ft_r224_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "6decf1893186"
     },
     {
       "model_key": "eva02_base_448",
@@ -420,46 +354,105 @@
       "family": "ViT",
       "param_scope": "vision_encoder_plus_classifier_head",
       "img_size": 448,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
       "total_params": 86353158,
       "params_m": 86.35,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 47.822,
-        "median_ms": 43.174,
-        "p95_ms": 72.03,
-        "p99_ms": 83.897
+        "mean_ms": 24.377,
+        "median_ms": 23.613,
+        "p95_ms": 29.143,
+        "p99_ms": 32.726
       },
       "h2d_transfer": {
-        "mean_ms": 0.884,
-        "median_ms": 0.769,
-        "p95_ms": 1.46,
-        "p99_ms": 1.763
+        "mean_ms": 0.492,
+        "median_ms": 0.483,
+        "p95_ms": 0.622,
+        "p99_ms": 0.713
       },
       "forward_inference": {
-        "mean_ms": 42.39,
-        "median_ms": 38.208,
-        "p95_ms": 63.028,
-        "p99_ms": 82.553
+        "mean_ms": 23.231,
+        "median_ms": 23.233,
+        "p95_ms": 24.044,
+        "p99_ms": 24.396
       },
       "prediction_readback": {
-        "mean_ms": 0.338,
-        "median_ms": 0.297,
-        "p95_ms": 0.565,
-        "p99_ms": 1.032
+        "mean_ms": 0.259,
+        "median_ms": 0.246,
+        "p95_ms": 0.409,
+        "p99_ms": 0.437
       },
       "total_end_to_end": {
-        "mean_ms": 91.434,
-        "median_ms": 86.536,
-        "p95_ms": 130.912,
-        "p99_ms": 148.886
+        "mean_ms": 48.359,
+        "median_ms": 47.56,
+        "p95_ms": 53.707,
+        "p99_ms": 55.886
       },
-      "throughput_b1_img_s": 10.94,
+      "throughput_b1_img_s": 20.68,
       "peak_vram_b1_mb": 562.2,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 51.97,
-      "peak_vram_batch_mb": 1697.4
+      "throughput_batch_img_s": 52.61,
+      "peak_vram_batch_mb": 1692.8,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/eva02_base_448_full_ft_r448_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "1e6ca3fbda50"
+    },
+    {
+      "model_key": "siglip2_base_384",
+      "profile_id": "siglip2_base_384_r384",
+      "display_name": "SigLIP 2-Base (384px)",
+      "timm_id": "vit_base_patch16_siglip_384.v2_webli",
+      "family": "ViT",
+      "param_scope": "vision_encoder_plus_classifier_head",
+      "img_size": 384,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
+      "total_params": 93180678,
+      "params_m": 93.18,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 20,
+      "timed_iters": 100,
+      "preprocess": {
+        "mean_ms": 22.673,
+        "median_ms": 22.316,
+        "p95_ms": 24.375,
+        "p99_ms": 31.584
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.44,
+        "median_ms": 0.43,
+        "p95_ms": 0.535,
+        "p99_ms": 0.581
+      },
+      "forward_inference": {
+        "mean_ms": 13.314,
+        "median_ms": 13.228,
+        "p95_ms": 14.35,
+        "p99_ms": 14.516
+      },
+      "prediction_readback": {
+        "mean_ms": 0.236,
+        "median_ms": 0.222,
+        "p95_ms": 0.388,
+        "p99_ms": 0.471
+      },
+      "total_end_to_end": {
+        "mean_ms": 36.663,
+        "median_ms": 36.488,
+        "p95_ms": 38.586,
+        "p99_ms": 45.786
+      },
+      "throughput_b1_img_s": 27.28,
+      "peak_vram_b1_mb": 565.2,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 131.28,
+      "peak_vram_batch_mb": 1019.8,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/siglip2_base_384_full_ft_r384_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "a27f90419cd4"
     },
     {
       "model_key": "siglip2_base_512",
@@ -469,46 +462,1745 @@
       "family": "ViT",
       "param_scope": "vision_encoder_plus_classifier_head",
       "img_size": 512,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
       "total_params": 93524742,
       "params_m": 93.52,
       "precision": "torch.bfloat16",
       "warmup_iters": 20,
       "timed_iters": 100,
       "preprocess": {
-        "mean_ms": 48.564,
-        "median_ms": 43.632,
-        "p95_ms": 73.182,
-        "p99_ms": 80.128
+        "mean_ms": 24.73,
+        "median_ms": 24.053,
+        "p95_ms": 27.587,
+        "p99_ms": 33.4
       },
       "h2d_transfer": {
-        "mean_ms": 0.964,
-        "median_ms": 0.866,
-        "p95_ms": 1.55,
-        "p99_ms": 1.73
+        "mean_ms": 0.604,
+        "median_ms": 0.588,
+        "p95_ms": 0.723,
+        "p99_ms": 0.808
       },
       "forward_inference": {
-        "mean_ms": 27.884,
-        "median_ms": 26.896,
-        "p95_ms": 33.17,
-        "p99_ms": 38.295
+        "mean_ms": 16.982,
+        "median_ms": 16.982,
+        "p95_ms": 17.49,
+        "p99_ms": 17.667
       },
       "prediction_readback": {
-        "mean_ms": 0.429,
-        "median_ms": 0.403,
-        "p95_ms": 0.686,
-        "p99_ms": 0.841
+        "mean_ms": 0.237,
+        "median_ms": 0.227,
+        "p95_ms": 0.329,
+        "p99_ms": 0.414
       },
       "total_end_to_end": {
-        "mean_ms": 77.841,
-        "median_ms": 72.018,
-        "p95_ms": 110.519,
-        "p99_ms": 121.31
+        "mean_ms": 42.553,
+        "median_ms": 41.878,
+        "p95_ms": 45.606,
+        "p99_ms": 52.014
       },
-      "throughput_b1_img_s": 12.85,
+      "throughput_b1_img_s": 23.5,
       "peak_vram_b1_mb": 571.3,
       "throughput_batch_size": 32,
-      "throughput_batch_img_s": 68.38,
-      "peak_vram_batch_mb": 1405.7
+      "throughput_batch_img_s": 68.84,
+      "peak_vram_batch_mb": 1398.8,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/siglip2_base_512_full_ft_r512_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "5961b5212bae"
+    },
+    {
+      "model_key": "convnextv2_base_384",
+      "profile_id": "convnextv2_base_384_r384",
+      "display_name": "ConvNeXt V2-Base (384px)",
+      "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+      "family": "CNN",
+      "param_scope": "vision_encoder_plus_classifier_head",
+      "img_size": 384,
+      "num_classes": 6,
+      "dataset": "trashnet",
+      "fold": 0,
+      "total_params": 87698950,
+      "params_m": 87.7,
+      "precision": "torch.bfloat16",
+      "warmup_iters": 20,
+      "timed_iters": 100,
+      "preprocess": {
+        "mean_ms": 23.138,
+        "median_ms": 22.815,
+        "p95_ms": 25.903,
+        "p99_ms": 27.363
+      },
+      "h2d_transfer": {
+        "mean_ms": 0.45,
+        "median_ms": 0.446,
+        "p95_ms": 0.543,
+        "p99_ms": 0.593
+      },
+      "forward_inference": {
+        "mean_ms": 22.527,
+        "median_ms": 22.791,
+        "p95_ms": 25.099,
+        "p99_ms": 27.033
+      },
+      "prediction_readback": {
+        "mean_ms": 0.163,
+        "median_ms": 0.148,
+        "p95_ms": 0.274,
+        "p99_ms": 0.339
+      },
+      "total_end_to_end": {
+        "mean_ms": 46.278,
+        "median_ms": 46.707,
+        "p95_ms": 50.553,
+        "p99_ms": 54.188
+      },
+      "throughput_b1_img_s": 21.61,
+      "peak_vram_b1_mb": 531.2,
+      "throughput_batch_size": 32,
+      "throughput_batch_img_s": 71.35,
+      "peak_vram_batch_mb": 2269.5,
+      "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/convnextv2_base_384_full_ft_r384_s42/fold_0/best_model.pt",
+      "checkpoint_sha256": "09d328e83f64"
     }
-  ]
+  ],
+  "dataset_profiles": {
+    "trashnet": [
+      {
+        "model_key": "mobilenetv4",
+        "profile_id": "mobilenetv4_r256",
+        "display_name": "MobileNetV4-Conv-M",
+        "timm_id": "mobilenetv4_conv_medium.e500_r256_in1k",
+        "family": "CNN",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 256,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 8442198,
+        "params_m": 8.44,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 23.93,
+          "median_ms": 23.421,
+          "p95_ms": 28.853,
+          "p99_ms": 31.514
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.381,
+          "median_ms": 0.372,
+          "p95_ms": 0.482,
+          "p99_ms": 0.597
+        },
+        "forward_inference": {
+          "mean_ms": 12.798,
+          "median_ms": 12.848,
+          "p95_ms": 16.053,
+          "p99_ms": 16.46
+        },
+        "prediction_readback": {
+          "mean_ms": 0.152,
+          "median_ms": 0.144,
+          "p95_ms": 0.203,
+          "p99_ms": 0.242
+        },
+        "total_end_to_end": {
+          "mean_ms": 37.262,
+          "median_ms": 36.56,
+          "p95_ms": 44.174,
+          "p99_ms": 46.197
+        },
+        "throughput_b1_img_s": 26.84,
+        "peak_vram_b1_mb": 59.3,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 1542.61,
+        "peak_vram_batch_mb": 228.9,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/mobilenetv4_full_ft_r256_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "8fa2ed561229"
+      },
+      {
+        "model_key": "convnextv2_base",
+        "profile_id": "convnextv2_base_r224",
+        "display_name": "ConvNeXt V2-Base",
+        "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k",
+        "family": "CNN",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 224,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 87698950,
+        "params_m": 87.7,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 22.317,
+          "median_ms": 22.128,
+          "p95_ms": 24.907,
+          "p99_ms": 25.536
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.333,
+          "median_ms": 0.328,
+          "p95_ms": 0.432,
+          "p99_ms": 0.562
+        },
+        "forward_inference": {
+          "mean_ms": 20.4,
+          "median_ms": 20.156,
+          "p95_ms": 25.751,
+          "p99_ms": 27.499
+        },
+        "prediction_readback": {
+          "mean_ms": 0.145,
+          "median_ms": 0.138,
+          "p95_ms": 0.192,
+          "p99_ms": 0.251
+        },
+        "total_end_to_end": {
+          "mean_ms": 43.195,
+          "median_ms": 42.312,
+          "p95_ms": 49.823,
+          "p99_ms": 55.59
+        },
+        "throughput_b1_img_s": 23.15,
+        "peak_vram_b1_mb": 516.9,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 215.67,
+        "peak_vram_batch_mb": 1000.8,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/convnextv2_base_full_ft_r224_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "bf50bc9a82d1"
+      },
+      {
+        "model_key": "vit_b16",
+        "profile_id": "vit_b16_r224",
+        "display_name": "ViT-B/16",
+        "timm_id": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 224,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 85803270,
+        "params_m": 85.8,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.124,
+          "median_ms": 20.798,
+          "p95_ms": 23.434,
+          "p99_ms": 27.35
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.343,
+          "median_ms": 0.332,
+          "p95_ms": 0.462,
+          "p99_ms": 0.489
+        },
+        "forward_inference": {
+          "mean_ms": 11.512,
+          "median_ms": 11.851,
+          "p95_ms": 12.367,
+          "p99_ms": 12.564
+        },
+        "prediction_readback": {
+          "mean_ms": 0.228,
+          "median_ms": 0.22,
+          "p95_ms": 0.339,
+          "p99_ms": 0.419
+        },
+        "total_end_to_end": {
+          "mean_ms": 33.208,
+          "median_ms": 32.932,
+          "p95_ms": 35.434,
+          "p99_ms": 38.793
+        },
+        "throughput_b1_img_s": 30.11,
+        "peak_vram_b1_mb": 520.1,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 479.54,
+        "peak_vram_batch_mb": 668.8,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/vit_b16_full_ft_r224_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "207084b708f8"
+      },
+      {
+        "model_key": "dinov3_base",
+        "profile_id": "dinov3_base_r256",
+        "display_name": "DINOv3-Base",
+        "timm_id": "vit_base_patch16_dinov3.lvd1689m",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 256,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 85645830,
+        "params_m": 85.65,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 23.737,
+          "median_ms": 23.191,
+          "p95_ms": 27.592,
+          "p99_ms": 28.211
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.382,
+          "median_ms": 0.378,
+          "p95_ms": 0.485,
+          "p99_ms": 0.538
+        },
+        "forward_inference": {
+          "mean_ms": 17.629,
+          "median_ms": 17.522,
+          "p95_ms": 18.592,
+          "p99_ms": 19.817
+        },
+        "prediction_readback": {
+          "mean_ms": 0.282,
+          "median_ms": 0.27,
+          "p95_ms": 0.47,
+          "p99_ms": 0.523
+        },
+        "total_end_to_end": {
+          "mean_ms": 42.03,
+          "median_ms": 41.359,
+          "p95_ms": 46.037,
+          "p99_ms": 47.705
+        },
+        "throughput_b1_img_s": 23.79,
+        "peak_vram_b1_mb": 520.8,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 263.02,
+        "peak_vram_batch_mb": 725.4,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "0233f5029b80"
+      },
+      {
+        "model_key": "siglip2_base",
+        "profile_id": "siglip2_base_r256",
+        "display_name": "SigLIP 2-Base",
+        "timm_id": "vit_base_patch16_siglip_256.v2_webli",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 256,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 92934918,
+        "params_m": 92.93,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.84,
+          "median_ms": 21.338,
+          "p95_ms": 25.131,
+          "p99_ms": 29.225
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.36,
+          "median_ms": 0.353,
+          "p95_ms": 0.463,
+          "p99_ms": 0.567
+        },
+        "forward_inference": {
+          "mean_ms": 15.048,
+          "median_ms": 14.786,
+          "p95_ms": 18.938,
+          "p99_ms": 19.469
+        },
+        "prediction_readback": {
+          "mean_ms": 0.252,
+          "median_ms": 0.244,
+          "p95_ms": 0.39,
+          "p99_ms": 0.499
+        },
+        "total_end_to_end": {
+          "mean_ms": 37.5,
+          "median_ms": 36.996,
+          "p95_ms": 42.627,
+          "p99_ms": 48.993
+        },
+        "throughput_b1_img_s": 26.67,
+        "peak_vram_b1_mb": 560.7,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 334.02,
+        "peak_vram_batch_mb": 750.9,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/siglip2_base_full_ft_r256_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "0661f1c76f6c"
+      },
+      {
+        "model_key": "eva02_base",
+        "profile_id": "eva02_base_r224",
+        "display_name": "EVA-02 Base",
+        "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 224,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 85763334,
+        "params_m": 85.76,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.305,
+          "median_ms": 20.848,
+          "p95_ms": 22.966,
+          "p99_ms": 28.639
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.328,
+          "median_ms": 0.325,
+          "p95_ms": 0.421,
+          "p99_ms": 0.445
+        },
+        "forward_inference": {
+          "mean_ms": 16.691,
+          "median_ms": 16.867,
+          "p95_ms": 19.873,
+          "p99_ms": 22.478
+        },
+        "prediction_readback": {
+          "mean_ms": 0.186,
+          "median_ms": 0.166,
+          "p95_ms": 0.304,
+          "p99_ms": 0.422
+        },
+        "total_end_to_end": {
+          "mean_ms": 38.51,
+          "median_ms": 38.143,
+          "p95_ms": 43.643,
+          "p99_ms": 44.963
+        },
+        "throughput_b1_img_s": 25.97,
+        "peak_vram_b1_mb": 519.8,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 224.88,
+        "peak_vram_batch_mb": 810.9,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/eva02_base_full_ft_r224_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "6decf1893186"
+      },
+      {
+        "model_key": "eva02_base_448",
+        "profile_id": "eva02_base_448_r448",
+        "display_name": "EVA-02 Base (448px)",
+        "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 448,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 86353158,
+        "params_m": 86.35,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 24.377,
+          "median_ms": 23.613,
+          "p95_ms": 29.143,
+          "p99_ms": 32.726
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.492,
+          "median_ms": 0.483,
+          "p95_ms": 0.622,
+          "p99_ms": 0.713
+        },
+        "forward_inference": {
+          "mean_ms": 23.231,
+          "median_ms": 23.233,
+          "p95_ms": 24.044,
+          "p99_ms": 24.396
+        },
+        "prediction_readback": {
+          "mean_ms": 0.259,
+          "median_ms": 0.246,
+          "p95_ms": 0.409,
+          "p99_ms": 0.437
+        },
+        "total_end_to_end": {
+          "mean_ms": 48.359,
+          "median_ms": 47.56,
+          "p95_ms": 53.707,
+          "p99_ms": 55.886
+        },
+        "throughput_b1_img_s": 20.68,
+        "peak_vram_b1_mb": 562.2,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 52.61,
+        "peak_vram_batch_mb": 1692.8,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/eva02_base_448_full_ft_r448_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "1e6ca3fbda50"
+      },
+      {
+        "model_key": "siglip2_base_384",
+        "profile_id": "siglip2_base_384_r384",
+        "display_name": "SigLIP 2-Base (384px)",
+        "timm_id": "vit_base_patch16_siglip_384.v2_webli",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 384,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 93180678,
+        "params_m": 93.18,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 22.673,
+          "median_ms": 22.316,
+          "p95_ms": 24.375,
+          "p99_ms": 31.584
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.44,
+          "median_ms": 0.43,
+          "p95_ms": 0.535,
+          "p99_ms": 0.581
+        },
+        "forward_inference": {
+          "mean_ms": 13.314,
+          "median_ms": 13.228,
+          "p95_ms": 14.35,
+          "p99_ms": 14.516
+        },
+        "prediction_readback": {
+          "mean_ms": 0.236,
+          "median_ms": 0.222,
+          "p95_ms": 0.388,
+          "p99_ms": 0.471
+        },
+        "total_end_to_end": {
+          "mean_ms": 36.663,
+          "median_ms": 36.488,
+          "p95_ms": 38.586,
+          "p99_ms": 45.786
+        },
+        "throughput_b1_img_s": 27.28,
+        "peak_vram_b1_mb": 565.2,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 131.28,
+        "peak_vram_batch_mb": 1019.8,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/siglip2_base_384_full_ft_r384_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "a27f90419cd4"
+      },
+      {
+        "model_key": "siglip2_base_512",
+        "profile_id": "siglip2_base_512_r512",
+        "display_name": "SigLIP 2-Base (512px)",
+        "timm_id": "vit_base_patch16_siglip_512.v2_webli",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 512,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 93524742,
+        "params_m": 93.52,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 24.73,
+          "median_ms": 24.053,
+          "p95_ms": 27.587,
+          "p99_ms": 33.4
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.604,
+          "median_ms": 0.588,
+          "p95_ms": 0.723,
+          "p99_ms": 0.808
+        },
+        "forward_inference": {
+          "mean_ms": 16.982,
+          "median_ms": 16.982,
+          "p95_ms": 17.49,
+          "p99_ms": 17.667
+        },
+        "prediction_readback": {
+          "mean_ms": 0.237,
+          "median_ms": 0.227,
+          "p95_ms": 0.329,
+          "p99_ms": 0.414
+        },
+        "total_end_to_end": {
+          "mean_ms": 42.553,
+          "median_ms": 41.878,
+          "p95_ms": 45.606,
+          "p99_ms": 52.014
+        },
+        "throughput_b1_img_s": 23.5,
+        "peak_vram_b1_mb": 571.3,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 68.84,
+        "peak_vram_batch_mb": 1398.8,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/siglip2_base_512_full_ft_r512_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "5961b5212bae"
+      },
+      {
+        "model_key": "convnextv2_base_384",
+        "profile_id": "convnextv2_base_384_r384",
+        "display_name": "ConvNeXt V2-Base (384px)",
+        "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+        "family": "CNN",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 384,
+        "num_classes": 6,
+        "dataset": "trashnet",
+        "fold": 0,
+        "total_params": 87698950,
+        "params_m": 87.7,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 23.138,
+          "median_ms": 22.815,
+          "p95_ms": 25.903,
+          "p99_ms": 27.363
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.45,
+          "median_ms": 0.446,
+          "p95_ms": 0.543,
+          "p99_ms": 0.593
+        },
+        "forward_inference": {
+          "mean_ms": 22.527,
+          "median_ms": 22.791,
+          "p95_ms": 25.099,
+          "p99_ms": 27.033
+        },
+        "prediction_readback": {
+          "mean_ms": 0.163,
+          "median_ms": 0.148,
+          "p95_ms": 0.274,
+          "p99_ms": 0.339
+        },
+        "total_end_to_end": {
+          "mean_ms": 46.278,
+          "median_ms": 46.707,
+          "p95_ms": 50.553,
+          "p99_ms": 54.188
+        },
+        "throughput_b1_img_s": 21.61,
+        "peak_vram_b1_mb": 531.2,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 71.35,
+        "peak_vram_batch_mb": 2269.5,
+        "checkpoint_path": "results/trashnet/group_sscd060_dino084_5fold/convnextv2_base_384_full_ft_r384_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "09d328e83f64"
+      }
+    ],
+    "realwaste": [
+      {
+        "model_key": "mobilenetv4",
+        "profile_id": "mobilenetv4_r256",
+        "display_name": "MobileNetV4-Conv-M",
+        "timm_id": "mobilenetv4_conv_medium.e500_r256_in1k",
+        "family": "CNN",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 256,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 8446041,
+        "params_m": 8.45,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 22.336,
+          "median_ms": 21.946,
+          "p95_ms": 24.108,
+          "p99_ms": 30.345
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.366,
+          "median_ms": 0.372,
+          "p95_ms": 0.437,
+          "p99_ms": 0.461
+        },
+        "forward_inference": {
+          "mean_ms": 11.635,
+          "median_ms": 11.561,
+          "p95_ms": 13.724,
+          "p99_ms": 17.201
+        },
+        "prediction_readback": {
+          "mean_ms": 0.158,
+          "median_ms": 0.14,
+          "p95_ms": 0.25,
+          "p99_ms": 0.275
+        },
+        "total_end_to_end": {
+          "mean_ms": 34.495,
+          "median_ms": 34.134,
+          "p95_ms": 38.975,
+          "p99_ms": 44.722
+        },
+        "throughput_b1_img_s": 28.99,
+        "peak_vram_b1_mb": 59.4,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 1496.53,
+        "peak_vram_batch_mb": 216.9,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/mobilenetv4_full_ft_r256_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "83d75e658935"
+      },
+      {
+        "model_key": "convnextv2_base",
+        "profile_id": "convnextv2_base_r224",
+        "display_name": "ConvNeXt V2-Base",
+        "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k",
+        "family": "CNN",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 224,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 87702025,
+        "params_m": 87.7,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.784,
+          "median_ms": 21.485,
+          "p95_ms": 24.567,
+          "p99_ms": 26.522
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.342,
+          "median_ms": 0.333,
+          "p95_ms": 0.442,
+          "p99_ms": 0.497
+        },
+        "forward_inference": {
+          "mean_ms": 20.612,
+          "median_ms": 20.856,
+          "p95_ms": 23.561,
+          "p99_ms": 27.666
+        },
+        "prediction_readback": {
+          "mean_ms": 0.156,
+          "median_ms": 0.145,
+          "p95_ms": 0.222,
+          "p99_ms": 0.414
+        },
+        "total_end_to_end": {
+          "mean_ms": 42.894,
+          "median_ms": 42.847,
+          "p95_ms": 47.432,
+          "p99_ms": 50.401
+        },
+        "throughput_b1_img_s": 23.31,
+        "peak_vram_b1_mb": 516.9,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 202.67,
+        "peak_vram_batch_mb": 1000.9,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/convnextv2_base_full_ft_r224_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "354178324d2b"
+      },
+      {
+        "model_key": "vit_b16",
+        "profile_id": "vit_b16_r224",
+        "display_name": "ViT-B/16",
+        "timm_id": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 224,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 85805577,
+        "params_m": 85.81,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.787,
+          "median_ms": 21.387,
+          "p95_ms": 23.325,
+          "p99_ms": 25.254
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.338,
+          "median_ms": 0.334,
+          "p95_ms": 0.437,
+          "p99_ms": 0.444
+        },
+        "forward_inference": {
+          "mean_ms": 11.324,
+          "median_ms": 11.436,
+          "p95_ms": 12.137,
+          "p99_ms": 12.178
+        },
+        "prediction_readback": {
+          "mean_ms": 0.219,
+          "median_ms": 0.212,
+          "p95_ms": 0.321,
+          "p99_ms": 0.39
+        },
+        "total_end_to_end": {
+          "mean_ms": 33.667,
+          "median_ms": 33.389,
+          "p95_ms": 34.832,
+          "p99_ms": 37.954
+        },
+        "throughput_b1_img_s": 29.7,
+        "peak_vram_b1_mb": 520.1,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 430.64,
+        "peak_vram_batch_mb": 668.8,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/vit_b16_full_ft_r224_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "6440c01ad89c"
+      },
+      {
+        "model_key": "dinov3_base",
+        "profile_id": "dinov3_base_r256",
+        "display_name": "DINOv3-Base",
+        "timm_id": "vit_base_patch16_dinov3.lvd1689m",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 256,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 85648137,
+        "params_m": 85.65,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.524,
+          "median_ms": 21.414,
+          "p95_ms": 23.937,
+          "p99_ms": 24.745
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.358,
+          "median_ms": 0.354,
+          "p95_ms": 0.436,
+          "p99_ms": 0.476
+        },
+        "forward_inference": {
+          "mean_ms": 16.28,
+          "median_ms": 16.143,
+          "p95_ms": 18.012,
+          "p99_ms": 19.159
+        },
+        "prediction_readback": {
+          "mean_ms": 0.226,
+          "median_ms": 0.215,
+          "p95_ms": 0.347,
+          "p99_ms": 0.431
+        },
+        "total_end_to_end": {
+          "mean_ms": 38.387,
+          "median_ms": 38.16,
+          "p95_ms": 40.973,
+          "p99_ms": 42.031
+        },
+        "throughput_b1_img_s": 26.05,
+        "peak_vram_b1_mb": 520.8,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 242.11,
+        "peak_vram_batch_mb": 725.4,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/dinov3_base_full_ft_r256_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "80a64a3fd9bb"
+      },
+      {
+        "model_key": "siglip2_base",
+        "profile_id": "siglip2_base_r256",
+        "display_name": "SigLIP 2-Base",
+        "timm_id": "vit_base_patch16_siglip_256.v2_webli",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 256,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 92937225,
+        "params_m": 92.94,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.537,
+          "median_ms": 21.33,
+          "p95_ms": 23.903,
+          "p99_ms": 25.133
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.351,
+          "median_ms": 0.345,
+          "p95_ms": 0.444,
+          "p99_ms": 0.484
+        },
+        "forward_inference": {
+          "mean_ms": 14.692,
+          "median_ms": 14.575,
+          "p95_ms": 16.105,
+          "p99_ms": 17.374
+        },
+        "prediction_readback": {
+          "mean_ms": 0.227,
+          "median_ms": 0.219,
+          "p95_ms": 0.344,
+          "p99_ms": 0.551
+        },
+        "total_end_to_end": {
+          "mean_ms": 36.807,
+          "median_ms": 36.673,
+          "p95_ms": 39.213,
+          "p99_ms": 41.582
+        },
+        "throughput_b1_img_s": 27.17,
+        "peak_vram_b1_mb": 560.7,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 301.14,
+        "peak_vram_batch_mb": 750.9,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/siglip2_base_full_ft_r256_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "89e14adb5b49"
+      },
+      {
+        "model_key": "eva02_base",
+        "profile_id": "eva02_base_r224",
+        "display_name": "EVA-02 Base",
+        "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 224,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 85765641,
+        "params_m": 85.77,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.666,
+          "median_ms": 20.997,
+          "p95_ms": 25.978,
+          "p99_ms": 27.582
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.329,
+          "median_ms": 0.328,
+          "p95_ms": 0.406,
+          "p99_ms": 0.453
+        },
+        "forward_inference": {
+          "mean_ms": 16.974,
+          "median_ms": 17.026,
+          "p95_ms": 19.308,
+          "p99_ms": 21.273
+        },
+        "prediction_readback": {
+          "mean_ms": 0.182,
+          "median_ms": 0.164,
+          "p95_ms": 0.276,
+          "p99_ms": 0.369
+        },
+        "total_end_to_end": {
+          "mean_ms": 39.151,
+          "median_ms": 38.307,
+          "p95_ms": 44.978,
+          "p99_ms": 48.868
+        },
+        "throughput_b1_img_s": 25.54,
+        "peak_vram_b1_mb": 519.8,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 211.57,
+        "peak_vram_batch_mb": 810.9,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/eva02_base_full_ft_r224_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "00f8d4365587"
+      },
+      {
+        "model_key": "eva02_base_448",
+        "profile_id": "eva02_base_448_r448",
+        "display_name": "EVA-02 Base (448px)",
+        "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 448,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 86355465,
+        "params_m": 86.36,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 24.245,
+          "median_ms": 23.251,
+          "p95_ms": 27.903,
+          "p99_ms": 29.547
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.494,
+          "median_ms": 0.478,
+          "p95_ms": 0.6,
+          "p99_ms": 0.603
+        },
+        "forward_inference": {
+          "mean_ms": 23.274,
+          "median_ms": 23.313,
+          "p95_ms": 23.957,
+          "p99_ms": 24.317
+        },
+        "prediction_readback": {
+          "mean_ms": 0.237,
+          "median_ms": 0.24,
+          "p95_ms": 0.348,
+          "p99_ms": 0.397
+        },
+        "total_end_to_end": {
+          "mean_ms": 48.25,
+          "median_ms": 47.357,
+          "p95_ms": 52.444,
+          "p99_ms": 53.903
+        },
+        "throughput_b1_img_s": 20.73,
+        "peak_vram_b1_mb": 562.2,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 50.21,
+        "peak_vram_batch_mb": 1692.8,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/eva02_base_448_full_ft_r448_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "8011a89c963f"
+      },
+      {
+        "model_key": "siglip2_base_384",
+        "profile_id": "siglip2_base_384_r384",
+        "display_name": "SigLIP 2-Base (384px)",
+        "timm_id": "vit_base_patch16_siglip_384.v2_webli",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 384,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 93182985,
+        "params_m": 93.18,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 23.429,
+          "median_ms": 22.641,
+          "p95_ms": 26.149,
+          "p99_ms": 37.144
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.432,
+          "median_ms": 0.419,
+          "p95_ms": 0.544,
+          "p99_ms": 0.583
+        },
+        "forward_inference": {
+          "mean_ms": 12.873,
+          "median_ms": 12.902,
+          "p95_ms": 13.833,
+          "p99_ms": 14.387
+        },
+        "prediction_readback": {
+          "mean_ms": 0.223,
+          "median_ms": 0.207,
+          "p95_ms": 0.353,
+          "p99_ms": 0.378
+        },
+        "total_end_to_end": {
+          "mean_ms": 36.957,
+          "median_ms": 36.394,
+          "p95_ms": 40.507,
+          "p99_ms": 51.667
+        },
+        "throughput_b1_img_s": 27.06,
+        "peak_vram_b1_mb": 565.2,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 123.57,
+        "peak_vram_batch_mb": 1019.8,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/siglip2_base_384_full_ft_r384_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "54bfd6f4c372"
+      },
+      {
+        "model_key": "siglip2_base_512",
+        "profile_id": "siglip2_base_512_r512",
+        "display_name": "SigLIP 2-Base (512px)",
+        "timm_id": "vit_base_patch16_siglip_512.v2_webli",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 512,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 93527049,
+        "params_m": 93.53,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 26.435,
+          "median_ms": 24.694,
+          "p95_ms": 34.527,
+          "p99_ms": 49.085
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.618,
+          "median_ms": 0.601,
+          "p95_ms": 0.79,
+          "p99_ms": 0.897
+        },
+        "forward_inference": {
+          "mean_ms": 17.452,
+          "median_ms": 17.118,
+          "p95_ms": 20.201,
+          "p99_ms": 20.653
+        },
+        "prediction_readback": {
+          "mean_ms": 0.28,
+          "median_ms": 0.264,
+          "p95_ms": 0.473,
+          "p99_ms": 0.548
+        },
+        "total_end_to_end": {
+          "mean_ms": 44.785,
+          "median_ms": 42.893,
+          "p95_ms": 53.743,
+          "p99_ms": 66.897
+        },
+        "throughput_b1_img_s": 22.33,
+        "peak_vram_b1_mb": 571.3,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 65.47,
+        "peak_vram_batch_mb": 1398.8,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/siglip2_base_512_full_ft_r512_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "b5f324c9dfba"
+      },
+      {
+        "model_key": "convnextv2_base_384",
+        "profile_id": "convnextv2_base_384_r384",
+        "display_name": "ConvNeXt V2-Base (384px)",
+        "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+        "family": "CNN",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 384,
+        "num_classes": 9,
+        "dataset": "realwaste",
+        "fold": 0,
+        "total_params": 87702025,
+        "params_m": 87.7,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 23.451,
+          "median_ms": 23.149,
+          "p95_ms": 25.92,
+          "p99_ms": 30.938
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.447,
+          "median_ms": 0.438,
+          "p95_ms": 0.535,
+          "p99_ms": 0.604
+        },
+        "forward_inference": {
+          "mean_ms": 22.846,
+          "median_ms": 23.488,
+          "p95_ms": 26.033,
+          "p99_ms": 29.876
+        },
+        "prediction_readback": {
+          "mean_ms": 0.155,
+          "median_ms": 0.144,
+          "p95_ms": 0.233,
+          "p99_ms": 0.254
+        },
+        "total_end_to_end": {
+          "mean_ms": 46.898,
+          "median_ms": 47.006,
+          "p95_ms": 53.346,
+          "p99_ms": 57.493
+        },
+        "throughput_b1_img_s": 21.32,
+        "peak_vram_b1_mb": 532.2,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 70.08,
+        "peak_vram_batch_mb": 2269.5,
+        "checkpoint_path": "results/realwaste/group_sscd060_dino084_5fold/convnextv2_base_384_full_ft_r384_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "89e64fe993c5"
+      }
+    ],
+    "mmorwad": [
+      {
+        "model_key": "mobilenetv4",
+        "profile_id": "mobilenetv4_r256",
+        "display_name": "MobileNetV4-Conv-M",
+        "timm_id": "mobilenetv4_conv_medium.e500_r256_in1k",
+        "family": "CNN",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 256,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 8440917,
+        "params_m": 8.44,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 22.578,
+          "median_ms": 22.12,
+          "p95_ms": 23.855,
+          "p99_ms": 30.721
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.351,
+          "median_ms": 0.35,
+          "p95_ms": 0.45,
+          "p99_ms": 0.477
+        },
+        "forward_inference": {
+          "mean_ms": 11.558,
+          "median_ms": 11.51,
+          "p95_ms": 13.917,
+          "p99_ms": 15.701
+        },
+        "prediction_readback": {
+          "mean_ms": 0.145,
+          "median_ms": 0.136,
+          "p95_ms": 0.212,
+          "p99_ms": 0.305
+        },
+        "total_end_to_end": {
+          "mean_ms": 34.632,
+          "median_ms": 34.087,
+          "p95_ms": 38.685,
+          "p99_ms": 45.006
+        },
+        "throughput_b1_img_s": 28.87,
+        "peak_vram_b1_mb": 59.4,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 1518.05,
+        "peak_vram_batch_mb": 216.9,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/mobilenetv4_full_ft_r256_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "fda18ca5a162"
+      },
+      {
+        "model_key": "convnextv2_base",
+        "profile_id": "convnextv2_base_r224",
+        "display_name": "ConvNeXt V2-Base",
+        "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k",
+        "family": "CNN",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 224,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 87697925,
+        "params_m": 87.7,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.537,
+          "median_ms": 21.223,
+          "p95_ms": 23.218,
+          "p99_ms": 25.492
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.343,
+          "median_ms": 0.342,
+          "p95_ms": 0.444,
+          "p99_ms": 0.511
+        },
+        "forward_inference": {
+          "mean_ms": 20.458,
+          "median_ms": 20.21,
+          "p95_ms": 24.122,
+          "p99_ms": 26.51
+        },
+        "prediction_readback": {
+          "mean_ms": 0.153,
+          "median_ms": 0.143,
+          "p95_ms": 0.212,
+          "p99_ms": 0.283
+        },
+        "total_end_to_end": {
+          "mean_ms": 42.491,
+          "median_ms": 42.118,
+          "p95_ms": 48.125,
+          "p99_ms": 51.021
+        },
+        "throughput_b1_img_s": 23.53,
+        "peak_vram_b1_mb": 516.9,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 197.03,
+        "peak_vram_batch_mb": 1000.8,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/convnextv2_base_full_ft_r224_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "3e5c99aa8bf5"
+      },
+      {
+        "model_key": "vit_b16",
+        "profile_id": "vit_b16_r224",
+        "display_name": "ViT-B/16",
+        "timm_id": "vit_base_patch16_224.augreg2_in21k_ft_in1k",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 224,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 85802501,
+        "params_m": 85.8,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.254,
+          "median_ms": 21.123,
+          "p95_ms": 23.395,
+          "p99_ms": 24.596
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.327,
+          "median_ms": 0.322,
+          "p95_ms": 0.43,
+          "p99_ms": 0.469
+        },
+        "forward_inference": {
+          "mean_ms": 11.804,
+          "median_ms": 11.781,
+          "p95_ms": 12.54,
+          "p99_ms": 12.916
+        },
+        "prediction_readback": {
+          "mean_ms": 0.206,
+          "median_ms": 0.185,
+          "p95_ms": 0.327,
+          "p99_ms": 0.382
+        },
+        "total_end_to_end": {
+          "mean_ms": 33.591,
+          "median_ms": 33.446,
+          "p95_ms": 36.108,
+          "p99_ms": 37.205
+        },
+        "throughput_b1_img_s": 29.77,
+        "peak_vram_b1_mb": 520.1,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 428.99,
+        "peak_vram_batch_mb": 668.8,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/vit_b16_full_ft_r224_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "4196de0d07f1"
+      },
+      {
+        "model_key": "dinov3_base",
+        "profile_id": "dinov3_base_r256",
+        "display_name": "DINOv3-Base",
+        "timm_id": "vit_base_patch16_dinov3.lvd1689m",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 256,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 85645061,
+        "params_m": 85.65,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.702,
+          "median_ms": 21.185,
+          "p95_ms": 23.95,
+          "p99_ms": 27.486
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.352,
+          "median_ms": 0.347,
+          "p95_ms": 0.466,
+          "p99_ms": 0.5
+        },
+        "forward_inference": {
+          "mean_ms": 16.07,
+          "median_ms": 16.073,
+          "p95_ms": 17.426,
+          "p99_ms": 18.582
+        },
+        "prediction_readback": {
+          "mean_ms": 0.211,
+          "median_ms": 0.199,
+          "p95_ms": 0.31,
+          "p99_ms": 0.354
+        },
+        "total_end_to_end": {
+          "mean_ms": 38.336,
+          "median_ms": 37.798,
+          "p95_ms": 40.983,
+          "p99_ms": 44.569
+        },
+        "throughput_b1_img_s": 26.08,
+        "peak_vram_b1_mb": 520.8,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 235.83,
+        "peak_vram_batch_mb": 725.4,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/dinov3_base_full_ft_r256_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "9bbb6661a1b0"
+      },
+      {
+        "model_key": "siglip2_base",
+        "profile_id": "siglip2_base_r256",
+        "display_name": "SigLIP 2-Base",
+        "timm_id": "vit_base_patch16_siglip_256.v2_webli",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 256,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 92934149,
+        "params_m": 92.93,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.553,
+          "median_ms": 21.006,
+          "p95_ms": 23.789,
+          "p99_ms": 31.936
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.364,
+          "median_ms": 0.359,
+          "p95_ms": 0.459,
+          "p99_ms": 0.497
+        },
+        "forward_inference": {
+          "mean_ms": 13.358,
+          "median_ms": 13.416,
+          "p95_ms": 13.72,
+          "p99_ms": 13.787
+        },
+        "prediction_readback": {
+          "mean_ms": 0.223,
+          "median_ms": 0.214,
+          "p95_ms": 0.347,
+          "p99_ms": 0.55
+        },
+        "total_end_to_end": {
+          "mean_ms": 35.498,
+          "median_ms": 35.075,
+          "p95_ms": 37.847,
+          "p99_ms": 46.349
+        },
+        "throughput_b1_img_s": 28.17,
+        "peak_vram_b1_mb": 560.7,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 301.54,
+        "peak_vram_batch_mb": 750.9,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/siglip2_base_full_ft_r256_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "92c527be18f2"
+      },
+      {
+        "model_key": "eva02_base",
+        "profile_id": "eva02_base_r224",
+        "display_name": "EVA-02 Base",
+        "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 224,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 85762565,
+        "params_m": 85.76,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 21.715,
+          "median_ms": 21.141,
+          "p95_ms": 23.802,
+          "p99_ms": 33.921
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.31,
+          "median_ms": 0.305,
+          "p95_ms": 0.421,
+          "p99_ms": 0.493
+        },
+        "forward_inference": {
+          "mean_ms": 16.867,
+          "median_ms": 16.816,
+          "p95_ms": 18.657,
+          "p99_ms": 19.532
+        },
+        "prediction_readback": {
+          "mean_ms": 0.185,
+          "median_ms": 0.178,
+          "p95_ms": 0.258,
+          "p99_ms": 0.332
+        },
+        "total_end_to_end": {
+          "mean_ms": 39.077,
+          "median_ms": 38.618,
+          "p95_ms": 41.711,
+          "p99_ms": 49.166
+        },
+        "throughput_b1_img_s": 25.59,
+        "peak_vram_b1_mb": 519.8,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 209.08,
+        "peak_vram_batch_mb": 810.9,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/eva02_base_full_ft_r224_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "a81d507139a6"
+      },
+      {
+        "model_key": "eva02_base_448",
+        "profile_id": "eva02_base_448_r448",
+        "display_name": "EVA-02 Base (448px)",
+        "timm_id": "eva02_base_patch14_448.mim_in22k_ft_in22k_in1k",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 448,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 86352389,
+        "params_m": 86.35,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 24.87,
+          "median_ms": 23.833,
+          "p95_ms": 29.168,
+          "p99_ms": 36.639
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.527,
+          "median_ms": 0.511,
+          "p95_ms": 0.642,
+          "p99_ms": 0.871
+        },
+        "forward_inference": {
+          "mean_ms": 23.372,
+          "median_ms": 23.264,
+          "p95_ms": 24.195,
+          "p99_ms": 24.816
+        },
+        "prediction_readback": {
+          "mean_ms": 0.245,
+          "median_ms": 0.245,
+          "p95_ms": 0.375,
+          "p99_ms": 0.527
+        },
+        "total_end_to_end": {
+          "mean_ms": 49.015,
+          "median_ms": 47.674,
+          "p95_ms": 54.084,
+          "p99_ms": 60.8
+        },
+        "throughput_b1_img_s": 20.4,
+        "peak_vram_b1_mb": 562.2,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 48.9,
+        "peak_vram_batch_mb": 1692.8,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/eva02_base_448_full_ft_r448_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "4104093046f8"
+      },
+      {
+        "model_key": "siglip2_base_384",
+        "profile_id": "siglip2_base_384_r384",
+        "display_name": "SigLIP 2-Base (384px)",
+        "timm_id": "vit_base_patch16_siglip_384.v2_webli",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 384,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 93179909,
+        "params_m": 93.18,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 23.306,
+          "median_ms": 22.902,
+          "p95_ms": 25.814,
+          "p99_ms": 27.713
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.448,
+          "median_ms": 0.438,
+          "p95_ms": 0.555,
+          "p99_ms": 0.634
+        },
+        "forward_inference": {
+          "mean_ms": 13.649,
+          "median_ms": 13.653,
+          "p95_ms": 14.426,
+          "p99_ms": 14.558
+        },
+        "prediction_readback": {
+          "mean_ms": 0.211,
+          "median_ms": 0.213,
+          "p95_ms": 0.302,
+          "p99_ms": 0.333
+        },
+        "total_end_to_end": {
+          "mean_ms": 37.614,
+          "median_ms": 37.172,
+          "p95_ms": 40.448,
+          "p99_ms": 42.955
+        },
+        "throughput_b1_img_s": 26.59,
+        "peak_vram_b1_mb": 565.2,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 123.56,
+        "peak_vram_batch_mb": 1019.8,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/siglip2_base_384_full_ft_r384_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "37322ec75ab4"
+      },
+      {
+        "model_key": "siglip2_base_512",
+        "profile_id": "siglip2_base_512_r512",
+        "display_name": "SigLIP 2-Base (512px)",
+        "timm_id": "vit_base_patch16_siglip_512.v2_webli",
+        "family": "ViT",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 512,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 93523973,
+        "params_m": 93.52,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 24.866,
+          "median_ms": 24.307,
+          "p95_ms": 26.986,
+          "p99_ms": 32.642
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.58,
+          "median_ms": 0.572,
+          "p95_ms": 0.676,
+          "p99_ms": 0.701
+        },
+        "forward_inference": {
+          "mean_ms": 17.018,
+          "median_ms": 17.039,
+          "p95_ms": 17.419,
+          "p99_ms": 17.728
+        },
+        "prediction_readback": {
+          "mean_ms": 0.244,
+          "median_ms": 0.236,
+          "p95_ms": 0.394,
+          "p99_ms": 0.444
+        },
+        "total_end_to_end": {
+          "mean_ms": 42.709,
+          "median_ms": 42.152,
+          "p95_ms": 45.115,
+          "p99_ms": 51.259
+        },
+        "throughput_b1_img_s": 23.41,
+        "peak_vram_b1_mb": 571.3,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 65.45,
+        "peak_vram_batch_mb": 1398.8,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/siglip2_base_512_full_ft_r512_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "03dbc15d0b5e"
+      },
+      {
+        "model_key": "convnextv2_base_384",
+        "profile_id": "convnextv2_base_384_r384",
+        "display_name": "ConvNeXt V2-Base (384px)",
+        "timm_id": "convnextv2_base.fcmae_ft_in22k_in1k_384",
+        "family": "CNN",
+        "param_scope": "vision_encoder_plus_classifier_head",
+        "img_size": 384,
+        "num_classes": 5,
+        "dataset": "mmorwad",
+        "fold": 0,
+        "total_params": 87697925,
+        "params_m": 87.7,
+        "precision": "torch.bfloat16",
+        "warmup_iters": 20,
+        "timed_iters": 100,
+        "preprocess": {
+          "mean_ms": 23.596,
+          "median_ms": 23.59,
+          "p95_ms": 25.138,
+          "p99_ms": 26.976
+        },
+        "h2d_transfer": {
+          "mean_ms": 0.465,
+          "median_ms": 0.463,
+          "p95_ms": 0.572,
+          "p99_ms": 0.595
+        },
+        "forward_inference": {
+          "mean_ms": 21.955,
+          "median_ms": 22.041,
+          "p95_ms": 25.184,
+          "p99_ms": 25.418
+        },
+        "prediction_readback": {
+          "mean_ms": 0.15,
+          "median_ms": 0.146,
+          "p95_ms": 0.195,
+          "p99_ms": 0.257
+        },
+        "total_end_to_end": {
+          "mean_ms": 46.166,
+          "median_ms": 45.903,
+          "p95_ms": 49.877,
+          "p99_ms": 52.105
+        },
+        "throughput_b1_img_s": 21.66,
+        "peak_vram_b1_mb": 532.2,
+        "throughput_batch_size": 32,
+        "throughput_batch_img_s": 70.08,
+        "peak_vram_batch_mb": 2269.5,
+        "checkpoint_path": "results/mmorwad/group_item_5fold/convnextv2_base_384_full_ft_r384_s42/fold_0/best_model.pt",
+        "checkpoint_sha256": "d231f3cf6e1f"
+      }
+    ]
+  },
+  "cross_dataset_head_check": {
+    "datasets_compared": [
+      "trashnet",
+      "realwaste",
+      "mmorwad"
+    ],
+    "checkpoints_profiled": 30,
+    "max_fwd_median_spread_ms": 1.449,
+    "mean_fwd_median_spread_ms": 0.79,
+    "max_e2e_median_spread_ms": 3.561,
+    "max_batch32_spread_img_s": 50.55
+  }
 }
