@@ -465,27 +465,27 @@ def _build_tab_literature_context() -> Path:
     bm = _summary_df()
     rows = [
         (r"\multicolumn{5}{@{}l}{\emph{CNNs and hybrids (external)}} \\"),
-        (r"InceptionV3 \cite{alkilinc2025ensemble,single2023realwaste} & Supervised FT & 5-fold (TN) / 10\% per class (RW) & 83.00 & 89.19 \\"),
-        (r"MobileNetV2 \cite{aral2018trashnet,single2023realwaste} & Supervised FT & Holdout (TN) / 10\% per class (RW) & 84.00 & 88.15 \\"),
-        (r"EfficientNet-B0 \cite{huynh2020sorting,shetty2026model} & Supervised FT & Holdout (TN) / repeated splits (RW) & 90.02 & $91.30\pm1.11$ \\"),
-        (r"ResNet50 \cite{meng2020garbage,shetty2026model} & Supervised FT & Holdout (TN) / repeated splits (RW) & 91.40 & $90.04\pm1.22$ \\"),
-        (r"ResNet34 \cite{kumsetty2023augmentation} & Supervised + aug. & Random holdout & 93.10 & -- \\"),
-        (r"InceptionV4 \cite{aral2018trashnet} & Supervised FT & Random holdout & 94.00 & -- \\"),
-        (r"DenseNet121 \cite{bircanoglu2018recyclenet,single2023realwaste} & Supervised FT & Train/val/test (TN) / 10\% test (RW) & 95.00 & 89.19 \\"),
-        (r"DenseNet201 + MobileNetV2 \cite{hossen2024reliable} & Supervised dual-CNN & Holdout split & 95.00 & -- \\"),
-        (r"EfficientNet-B4 \cite{qohhar2026efficientnet} & Supervised FT & MD5 + pHash duplicate-screened & -- & 93.26 \\"),
-        (r"DenseNet201 + Parallel SE \cite{islam2025solutions} & Supervised channel-attn. & Holdout split & 95.06 & 93.17 \\"),
-        (r"EfficientNetV2 \cite{huang2021portable,younis2024landfill} & Supervised FT & Holdout split & 94.69 & 96.31 \\"),
-        (r"MobileNetV4 \cite{echchidmi2026compact} & Multi-student distill. & Holdout split & 97.09 & -- \\"),
+        (r"InceptionV3 \cite{alkilinc2025ensemble,single2023realwaste} & Supervised FT & 5-fold CV (TN); 10\%/class test (RW) & 83.00 & 89.19 \\"),
+        (r"MobileNetV2 \cite{aral2018trashnet,single2023realwaste} & Supervised FT & Single split (TN); 10\%/class test (RW) & 84.00 & 88.15 \\"),
+        (r"EfficientNet-B0 \cite{huynh2020sorting,shetty2026model} & Supervised FT & Single split (TN); repeated splits (RW) & 90.02 & $91.30\pm1.11$ \\"),
+        (r"ResNet50 \cite{meng2020garbage,shetty2026model} & Supervised FT & Single split (TN); repeated splits (RW) & 91.40 & $90.04\pm1.22$ \\"),
+        (r"ResNet34 \cite{kumsetty2023augmentation} & Supervised + aug. & Single random split (TN) & 93.10 & -- \\"),
+        (r"InceptionV4 \cite{aral2018trashnet} & Supervised FT & Single random split (TN) & 94.00 & -- \\"),
+        (r"DenseNet121 \cite{bircanoglu2018recyclenet,single2023realwaste} & Supervised FT & 70/13/17 split (TN); 10\%/class test (RW) & 95.00 & 89.19 \\"),
+        (r"DenseNet201 + MobileNetV2 \cite{hossen2024reliable} & Supervised dual-CNN & 5-fold CV (TN) & 95.00 & -- \\"),
+        (r"EfficientNet-B4 \cite{qohhar2026efficientnet} & Supervised FT & 70/20/10 stratified, MD5+pHash (RW) & -- & 93.26 \\"),
+        (r"DenseNet201 + Parallel SE \cite{islam2025solutions} & Supervised channel-attn. & 70/10/20 split (TN \& RW) & 95.06 & 93.17 \\"),
+        (r"EfficientNetV2 \cite{huang2021portable,younis2024landfill} & Supervised FT & 70/13/17 (TN); single split (RW) & 94.69 & 96.31 \\"),
+        (r"MobileNetV4 \cite{echchidmi2026compact} & Multi-student distill. & 70/15/15 stratified split (TN) & 97.09 & -- \\"),
         (r"\midrule"),
         (r"\multicolumn{5}{@{}l}{\emph{Transformers and ensembles (external)}} \\"),
-        (r"ConvNeXtLarge \cite{alkilinc2025ensemble} & Supervised FT & 5-fold CV & 92.90 & -- \\"),
-        (r"Weighted CNN Ensemble \cite{alkilinc2025ensemble} & Supervised ensemble & 5-fold CV & 96.00 & -- \\"),
-        (r"ViT-B/16 \cite{huang2021portable} & Supervised FT & Holdout split & 96.98 & -- \\"),
+        (r"ConvNeXtLarge \cite{alkilinc2025ensemble} & Supervised FT & 5-fold CV (TN) & 92.90 & -- \\"),
+        (r"Weighted CNN Ensemble \cite{alkilinc2025ensemble} & Supervised ensemble & 5-fold CV (TN) & 96.00 & -- \\"),
+        (r"ViT-B/16 \cite{huang2021portable} & Supervised FT & 70/13/17 split (TN) & 96.98 & -- \\"),
         (r"\midrule"),
         (r"\multicolumn{5}{@{}l}{\emph{Frozen vision--language baselines (external)}} \\"),
-        (r"EVA-CLIP-8B \cite{funk2025fewshot} & Frozen 8.2B $k$-NN & Five 70/13/17 splits & $97.36\pm1.10$ & $95.25\pm0.39$ \\"),
-        (r"EVA-CLIP-18B \cite{funk2025fewshot} & Frozen 18.3B $k$-NN & Five 70/13/17 splits & $97.74\pm0.70$ & $95.80\pm0.16$ \\"),
+        (r"EVA-CLIP-8B \cite{funk2025fewshot} & Frozen 8.2B $k$-NN & Five 70/13/17 splits (TN \& RW) & $97.36\pm1.10$ & $95.25\pm0.39$ \\"),
+        (r"EVA-CLIP-18B \cite{funk2025fewshot} & Frozen 18.3B $k$-NN & Five 70/13/17 splits (TN \& RW) & $97.74\pm0.70$ & $95.80\pm0.16$ \\"),
         (r"\midrule"),
         (r"\multicolumn{5}{@{}l}{\emph{WasteSense references (this study; Table~\ref{tab:benchmark})}} \\"),
     ]
@@ -503,9 +503,9 @@ def _build_tab_literature_context() -> Path:
     lines = [
         "% Auto-generated by scripts/paper/build_assets.py — do not hand-edit.",
         r"\begin{table}[!htbp]\centering\scriptsize",
-        r"\caption{Published accuracy (\%) on TrashNet and RealWaste alongside our controlled references, separating supervision regime from split protocol. Hardware timings appear separately in Table~\ref{tab:profile}.}\label{tab:literature_context}",
-        r"\setlength{\tabcolsep}{3.8pt}\renewcommand{\arraystretch}{1.08}",
-        r"\begin{tabularx}{\linewidth}{@{}p{4.0cm}p{3.2cm}Xrr@{}}\toprule",
+        r"\caption{Published accuracy (\%) on TrashNet (TN) and RealWaste (RW) alongside our controlled references, separating supervision regime from split protocol. Train/val/test ratios (e.g., 70/13/17) and single splits denote image-level holdouts without duplicate/object isolation; 5-fold CV denotes image-level cross-validation; 5-fold group CV (60/20/20) enforces 0.00\% object/near-duplicate leakage. Hardware timings appear separately in Table~\ref{tab:profile}.}\label{tab:literature_context}",
+        r"\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.08}",
+        r"\begin{tabularx}{\linewidth}{@{}p{3.8cm}p{3.0cm}Xrr@{}}\toprule",
         r"\textbf{Model and Study} & \textbf{Supervision / Regime} & \textbf{Reported Split Protocol} & \textbf{TrashNet} & \textbf{RealWaste} \\\midrule",
         *rows,
         r"\bottomrule\end{tabularx}",
@@ -1272,8 +1272,8 @@ def _build_fig_dataset_rep() -> Path:
 
 def _fig_methodology() -> Path:
     """Graphical 5-stage horizontal WasteSense workflow with embedded visual motifs."""
-    fig, ax = plt.subplots(figsize=(7.4, 2.20))
-    ax.set(xlim=(0, 15.0), ylim=(0, 4.35))
+    fig, ax = plt.subplots(figsize=(7.4, 2.22))
+    ax.set(xlim=(0, 15.6), ylim=(0, 4.35))
     ax.axis("off")
 
     df_tn = pd.read_csv(SPLITS_DIR / "trashnet" / PRIMARY_REGIME["trashnet"] / "fold_0.csv")
@@ -1287,7 +1287,7 @@ def _fig_methodology() -> Path:
         ("04", "Fine-Tuning", "10 Configs · 20 Ep", PALETTE["ochre"]),
         ("05", "Multi-Axis Eval", "F1 · Shift · Latency", PALETTE["sage"]),
     ]
-    w, gap = 2.60, 0.43
+    w, gap = 2.74, 0.40
     for i, (num, title, stat, col) in enumerate(cards):
         x = 0.14 + i * (w + gap)
         cx = x + w / 2
@@ -1295,37 +1295,38 @@ def _fig_methodology() -> Path:
         _rbox(ax, x, 3.48, w, 0.66, fc=col, ec=col, lw=0.0, r=0.10, zorder=3)
         ax.text(x + 0.28, 3.81, num, ha="center", va="center", fontsize=7.8, weight="bold", color="#CBD5E1", zorder=4)
         ax.text(x + 0.56, 3.81, title, ha="left", va="center", fontsize=7.6, weight="bold", color="white", zorder=4)
-        # Footer stat strip
-        _rbox(ax, x + 0.14, 0.30, w - 0.28, 0.42, fc="#F8FAFC", ec="#E2E8F0", lw=0.6, r=0.06, zorder=3)
-        ax.text(cx, 0.51, stat, ha="center", va="center", fontsize=6.6, weight="bold", color=PALETTE["ink"], zorder=4)
+        # Footer stat strip — generous width & compact type so text never clips pill border
+        _rbox(ax, x + 0.08, 0.28, w - 0.16, 0.44, fc="#F8FAFC", ec="#E2E8F0", lw=0.65, r=0.06, zorder=3)
+        ax.text(cx, 0.50, stat, ha="center", va="center", fontsize=5.85, weight="bold", color=PALETTE["ink"], zorder=4)
 
-        # Dedicated vector graphic inside canvas (y=0.90 .. 3.30)
+        # Dedicated vector graphic inside canvas (y=0.88 .. 3.30)
         if i == 0:
-            # 3 cascaded dataset thumbnails
+            # 3 staggered dataset thumbnails labeled directly with full dataset names
             crops = [
-                (REPO_ROOT / df_tn.loc[df_tn.label == "plastic", "path"].sort_values().iloc[0], x + 0.32, 1.90),
-                (REPO_ROOT / df_rw.loc[df_rw.label == "Plastic", "path"].sort_values().iloc[0], x + 0.90, 1.48),
-                (REPO_ROOT / df_mm.loc[df_mm.label == "plastic", "path"].sort_values().iloc[0], x + 1.48, 1.06),
+                (REPO_ROOT / df_tn.loc[df_tn.label == "plastic", "path"].sort_values().iloc[0], x + 0.20, 2.34, "TrashNet", PALETTE["navy"]),
+                (REPO_ROOT / df_rw.loc[df_rw.label == "Plastic", "path"].sort_values().iloc[0], x + 0.48, 1.62, "RealWaste", PALETTE["teal"]),
+                (REPO_ROOT / df_mm.loc[df_mm.label == "plastic", "path"].sort_values().iloc[0], x + 0.76, 0.90, "MMoRWaD", PALETTE["ochre"]),
             ]
-            for cpath, tx, ty in crops:
-                ax.imshow(_crop_square(cpath, 120), extent=(tx, tx + 0.80, ty, ty + 0.80), aspect="auto", zorder=3)
-                ax.add_patch(Rectangle((tx, ty), 0.80, 0.80, fill=False, ec=PALETTE["slate"], lw=0.75, zorder=4))
-            ax.text(x + 2.15, 2.75, "TN\nRW\nMM", ha="center", va="center", fontsize=6.4, weight="bold", color=PALETTE["muted"], linespacing=1.25)
+            for cpath, tx, ty, d_lbl, d_col in crops:
+                ax.imshow(_crop_square(cpath, 120), extent=(tx, tx + 0.66, ty, ty + 0.66), aspect="auto", zorder=3)
+                ax.add_patch(Rectangle((tx, ty), 0.66, 0.66, fill=False, ec=d_col, lw=0.80, zorder=4))
+                ax.text(tx + 0.76, ty + 0.33, d_lbl, ha="left", va="center", fontsize=6.0, weight="bold", color=d_col, zorder=4)
         elif i == 1:
-            # Visual graph motif: cluster + cut singleton
-            c_pts = [(x + 0.58, 2.58), (x + 1.18, 2.86), (x + 0.98, 2.04)]
+            # Visual graph motif: cluster + separated singleton nodes
+            c_pts = [(cx - 0.78, 2.58), (cx - 0.12, 2.88), (cx - 0.32, 2.02)]
             for u, v in [(0, 1), (1, 2), (0, 2)]:
                 ax.plot([c_pts[u][0], c_pts[v][0]], [c_pts[u][1], c_pts[v][1]], color=PALETTE["sage"], lw=1.5, zorder=3)
             for px, py in c_pts:
                 ax.add_patch(Circle((px, py), 0.14, fc=PALETTE["sage"], ec="#14532D", lw=0.7, zorder=4))
-            # Singleton & separated node
-            ax.plot([x + 1.72, x + 2.16], [1.46, 1.78], color=PALETTE["vermilion"], ls=":", lw=1.2, zorder=3)
-            ax.add_patch(Circle((x + 1.72, 1.46), 0.13, fc=PALETTE["teal"], ec=PALETTE["navy"], lw=0.7, zorder=4))
-            ax.add_patch(Circle((x + 2.16, 1.78), 0.13, fc=PALETTE["vermilion"], ec="#7F1D1D", lw=0.7, zorder=4))
-            ax.text(cx, 1.08, "Exact + Visual Graph", ha="center", va="center", fontsize=6.4, color=PALETTE["teal"], weight="bold")
+            ax.plot([cx + 0.34, cx + 0.80], [1.48, 1.80], color=PALETTE["vermilion"], ls=":", lw=1.2, zorder=3)
+            ax.add_patch(Circle((cx + 0.34, 1.48), 0.13, fc=PALETTE["teal"], ec=PALETTE["navy"], lw=0.7, zorder=4))
+            ax.add_patch(Circle((cx + 0.80, 1.80), 0.13, fc=PALETTE["vermilion"], ec="#7F1D1D", lw=0.7, zorder=4))
+            ax.text(cx, 1.06, "Exact + Visual Graph", ha="center", va="center", fontsize=6.3, color=PALETTE["teal"], weight="bold")
         elif i == 2:
             # 5x5 cyclic fold mini-matrix
-            gx0, gy0, cs = x + 0.40, 1.15, 0.34
+            cs = 0.34
+            gx0 = cx - (5 * cs + 4 * 0.03) / 2
+            gy0 = 1.15
             for r_k in range(5):
                 for c_k in range(5):
                     rc = PALETTE["navy"] if r_k == c_k else ("#F59E0B" if c_k == (r_k + 1) % 5 else "#CBD5E1")
@@ -1334,24 +1335,24 @@ def _fig_methodology() -> Path:
             # Warmup + cosine LR sparkline + encoder bars
             ts = np.linspace(0, 1, 40)
             lrs = np.where(ts <= 0.12, ts / 0.12, 0.05 + 0.95 * 0.5 * (1 + np.cos(np.pi * (ts - 0.12) / 0.88)))
-            ax.plot(x + 0.32 + ts * 1.96, 1.15 + lrs * 1.05, color=PALETTE["ochre"], lw=1.8, zorder=4)
-            ax.fill_between(x + 0.32 + ts * 1.96, 1.15, 1.15 + lrs * 1.05, color="#FEF3C7", alpha=0.6, zorder=3)
+            ax.plot(cx - 0.98 + ts * 1.96, 1.12 + lrs * 1.02, color=PALETTE["ochre"], lw=1.8, zorder=4)
+            ax.fill_between(cx - 0.98 + ts * 1.96, 1.12, 1.12 + lrs * 1.02, color="#FEF3C7", alpha=0.6, zorder=3)
             for bi, bw_col in enumerate([PALETTE["slate"], PALETTE["navy"], PALETTE["teal"], PALETTE["vermilion"]]):
-                _rbox(ax, x + 0.38 + bi * 0.48, 2.55, 0.36, 0.45, fc=bw_col, ec="none", lw=0, r=0.05, zorder=4)
-            ax.text(cx, 2.34, "CNN & ViT Backbones", ha="center", va="center", fontsize=6.2, color=PALETTE["muted"])
+                _rbox(ax, cx - 0.92 + bi * 0.49, 2.55, 0.36, 0.45, fc=bw_col, ec="none", lw=0, r=0.05, zorder=4)
+            ax.text(cx, 2.33, "CNN & ViT Backbones", ha="center", va="center", fontsize=6.2, color=PALETTE["muted"])
         else:
             # Multi-axis evaluation mini icons (matrix + curve + Pareto scatter)
             mat_cols = [PALETTE["navy"], "#93C5FD", "#E2E8F0", "#DBEAFE", PALETTE["navy"], "#93C5FD", "#E2E8F0", "#DBEAFE", PALETTE["navy"]]
             for idx_m, mc in enumerate(mat_cols):
                 rr, cc = divmod(idx_m, 3)
-                ax.add_patch(Rectangle((x + 0.32 + cc * 0.25, 2.15 + (2 - rr) * 0.25), 0.22, 0.22, fc=mc, ec="white", lw=0.4, zorder=3))
-            pxs = np.array([0.0, 0.3, 0.65, 1.0]) * 0.90 + (x + 1.38)
+                ax.add_patch(Rectangle((cx - 0.98 + cc * 0.25, 2.15 + (2 - rr) * 0.25), 0.22, 0.22, fc=mc, ec="white", lw=0.4, zorder=3))
+            pxs = np.array([0.0, 0.3, 0.65, 1.0]) * 0.90 + (cx + 0.08)
             pys = np.array([0.1, 0.55, 0.78, 0.92]) * 0.82 + 2.08
             ax.plot(pxs, pys, color=PALETTE["sage"], lw=1.5, ls="--", zorder=3)
             ax.scatter(pxs, pys, s=16, c=PALETTE["sage"], zorder=4)
-            ax.plot([x + 0.38, x + 2.22], [1.45, 1.45], color=PALETTE["navy"], lw=1.3, zorder=3)
-            ax.scatter([x + 0.65, x + 1.95], [1.45, 1.45], s=24, c=[PALETTE["navy"], PALETTE["vermilion"]], zorder=4)
-            ax.text(cx, 1.15, "CM · Pareto · Zero-Shot", ha="center", va="center", fontsize=6.2, color=PALETTE["muted"])
+            ax.plot([cx - 0.92, cx + 0.92], [1.45, 1.45], color=PALETTE["navy"], lw=1.3, zorder=3)
+            ax.scatter([cx - 0.65, cx + 0.65], [1.45, 1.45], s=24, c=[PALETTE["navy"], PALETTE["vermilion"]], zorder=4)
+            ax.text(cx, 1.12, "CM · Pareto · Zero-Shot", ha="center", va="center", fontsize=6.1, color=PALETTE["muted"])
 
         if i < len(cards) - 1:
             _arrow(ax, (x + w + 0.04, 2.20), (x + w + gap - 0.04, 2.20), color=PALETTE["navy"], lw=1.45)
@@ -1373,67 +1374,73 @@ def _fig_audit_arch() -> Path:
     _rbox(ax, 0.36, 4.46, 3.22, 0.52, fc="#F8FAFC", ec=PALETTE["slate"], lw=0.85, r=0.08, zorder=2)
     ax.text(1.97, 4.72, "Stage 1 · Exact Hash", ha="center", va="center", fontsize=6.7, weight="bold", color=PALETTE["slate"])
     _arrow(ax, (3.62, 4.72), (4.06, 4.72), color=PALETTE["slate"], lw=1.0)
-    _rbox(ax, 4.10, 4.46, 2.72, 0.52, fc="#EFF6FF", ec=PALETTE["navy"], lw=0.80, r=0.08, zorder=2)
-    ax.text(5.46, 4.72, "3 Conflicts Adjudicated", ha="center", va="center", fontsize=6.4, weight="bold", color=PALETTE["navy"])
-    _arrow(ax, (6.86, 4.72), (7.30, 4.72), color=PALETTE["sage"], lw=1.0)
-    _rbox(ax, 7.34, 4.46, 2.62, 0.52, fc="#ECFDF5", ec=PALETTE["sage"], lw=0.80, r=0.08, zorder=2)
-    ax.text(8.65, 4.72, "2,527 → 2,524 TN · 0 RW", ha="center", va="center", fontsize=6.3, weight="bold", color=PALETTE["sage"])
+    _rbox(ax, 4.10, 4.46, 2.68, 0.52, fc="#EFF6FF", ec=PALETTE["navy"], lw=0.80, r=0.08, zorder=2)
+    ax.text(5.44, 4.72, "3 Conflicts Adjudicated", ha="center", va="center", fontsize=6.3, weight="bold", color=PALETTE["navy"])
+    _arrow(ax, (6.82, 4.72), (7.22, 4.72), color=PALETTE["sage"], lw=1.0)
+    _rbox(ax, 7.26, 4.46, 2.74, 0.52, fc="#ECFDF5", ec=PALETTE["sage"], lw=0.80, r=0.08, zorder=2)
+    ax.text(8.63, 4.72, "2,527 → 2,524 TN · 0 RW", ha="center", va="center", fontsize=6.2, weight="bold", color=PALETTE["sage"])
 
     img_i = _crop_square(REPO_ROOT / "trashnet/cardboard/cardboard15.jpg", 130)
     img_j = _crop_square(REPO_ROOT / "trashnet/cardboard/cardboard361.jpg", 130)
-    ax.imshow(img_i, extent=(0.42, 1.34, 2.74, 3.66), aspect="auto", zorder=3)
-    ax.imshow(img_j, extent=(0.42, 1.34, 1.06, 1.98), aspect="auto", zorder=3)
-    ax.add_patch(Rectangle((0.42, 2.74), 0.92, 0.92, fill=False, ec=PALETTE["navy"], lw=0.95, zorder=4))
-    ax.add_patch(Rectangle((0.42, 1.06), 0.92, 0.92, fill=False, ec=PALETTE["teal"], lw=0.95, zorder=4))
-    ax.text(0.88, 3.78, r"$I_i$ (Near-Dup)", ha="center", va="bottom", fontsize=6.7, weight="bold", color=PALETTE["navy"])
-    ax.text(0.88, 0.92, r"$I_j$ (Near-Dup)", ha="center", va="top", fontsize=6.7, weight="bold", color=PALETTE["teal"])
+    ax.imshow(img_i, extent=(0.40, 1.30, 2.76, 3.66), aspect="auto", zorder=3)
+    ax.imshow(img_j, extent=(0.40, 1.30, 1.08, 1.98), aspect="auto", zorder=3)
+    ax.add_patch(Rectangle((0.40, 2.76), 0.90, 0.90, fill=False, ec=PALETTE["navy"], lw=0.95, zorder=4))
+    ax.add_patch(Rectangle((0.40, 1.08), 0.90, 0.90, fill=False, ec=PALETTE["teal"], lw=0.95, zorder=4))
+    ax.text(0.85, 3.78, r"$I_i$ (Near-Dup)", ha="center", va="bottom", fontsize=6.6, weight="bold", color=PALETTE["navy"])
+    ax.text(0.85, 0.94, r"$I_j$ (Near-Dup)", ha="center", va="top", fontsize=6.6, weight="bold", color=PALETTE["teal"])
 
-    _arrow(ax, (1.40, 3.20), (1.96, 3.20), color=PALETTE["navy"], lw=1.1)
-    _arrow(ax, (1.40, 1.52), (1.96, 1.52), color=PALETTE["teal"], lw=1.1)
-    _arrow(ax, (1.40, 3.00), (1.96, 1.72), color=PALETTE["teal"], lw=0.75, ls=":")
-    _arrow(ax, (1.40, 1.72), (1.96, 3.00), color=PALETTE["navy"], lw=0.75, ls=":")
+    _arrow(ax, (1.36, 3.21), (1.88, 3.21), color=PALETTE["navy"], lw=1.1)
+    _arrow(ax, (1.36, 1.53), (1.88, 1.53), color=PALETTE["teal"], lw=1.1)
+    _arrow(ax, (1.36, 3.01), (1.88, 1.73), color=PALETTE["teal"], lw=0.75, ls=":")
+    _arrow(ax, (1.36, 1.73), (1.88, 3.01), color=PALETTE["navy"], lw=0.75, ls=":")
 
-    _rbox(ax, 2.02, 2.48, 2.86, 1.46, fc="#EFF6FF", ec=PALETTE["navy"], lw=1.0, r=0.10, zorder=2)
-    ax.text(3.45, 3.74, "SSCD · ResNet-50", ha="center", va="center", fontsize=7.2, weight="bold", color=PALETTE["navy"])
-    for bi, (bh, col_b) in enumerate([(0.52, "#BFDBFE"), (0.42, "#93C5FD"), (0.32, "#60A5FA"), (0.24, PALETTE["navy"])]):
-        bx = 2.16 + bi * 0.25
-        by = 3.16 - bh / 2
-        _rbox(ax, bx + 0.04, by + 0.04, 0.18, bh, fc="#CBD5E1", ec="none", lw=0, r=0.02, zorder=2)
-        _rbox(ax, bx, by, 0.18, bh, fc=col_b, ec=PALETTE["navy"], lw=0.5, r=0.02, zorder=3)
-    _rbox(ax, 3.24, 2.98, 0.56, 0.36, fc="white", ec=PALETTE["navy"], lw=0.75, r=0.05, zorder=3)
-    ax.text(3.52, 3.16, "GeM", ha="center", va="center", fontsize=6.2, weight="bold", color=PALETTE["navy"])
+    _rbox(ax, 1.92, 2.50, 2.78, 1.44, fc="#EFF6FF", ec=PALETTE["navy"], lw=1.0, r=0.10, zorder=2)
+    ax.text(3.31, 3.74, "SSCD · ResNet-50", ha="center", va="center", fontsize=7.1, weight="bold", color=PALETTE["navy"])
+    for bi, (bh, col_b) in enumerate([(0.50, "#BFDBFE"), (0.40, "#93C5FD"), (0.30, "#60A5FA"), (0.22, PALETTE["navy"])]):
+        bx = 2.06 + bi * 0.24
+        by = 3.17 - bh / 2
+        _rbox(ax, bx + 0.035, by + 0.035, 0.17, bh, fc="#CBD5E1", ec="none", lw=0, r=0.02, zorder=2)
+        _rbox(ax, bx, by, 0.17, bh, fc=col_b, ec=PALETTE["navy"], lw=0.5, r=0.02, zorder=3)
+    _rbox(ax, 3.10, 2.99, 0.54, 0.36, fc="white", ec=PALETTE["navy"], lw=0.75, r=0.05, zorder=3)
+    ax.text(3.37, 3.17, "GeM", ha="center", va="center", fontsize=6.1, weight="bold", color=PALETTE["navy"])
     vec_cols_a = ["#1B365D", "#3B82F6", "#93C5FD", "#1E40AF", "#60A5FA", "#1B365D", "#2563EB", "#DBEAFE"]
     for vi, vc in enumerate(vec_cols_a):
-        ax.add_patch(Rectangle((3.90 + vi * 0.105, 3.01), 0.085, 0.30, fc=vc, ec="none", zorder=3))
-    ax.text(4.32, 2.86, "L2 512-D", ha="center", va="center", fontsize=5.8, color=PALETTE["navy"], weight="bold")
-    _rbox(ax, 2.75, 2.55, 1.40, 0.24, fc="white", ec="#93C5FD", lw=0.6, r=0.04, zorder=3)
-    ax.text(3.45, 2.67, "cos \u2265 0.60", ha="center", va="center", fontsize=6.3, weight="bold", color=PALETTE["ink"])
+        ax.add_patch(Rectangle((3.74 + vi * 0.10, 3.02), 0.08, 0.30, fc=vc, ec="none", zorder=3))
+    ax.text(4.14, 2.87, "L2 512-D", ha="center", va="center", fontsize=5.7, color=PALETTE["navy"], weight="bold")
+    _rbox(ax, 2.61, 2.57, 1.40, 0.24, fc="white", ec="#93C5FD", lw=0.6, r=0.04, zorder=3)
+    ax.text(3.31, 2.69, "cos \u2265 0.60", ha="center", va="center", fontsize=6.2, weight="bold", color=PALETTE["ink"])
 
-    _rbox(ax, 2.02, 0.80, 2.86, 1.46, fc="#F0FDFA", ec=PALETTE["teal"], lw=1.0, r=0.10, zorder=2)
-    ax.text(3.45, 2.06, "DINOv2-S · ViT-S/14", ha="center", va="center", fontsize=7.2, weight="bold", color=PALETTE["teal"])
+    _rbox(ax, 1.92, 0.82, 2.78, 1.44, fc="#F0FDFA", ec=PALETTE["teal"], lw=1.0, r=0.10, zorder=2)
+    ax.text(3.31, 2.06, "DINOv2-S · ViT-S/14", ha="center", va="center", fontsize=7.1, weight="bold", color=PALETTE["teal"])
     for gx in range(3):
         for gy in range(3):
-            ax.add_patch(Rectangle((2.16 + gx * 0.125, 1.32 + gy * 0.125), 0.095, 0.095, fc=PALETTE["teal"], alpha=0.80, zorder=3))
+            ax.add_patch(Rectangle((2.06 + gx * 0.12, 1.33 + gy * 0.12), 0.09, 0.09, fc=PALETTE["teal"], alpha=0.80, zorder=3))
     for bi in range(3):
-        ax.add_patch(Rectangle((2.64 + bi * 0.18, 1.32), 0.13, 0.38, fc=PALETTE["teal"], alpha=0.55 + 0.15 * bi, ec=PALETTE["navy"], lw=0.4, zorder=3))
-    _rbox(ax, 3.24, 1.32, 0.56, 0.36, fc="white", ec=PALETTE["teal"], lw=0.75, r=0.05, zorder=3)
-    ax.text(3.52, 1.50, "CLS", ha="center", va="center", fontsize=6.2, weight="bold", color=PALETTE["teal"])
+        ax.add_patch(Rectangle((2.52 + bi * 0.17, 1.33), 0.12, 0.36, fc=PALETTE["teal"], alpha=0.55 + 0.15 * bi, ec=PALETTE["navy"], lw=0.4, zorder=3))
+    _rbox(ax, 3.10, 1.33, 0.54, 0.36, fc="white", ec=PALETTE["teal"], lw=0.75, r=0.05, zorder=3)
+    ax.text(3.37, 1.51, "CLS", ha="center", va="center", fontsize=6.1, weight="bold", color=PALETTE["teal"])
     vec_cols_b = ["#00798C", "#14B8A6", "#99F6E4", "#0F766E", "#2DD4BF", "#115E59", "#5EEAD4", "#CCFBF1"]
     for vi, vc in enumerate(vec_cols_b):
-        ax.add_patch(Rectangle((3.90 + vi * 0.105, 1.35), 0.085, 0.30, fc=vc, ec="none", zorder=3))
-    ax.text(4.32, 1.20, "L2 384-D", ha="center", va="center", fontsize=5.8, color=PALETTE["teal"], weight="bold")
-    _rbox(ax, 2.75, 0.87, 1.40, 0.24, fc="white", ec="#99F6E4", lw=0.6, r=0.04, zorder=3)
-    ax.text(3.45, 0.99, "cos \u2265 0.84", ha="center", va="center", fontsize=6.3, weight="bold", color=PALETTE["ink"])
+        ax.add_patch(Rectangle((3.74 + vi * 0.10, 1.36), 0.08, 0.30, fc=vc, ec="none", zorder=3))
+    ax.text(4.14, 1.21, "L2 384-D", ha="center", va="center", fontsize=5.7, color=PALETTE["teal"], weight="bold")
+    _rbox(ax, 2.61, 0.89, 1.40, 0.24, fc="white", ec="#99F6E4", lw=0.6, r=0.04, zorder=3)
+    ax.text(3.31, 1.01, "cos \u2265 0.84", ha="center", va="center", fontsize=6.2, weight="bold", color=PALETTE["ink"])
 
-    _arrow(ax, (4.92, 3.20), (5.68, 2.52), color=PALETTE["navy"], lw=1.15)
-    _arrow(ax, (4.92, 1.53), (5.68, 2.22), color=PALETTE["teal"], lw=1.15)
-    ax.add_patch(Circle((6.06, 2.37), 0.42, fc=PALETTE["navy"], ec="#0F172A", lw=1.0, zorder=4))
-    ax.text(6.06, 2.37, "AND", ha="center", va="center", fontsize=8.0, weight="bold", color="white", zorder=5)
-    _rbox(ax, 5.14, 0.38, 1.84, 0.50, fc="#FEF3C7", ec=PALETTE["ochre"], lw=0.9, r=0.08, zorder=3)
-    ax.text(6.06, 0.63, "Manual Keep (110)", ha="center", va="center", fontsize=6.4, weight="bold", color="#92400E")
-    _arrow(ax, (6.06, 0.92), (6.06, 1.90), color=PALETTE["ochre"], lw=1.1)
+    _arrow(ax, (4.74, 3.21), (5.20, 2.60), color=PALETTE["navy"], lw=1.1)
+    _arrow(ax, (4.74, 1.54), (5.20, 2.16), color=PALETTE["teal"], lw=1.1)
+    ax.add_patch(Circle((5.42, 2.38), 0.32, fc=PALETTE["navy"], ec="#0F172A", lw=0.95, zorder=4))
+    ax.text(5.42, 2.38, "AND", ha="center", va="center", fontsize=7.0, weight="bold", color="white", zorder=5)
 
-    _arrow(ax, (6.52, 2.37), (7.16, 2.37), color=PALETTE["sage"], lw=1.4)
+    _arrow(ax, (5.77, 2.38), (6.04, 2.38), color=PALETTE["navy"], lw=1.1)
+    ax.add_patch(Circle((6.36, 2.38), 0.29, fc=PALETTE["ochre"], ec="#92400E", lw=0.95, zorder=4))
+    ax.text(6.36, 2.38, "OR", ha="center", va="center", fontsize=7.0, weight="bold", color="white", zorder=5)
+
+    _rbox(ax, 4.92, 0.28, 2.18, 0.64, fc="#FEF3C7", ec=PALETTE["ochre"], lw=0.9, r=0.08, zorder=3)
+    ax.text(6.01, 0.71, r"Human-Verified ($\mathcal{M}_{\mathrm{keep}}$)", ha="center", va="center", fontsize=5.75, weight="bold", color="#92400E")
+    ax.text(6.01, 0.45, "36 dup./unc. of 110", ha="center", va="center", fontsize=5.55, color="#78350F")
+    _arrow(ax, (6.36, 0.96), (6.36, 2.05), color=PALETTE["ochre"], lw=1.1)
+
+    _arrow(ax, (6.68, 2.38), (7.18, 2.38), color=PALETTE["sage"], lw=1.35)
     _rbox(ax, 7.22, 0.44, 2.74, 3.74, fc="#F0FDF4", ec=PALETTE["sage"], lw=1.05, r=0.12, zorder=2)
     ax.text(8.59, 3.92, "Connected Groups", ha="center", va="center", fontsize=7.7, weight="bold", color=PALETTE["sage"])
     ax.add_patch(Circle((8.02, 2.98), 0.62, fc="#DCFCE7", ec=PALETTE["sage"], ls="--", lw=0.75, zorder=2))
@@ -1465,10 +1472,10 @@ def _fig_audit_arch() -> Path:
     _rbox(ax, 10.58, 1.80, 4.08, 1.28, fc="#FEF2F2", ec="#FCA5A5", lw=0.95, r=0.10, zorder=2)
     ax.text(10.88, 2.74, "\u2717", ha="center", va="center", fontsize=11.0, weight="bold", color=PALETTE["vermilion"])
     ax.text(11.16, 2.74, "pHash / Raw Embeddings", ha="left", va="center", fontsize=7.0, weight="bold", color=PALETTE["vermilion"])
-    ax.plot([11.04, 11.74], [2.22, 2.22], color=PALETTE["vermilion"], lw=1.2, ls=":")
-    ax.add_patch(Circle((11.04, 2.22), 0.11, fc=PALETTE["navy"], ec="none", zorder=3))
-    ax.add_patch(Circle((11.74, 2.22), 0.11, fc=PALETTE["ochre"], ec="none", zorder=3))
-    ax.text(12.04, 2.18, "0.92% prec. · Merged by walls", ha="left", va="center", fontsize=6.1, color=PALETTE["ink"])
+    ax.plot([10.92, 11.56], [2.22, 2.22], color=PALETTE["vermilion"], lw=1.2, ls=":")
+    ax.add_patch(Circle((10.92, 2.22), 0.105, fc=PALETTE["navy"], ec="none", zorder=3))
+    ax.add_patch(Circle((11.56, 2.22), 0.105, fc=PALETTE["ochre"], ec="none", zorder=3))
+    ax.text(11.82, 2.18, "0.92% prec. · Merged by walls", ha="left", va="center", fontsize=5.85, color=PALETTE["ink"])
 
     _rbox(ax, 10.58, 0.38, 4.08, 1.28, fc="#ECFDF5", ec=PALETTE["sage"], lw=1.05, r=0.10, zorder=2)
     ax.text(10.88, 1.32, "\u2713", ha="center", va="center", fontsize=11.0, weight="bold", color=PALETTE["sage"])
@@ -1606,7 +1613,7 @@ def _fig_backbone_arch() -> Path:
 
     _arrow(ax, (1.54, 5.76), (2.06, 5.76), color=PALETTE["slate"], lw=1.15)
     _rbox(ax, 2.12, 5.38, 0.80, 0.76, fc="#F1F5F9", ec=PALETTE["slate"], lw=0.85, r=0.06, zorder=3)
-    ax.text(2.52, 5.76, "4\u00d74\nStem", ha="center", va="center", fontsize=6.4, weight="bold", color=PALETTE["ink"])
+    ax.text(2.52, 5.76, "Conv\nStem", ha="center", va="center", fontsize=6.4, weight="bold", color=PALETTE["ink"])
     _arrow(ax, (2.96, 5.76), (3.44, 5.76), color=PALETTE["slate"], lw=1.1)
 
     stages = [
