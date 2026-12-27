@@ -2,7 +2,7 @@
 
 **Leakage-conscious, deployment-aware vision benchmarking for automated waste sorting.**
 
-[![Paper Status](https://img.shields.io/badge/paper-under%20review-orange.svg)](#publication--citation)
+[![Paper Status](https://img.shields.io/badge/manuscript-internal%20expert%20review-orange.svg)](#publication--citation)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0%20(must%20cite)-blue.svg)](LICENSE)
 [![Python 3.12 | 3.13](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue.svg)](requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CUDA%2012.6-ee4c2c.svg)](https://pytorch.org/)
@@ -52,11 +52,9 @@ scripts/    audit · splits · train · eval · cloud · paper assets
 docs/       Error-review annotation guide
 ```
 
-> **Note:** Full benchmark tables, trained evaluation results, and manuscript links are withheld while the paper is **under review** and will be released here upon acceptance.
-
 ## Publication & Citation
 
-The WasteSense manuscript is **currently under review**; full results and citation details will be linked upon acceptance.
+The WasteSense manuscript is under **internal expert review** before journal submission. Full results and citation details will be added after publication.
 
 Licensed under **[CC BY 4.0](LICENSE)** — **citation is required** when reusing this code, audit pipeline, or split manifests:
 
@@ -66,6 +64,6 @@ Licensed under **[CC BY 4.0](LICENSE)** — **citation is required** when reusin
   title        = {WasteSense: Leakage-Conscious Benchmarking of Pretrained Vision Backbones for Waste Image Classification},
   year         = {2026},
   howpublished = {\url{https://github.com/UmerDanka/WasteSense}},
-  note         = {Paper under review}
+  note         = {Research software and dataset split manifests}
 }
 ```
